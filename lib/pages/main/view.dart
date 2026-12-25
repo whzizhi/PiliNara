@@ -9,6 +9,7 @@ import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
+import 'package:PiliPlus/prism/prism_dock.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
 import 'package:PiliPlus/utils/desktop/tray_controller.dart';
@@ -157,7 +158,18 @@ class _MainAppState extends PopScopeState<MainApp>
   Widget? get _bottomNav {
     Widget? bottomNav;
     if (_mainController.navigationBars.length > 1) {
-      if (_mainController.floatingNavBar) {
+      if (Pref.flclashStyle) {
+        // [prism] FlClash 风格悬浮底栏 Dock
+        // 导航顺序 / 路由 / Tab 保活仍然由 MainController 负责
+        bottomNav = Obx(
+          () => PrismBottomDock(
+            types: _mainController.navigationBars,
+            selectedIndex: _mainController.selectedIndex.value,
+            onSelected: _mainController.setIndex,
+            dynamicsCount: _mainController.dynCount.value,
+          ),
+        );
+      } else if (_mainController.floatingNavBar) {
         bottomNav = Obx(
           () => FloatingNavigationBar(
             onDestinationSelected: _mainController.setIndex,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +10,18 @@ Future<bool> showConfirmDialog({
   // @Deprecated('use `bool result = await showConfirmDialog()` instead')
   VoidCallback? onConfirm,
 }) async {
+  // [prism] FlClash 风格外观开启时，确认框走 prism 弹窗
+  if (Pref.flclashStyle && title is Text) {
+    final titleText = title.data;
+    if (titleText != null && titleText.isNotEmpty) {
+      return showPrismConfirmDialog(
+        context: context,
+        title: titleText,
+        content: content,
+        onConfirm: onConfirm,
+      );
+    }
+  }
   return await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(

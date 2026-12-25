@@ -10,6 +10,8 @@ import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
 import 'package:PiliPlus/http/init.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
+import 'package:PiliPlus/prism/prism_l10n.dart';
+import 'package:PiliPlus/prism/prism_scope.dart';
 import 'package:PiliPlus/router/app_pages.dart';
 import 'package:PiliPlus/services/account_service.dart';
 import 'package:PiliPlus/services/download/download_folder_service.dart';
@@ -302,7 +304,11 @@ class MyApp extends StatelessWidget {
       theme: light,
       darkTheme: dark,
       themeMode: ThemeUtils.themeMode = Pref.themeMode,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        // [prism] prism_ui 组件自带文案
+        PrismL10nDelegate(),
+      ],
       locale: const Locale("zh", "CN"),
       fallbackLocale: const Locale("zh", "CN"),
       supportedLocales: const [Locale("zh", "CN"), Locale("en", "US")],
@@ -381,7 +387,8 @@ class MyApp extends StatelessWidget {
     }
     return BackDetector(
       onBack: onAppBack,
-      child: child,
+      // [prism] FlClash 风格外观的 Scope 桥接层；开关关闭时原样返回 child
+      child: PrismScope(child: child),
     );
   }
 

@@ -210,6 +210,9 @@ abstract final class SettingBoxKey {
       showDynDispute = 'showDynDispute',
       touchSlopH = 'touchSlopH',
       floatingNavBar = 'floatingNavBar',
+      // [prism] FlClash 风格外观总开关 + 玻璃质感档位
+      flclashStyle = 'flclashStyle',
+      prismGlassLevel = 'prismGlassLevel',
       enableCurrentPageRefresh = 'enableCurrentPageRefresh',
       mixWithOthers = 'mixWithOthers',
       removeSafeArea = 'removeSafeArea',

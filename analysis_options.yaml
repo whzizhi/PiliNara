@@ -24,6 +24,8 @@ analyzer:
     - web/**
     - build/**
     # - lib/common/widgets/flutter/**
+    # [prism] 内置的第三方 UI 库自带分析配置，不参与主工程分析
+    - plugins/**
 
 formatter:
   trailing_commas: preserve

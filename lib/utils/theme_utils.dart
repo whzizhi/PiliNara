@@ -187,10 +187,121 @@ abstract final class ThemeUtils {
         },
       ),
     );
+    ThemeData result = theme;
     if (isDark && Pref.isPureBlackTheme) {
-      return darkenTheme(theme);
+      result = darkenTheme(theme);
     }
-    return theme;
+    if (Pref.flclashStyle) {
+      // [prism] FlClash 风格外观：Material 部分也换成更大圆角 / 去阴影 / 分组描边
+      result = _flclashStyle(
+        result,
+        fontFamily: fontFamily,
+        fontWeight: fontWeight,
+      );
+    }
+    return result;
+  }
+
+  /// [prism] Material 侧的 FlClash 化：只动观感，不改布局与业务。
+  static ThemeData _flclashStyle(
+    ThemeData theme, {
+    required String? fontFamily,
+    required FontWeight fontWeight,
+  }) {
+    final cs = theme.colorScheme;
+    final hairline = cs.outlineVariant.withValues(alpha: 0.45);
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    );
+    return theme.copyWith(
+      appBarTheme: theme.appBarTheme.copyWith(
+        titleTextStyle: TextStyle(
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          fontFamily: fontFamily,
+          color: cs.onSurface,
+        ),
+      ),
+      cardTheme: theme.cardTheme.copyWith(
+        elevation: 0,
+        color: cs.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: hairline, width: 0.5),
+        ),
+      ),
+      dialogTheme: theme.dialogTheme.copyWith(
+        backgroundColor: cs.surfaceContainerHigh,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+        ),
+      ),
+      bottomSheetTheme: theme.bottomSheetTheme.copyWith(
+        backgroundColor: cs.surfaceContainerLow,
+        modalBackgroundColor: cs.surfaceContainerLow,
+        elevation: 0,
+        modalElevation: 0,
+        shape: const RoundedRectangleBorder(
+          borderRadius: Style.bottomSheetRadius,
+        ),
+      ),
+      popupMenuTheme: theme.popupMenuTheme.copyWith(
+        color: cs.surfaceContainerHigh,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: hairline, width: 0.5),
+        ),
+      ),
+      listTileTheme: theme.listTileTheme.copyWith(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+      ),
+      dividerTheme: theme.dividerTheme.copyWith(
+        color: hairline,
+        thickness: 0.5,
+      ),
+      snackBarTheme: theme.snackBarTheme.copyWith(
+        behavior: SnackBarBehavior.floating,
+        elevation: 0,
+        backgroundColor: cs.inverseSurface,
+        contentTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontWeight: fontWeight,
+          color: cs.onInverseSurface,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          elevation: const WidgetStatePropertyAll<double>(0),
+          shape: WidgetStatePropertyAll(buttonShape),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(buttonShape),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: hairline, width: 0.5),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(shape: WidgetStatePropertyAll(buttonShape)),
+      ),
+      chipTheme: theme.chipTheme.copyWith(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        side: BorderSide(color: hairline, width: 0.5),
+      ),
+    );
   }
 
   static ThemeData darkenTheme(ThemeData theme) {

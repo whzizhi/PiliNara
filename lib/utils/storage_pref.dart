@@ -32,6 +32,7 @@ import 'package:PiliPlus/models/user/danmaku_rule.dart';
 import 'package:PiliPlus/models/user/info.dart';
 import 'package:PiliPlus/pages/setting/pages/fullscreen_sc.dart'
     show kFullScreenSCWidth;
+import 'package:PiliPlus/prism/prism_glass_level.dart';
 import 'package:PiliPlus/plugin/pl_player/models/audio_output_type.dart';
 import 'package:PiliPlus/plugin/pl_player/models/bottom_progress_behavior.dart';
 import 'package:PiliPlus/plugin/pl_player/models/fullscreen_mode.dart';
@@ -1747,6 +1748,17 @@ abstract final class Pref {
 
   static bool get floatingNavBar =>
       _setting.get(SettingBoxKey.floatingNavBar, defaultValue: false);
+
+  // [prism] FlClash 风格外观总开关（默认开，关掉即回到原 Material 外观）
+  static bool get flclashStyle =>
+      _setting.get(SettingBoxKey.flclashStyle, defaultValue: true);
+
+  // [prism] 玻璃质感档位：完整 / 均衡 / 省电
+  static PrismGlassLevel get prismGlassLevel =>
+      PrismGlassLevel.values[_setting.get(
+        SettingBoxKey.prismGlassLevel,
+        defaultValue: PrismGlassLevel.balanced.index,
+      )];
 
   static bool get enableCurrentPageRefresh => _setting.get(
     SettingBoxKey.enableCurrentPageRefresh,

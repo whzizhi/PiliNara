@@ -165,6 +165,10 @@ dependencies:
       url: https://github.com/bggRGjQaUbCoE/piliplus_share.git
       ref: main
   pretty_qr_code: ^3.3.0
+  # [prism] FlClash 同款 UI 组件库，源码直接放在 plugins/prism_ui（锁定 commit c661c80）
+  # 和 FlClash 一样属于 GPL-3.0，PiliNara 也是 GPL-3.0，许可兼容
+  prism_ui:
+    path: plugins/prism_ui
   protobuf: ^6.0.0
   re_highlight: ^0.0.3
   saver_gallery: ^5.0.2

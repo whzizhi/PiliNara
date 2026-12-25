@@ -23,6 +23,8 @@ import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/models/common/theme/theme_type.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
+import 'package:PiliPlus/prism/prism_glass_level.dart';
+import 'package:PiliPlus/prism/prism_glass_policy.dart';
 import 'package:PiliPlus/pages/mine/controller.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/slide_color_picker.dart';
@@ -170,6 +172,26 @@ List<SettingsModel> get styleSettings => [
     setKey: SettingBoxKey.floatingNavBar,
     defaultVal: false,
     needReboot: true,
+  ),
+  const SwitchModel(
+    title: 'FlClash 风格外观',
+    subtitle: '悬浮 Dock 底栏 + iOS 风格弹窗 + 分组圆角主题，关闭即可退回原外观',
+    leading: Icon(Icons.auto_awesome_outlined),
+    setKey: SettingBoxKey.flclashStyle,
+    defaultVal: true,
+    needReboot: true,
+  ),
+  PopupModel(
+    title: '玻璃质感',
+    leading: const Icon(Icons.blur_on_outlined),
+    value: () => Pref.prismGlassLevel,
+    items: PrismGlassLevel.values,
+    onSelected: (value, setState) {
+      GStorage.setting
+          .put(SettingBoxKey.prismGlassLevel, value.index)
+          .whenComplete(setState);
+      PrismGlassPolicy.instance.refresh();
+    },
   ),
   SwitchModel(
     title: '显示粉丝勋章',
