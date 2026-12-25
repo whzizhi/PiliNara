@@ -153,6 +153,7 @@ Future<T?> prismShowDialog<T>({
   RouteSettings? routeSettings,
   Offset? anchorPoint,
   TraversalEdgeBehavior? traversalEdgeBehavior,
+  bool? requestFocus,
 }) {
   if (!Pref.flclashStyle) {
     return showDialog<T>(
@@ -166,6 +167,7 @@ Future<T?> prismShowDialog<T>({
       routeSettings: routeSettings,
       anchorPoint: anchorPoint,
       traversalEdgeBehavior: traversalEdgeBehavior,
+      requestFocus: requestFocus,
     );
   }
   final lease = PrismGlassPolicy.instance.leaseTransient();
