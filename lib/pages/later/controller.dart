@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 mixin BaseLaterController
     on
@@ -47,9 +48,9 @@ mixin BaseLaterController
 
   // single
   void toViewDel(BuildContext context, int index, int aid) {
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('提示'),
         content: const Text('即将移除该视频，确定是否移除'),
         actions: [

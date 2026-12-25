@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:PiliPlus/pages/video/models/pane_geometry.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class VideoPaneResizer extends StatefulWidget {
   const VideoPaneResizer({
@@ -434,7 +435,7 @@ class _PaneRatioDialogState extends State<_PaneRatioDialog> {
     final percent = (value * 100).round();
     return PopScope(
       canPop: !_saving,
-      child: AlertDialog(
+      child: PrismAlertDialog(
         alignment: Alignment.bottomRight,
         scrollable: true,
         title: const Text('页面比例'),

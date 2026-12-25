@@ -10,6 +10,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide PopupMenuItemSelected;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 @immutable
 sealed class SettingsModel {
@@ -257,7 +258,7 @@ SettingsModel getListBanWordModel({
       return '作用域: $banScope\n$subtitle';
     },
     onTap: (context, setState) async {
-      final result = await showDialog<List<String>>(
+      final result = await prismShowDialog<List<String>>(
         context: context,
         builder: (context) {
           return ListEditorDialog(
@@ -313,7 +314,7 @@ SettingsModel getListUidWithNameModel({
         return '${e.value} (${e.key})';
       }).toList();
 
-      final result = await showDialog<List<String>>(
+      final result = await prismShowDialog<List<String>>(
         context: context,
         builder: (context) {
           return ListEditorDialog(
@@ -388,7 +389,7 @@ SettingsModel getListUidModel({
       final uids = getUids();
       final items = uids.map((e) => e.toString()).toList();
 
-      final result = await showDialog<List<String>>(
+      final result = await prismShowDialog<List<String>>(
         context: context,
         builder: (context) {
           return ListEditorDialog(
@@ -466,7 +467,7 @@ SettingsModel getVideoFilterSelectModel({
           }
         : null,
     onTap: (context, setState) async {
-      var result = await showDialog<int>(
+      var result = await prismShowDialog<int>(
         context: context,
         builder: (context) => SelectDialog<int>(
           title: '选择$title${isFilter ? '（0即不过滤）' : ''}',
@@ -484,9 +485,9 @@ SettingsModel getVideoFilterSelectModel({
       if (result != null) {
         if (result == -1 && context.mounted) {
           String valueStr = '';
-          await showDialog(
+          await prismShowDialog(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => PrismAlertDialog(
               title: Text('自定义$title'),
               content: TextField(
                 autofocus: true,

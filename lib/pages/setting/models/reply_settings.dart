@@ -16,6 +16,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get replySettings => [
   NormalModel(
@@ -205,9 +206,9 @@ List<SettingsModel> get replySettings => [
 
 void _showReplyLengthDialog(BuildContext context, VoidCallback setState) {
   String replyLengthLimit = ReplyItemGrpc.replyLengthLimit.toString();
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('评论折叠行数'),
       content: TextFormField(
         autofocus: true,
@@ -265,9 +266,9 @@ Future<void> _showReplyAtBlockDialog(
   }
 
   var countStr = Pref.blockReplyAtCount?.toString();
-  await showDialog<String>(
+  await prismShowDialog<String>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('屏蔽@的数量'),
       content: TextFormField(
         autofocus: true,
@@ -311,7 +312,7 @@ Future<void> _showReplyDepthDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('线程式评论折叠阈值'),

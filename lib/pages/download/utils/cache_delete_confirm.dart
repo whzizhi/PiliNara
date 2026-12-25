@@ -10,6 +10,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// 删除前的统一确认。
 ///
@@ -31,9 +32,9 @@ Future<bool> showDeleteConfirm({
     '删除后无法恢复。',
   ];
   final colorScheme = ColorScheme.of(context);
-  return showDialog<bool>(
+  return prismShowDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: Text(
         title ?? (list.length == 1 ? '确定删除该视频？' : '确定删除选中视频？'),
       ),

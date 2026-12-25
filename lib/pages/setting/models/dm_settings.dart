@@ -15,6 +15,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get dmSettings => [
   const SwitchModel(
@@ -96,9 +97,9 @@ List<SettingsModel> get dmSettings => [
 
 void _showDmHeightDialog(BuildContext context, VoidCallback setState) {
   String danmakuLineHeight = Pref.danmakuLineHeight.toString();
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('弹幕行高'),
       content: TextFormField(
         autofocus: true,
@@ -140,7 +141,7 @@ Future<void> _showDmChartSourceDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<DmChartSource>(
+  final res = await prismShowDialog<DmChartSource>(
     context: context,
     builder: (context) => SelectDialog<DmChartSource>(
       title: '高能进度条',

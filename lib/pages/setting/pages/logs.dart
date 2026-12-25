@@ -17,6 +17,7 @@ import 'package:catcher_2/catcher_2.dart';
 import 'package:catcher_2/utils/log_printer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 const _snackBarDisplayDuration = Duration(seconds: 1);
 
@@ -444,7 +445,7 @@ class _ReportCard extends StatelessWidget {
 }
 
 Widget _card(List<Widget> contents) {
-  return Card(
+  return PrismCard(
     child: Padding(
       padding: const .all(12),
       child: Column(

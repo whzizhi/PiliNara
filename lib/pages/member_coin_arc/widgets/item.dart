@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class MemberCoinLikeItem extends StatelessWidget {
   final CoinLikeArcItem item;
@@ -29,7 +30,7 @@ class MemberCoinLikeItem extends StatelessWidget {
       cover: item.cover,
       aid: item.param,
     );
-    return Card(
+    return PrismCard(
       child: InkWell(
         onTap: () async {
           if (item.isPgc == true) {

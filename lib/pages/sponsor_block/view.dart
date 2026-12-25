@@ -24,6 +24,7 @@ import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class SponsorBlockPage extends StatefulWidget {
   const SponsorBlockPage({super.key});
@@ -88,9 +89,9 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         dense: true,
         onTap: () {
           _textController.text = _blockLimit.toString();
-          showDialog(
+          prismShowDialog(
             context: context,
-            builder: (_) => AlertDialog(
+            builder: (_) => PrismAlertDialog(
               title: Text('最短片段时长', style: titleStyle),
               content: TextFormField(
                 keyboardType: const .numberWithOptions(decimal: true),
@@ -157,10 +158,10 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         onTap: () {
           final key = GlobalKey<FormFieldState<String>>();
           _textController.text = _userId;
-          showDialog(
+          prismShowDialog(
             context: context,
             builder: (_) {
-              return AlertDialog(
+              return PrismAlertDialog(
                 title: Text('用户ID', style: titleStyle),
                 content: TextFormField(
                   key: key,
@@ -363,7 +364,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       return ListTile(
         dense: true,
         onTap: () async {
-          final result = await showDialog<SponsorBlockServerResult>(
+          final result = await prismShowDialog<SponsorBlockServerResult>(
             context: context,
             builder: (_) =>
                 SponsorBlockServerDialog(currentServer: _blockServer),
@@ -435,9 +436,9 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     Color color,
     Pair<SegmentType, SkipType> item,
   ) {
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => PrismAlertDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 16),
         title: Text.rich(

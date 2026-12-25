@@ -6,6 +6,7 @@ import 'package:PiliPlus/utils/num_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class LiveItem extends StatelessWidget {
   final SearchLiveItemModel liveItem;
@@ -19,7 +20,7 @@ class LiveItem extends StatelessWidget {
       title: liveItem.title.map((item) => item.text).join(),
       cover: liveItem.cover,
     );
-    return Card(
+    return PrismCard(
       child: InkWell(
         onTap: () => PageUtils.toLiveRoom(liveItem.roomid),
         onLongPress: onLongPress,

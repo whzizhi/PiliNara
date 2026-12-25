@@ -24,6 +24,7 @@ import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart'
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class MemberController extends CommonDataController<SpaceData, SpaceData?>
     with GetTickerProviderStateMixin {
@@ -198,11 +199,11 @@ class MemberController extends CommonDataController<SpaceData, SpaceData?>
 
   void editRemark(BuildContext context) {
     final textController = TextEditingController(text: remark.value);
-    showDialog(
+    prismShowDialog(
       context: context,
       builder: (context) {
         final theme = Theme.of(context);
-        return AlertDialog(
+        return PrismAlertDialog(
           title: const Text('设置备注'),
           content: TextField(
             controller: textController,
@@ -254,9 +255,9 @@ class MemberController extends CommonDataController<SpaceData, SpaceData?>
       SmartDialog.showToast('屏蔽成功');
       return;
     }
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('提示'),
         content: Text(relation.value != 128 ? '确定拉黑UP主?' : '从黑名单移除UP主'),
         actions: [

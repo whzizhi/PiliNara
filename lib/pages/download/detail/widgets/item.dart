@@ -28,6 +28,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class DetailItem extends StatelessWidget {
   const DetailItem({
@@ -68,7 +69,7 @@ class DetailItem extends StatelessWidget {
   final bool? checked;
   final ValueChanged<BiliDownloadEntryInfo>? onSelect;
 
-  void showSegmentsDetail(BuildContext context) => showDialog(
+  void showSegmentsDetail(BuildContext context) => prismShowDialog(
     context: context,
     builder: (context) => SimpleDialog(
       clipBehavior: .hardEdge,

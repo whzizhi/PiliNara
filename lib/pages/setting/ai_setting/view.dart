@@ -4,6 +4,8 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// M3 Filled 文本域：容器用 surfaceContainerHighest 填充、无描边，
 /// 只有底部 active indicator（聚焦时为主题色），标签浮动在填充内，
@@ -57,7 +59,7 @@ class AiSettingPage extends StatelessWidget {
           const SizedBox(height: 16),
 
           // API 配置
-          Card(
+          PrismCard(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -88,7 +90,7 @@ class AiSettingPage extends StatelessWidget {
           const SizedBox(height: 16),
 
           // 模型配置
-          Card(
+          PrismCard(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -151,7 +153,7 @@ class AiSettingPage extends StatelessWidget {
           const SizedBox(height: 16),
 
           // 模板管理
-          Card(
+          PrismCard(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -295,7 +297,7 @@ class AiSettingPage extends StatelessWidget {
           const SizedBox(height: 16),
 
           // 交互与显示
-          Card(
+          PrismCard(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -318,7 +320,7 @@ class AiSettingPage extends StatelessWidget {
           const SizedBox(height: 24),
 
           // Info card
-          Card(
+          PrismCard(
             color: colorScheme.surfaceContainerHighest,
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -483,9 +485,9 @@ class AiSettingPage extends StatelessWidget {
   }
 
   Future<bool?> _confirmDeleteTemplate(BuildContext context, String name) {
-    return showDialog<bool>(
+    return prismShowDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('删除模板'),
         content: Text('确定删除模板「$name」？'),
         actions: [
@@ -512,9 +514,9 @@ class AiSettingPage extends StatelessWidget {
     BuildContext context,
     AiSettingController controller,
   ) {
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('恢复默认模板'),
         content: const Text('将清除所有自定义模板，恢复为内置默认模板。确定继续？'),
         actions: [
@@ -547,9 +549,9 @@ class AiSettingPage extends StatelessWidget {
     final nameCtl = TextEditingController(text: existing?.name ?? '');
     final promptCtl = TextEditingController(text: existing?.prompt ?? '');
 
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: Text(isEdit ? '编辑模板' : '添加模板'),
         content: Column(
           mainAxisSize: MainAxisSize.min,

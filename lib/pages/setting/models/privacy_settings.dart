@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/login_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get privacySettings => [
   NormalModel(
@@ -24,9 +25,9 @@ List<SettingsModel> get privacySettings => [
   ),
   NormalModel(
     onTap: (context, setState) {
-      showDialog(
+      prismShowDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: const Text('账号模式详情'),
           content: SelectionArea(
             child: SingleChildScrollView(
@@ -82,7 +83,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
       (i) => (i, TextEditingController(text: i.buvid)),
     ),
   ];
-  showDialog<bool>(
+  prismShowDialog<bool>(
     context: context,
     builder: (context) {
       final theme = Theme.of(context);
@@ -93,7 +94,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
           }
           controllers.clear();
         },
-        builder: (context, _) => AlertDialog(
+        builder: (context, _) => PrismAlertDialog(
           title: const Text('buvid'),
           content: SingleChildScrollView(
             child: Column(

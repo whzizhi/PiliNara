@@ -95,6 +95,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart' hide Subtitle;
 import 'package:path/path.dart' as path;
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 typedef SubtitleData = ({bool isData, String id});
 
@@ -2413,9 +2414,9 @@ class VideoDetailController extends GetxController
         border: const OutlineInputBorder(),
       ),
     );
-    showDialog(
+    prismShowDialog(
       context: Get.context!,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         constraints: Style.dialogFixedConstraints,
         title: const Text('播放地址'),
         content: Column(

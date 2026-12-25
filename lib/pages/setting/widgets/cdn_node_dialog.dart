@@ -8,6 +8,7 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/video_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// 二级对话框：按地区浏览 CDN 节点，返回选中的 host
 class CdnNodeDialog extends StatefulWidget {
@@ -173,7 +174,7 @@ class _CdnNodeDialogState extends State<CdnNodeDialog> {
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
     final textTheme = TextTheme.of(context);
-    return AlertDialog(
+    return PrismAlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.isLive ? '选择直播节点' : '选择节点'),
       constraints: const BoxConstraints.tightFor(width: 320),

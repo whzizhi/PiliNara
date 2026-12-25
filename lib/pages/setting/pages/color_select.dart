@@ -27,6 +27,8 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class ColorSelectPage extends StatefulWidget {
   const ColorSelectPage({super.key});
@@ -90,7 +92,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
         children: [
           ListTile(
             onTap: () async {
-              final result = await showDialog<ThemeType>(
+              final result = await prismShowDialog<ThemeType>(
                 context: context,
                 builder: (context) => SelectDialog<ThemeType>(
                   title: '主题模式',
@@ -183,9 +185,9 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
               return GestureDetector(
                 behavior: .opaque,
                 onTap: () {
-                  showDialog(
+                  prismShowDialog(
                     context: context,
-                    builder: (context) => AlertDialog(
+                    builder: (context) => PrismAlertDialog(
                       clipBehavior: .hardEdge,
                       contentPadding: const .symmetric(vertical: 16),
                       title: const Text('Color Picker'),
@@ -287,7 +289,7 @@ class _Preview extends StatelessWidget {
     const cardV = Expanded(
       child: SizedBox(
         height: 200,
-        child: Card(child: VideoCardVSkeleton(skeleton: false)),
+        child: PrismCard(child: VideoCardVSkeleton(skeleton: false)),
       ),
     );
     final child = Column(

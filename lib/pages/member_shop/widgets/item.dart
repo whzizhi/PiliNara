@@ -5,6 +5,7 @@ import 'package:PiliPlus/models_new/space/space_shop/item.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class MemberShopItem extends StatelessWidget {
   const MemberShopItem({
@@ -18,7 +19,7 @@ class MemberShopItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final belowLabels = item.belowLabels?.map((e) => e.title).join('|');
-    return Card(
+    return PrismCard(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
       child: InkWell(
         borderRadius: const .all(.circular(6)),

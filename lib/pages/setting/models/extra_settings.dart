@@ -36,6 +36,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get extraSettings => [
   if (PlatformUtils.isDesktop) ...[
@@ -307,7 +308,7 @@ List<SettingsModel> get extraSettings => [
 ];
 
 void _showDownPathDialog(BuildContext context, VoidCallback setState) {
-  showDialog(
+  prismShowDialog(
     context: context,
     builder: (context) => SimpleDialog(
       clipBehavior: Clip.hardEdge,
@@ -362,9 +363,9 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
 
 void _showTouchSlopDialog(BuildContext context, VoidCallback setState) {
   String initialValue = Pref.touchSlopH.toString();
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('横向滑动阈值'),
       content: TextFormField(
         autofocus: true,
@@ -404,7 +405,7 @@ Future<void> _showRefreshDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('刷新指示器高度'),
@@ -443,9 +444,9 @@ Future<void> _showFavDialog(BuildContext context) async {
       }
       final quickFavId = Pref.quickFavId;
       if (!context.mounted) return;
-      showDialog(
+      prismShowDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           clipBehavior: Clip.hardEdge,
           title: const Text('选择默认收藏夹'),
           contentPadding: const EdgeInsets.only(top: 5, bottom: 18),
@@ -483,7 +484,7 @@ Future<void> _showReplyCountDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('连接重试次数'),
@@ -505,7 +506,7 @@ Future<void> _showReplyDelayDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('连接重试间隔'),
@@ -528,9 +529,9 @@ void _showProxyDialog(BuildContext context) {
   String systemProxyHost = Pref.systemProxyHost;
   String systemProxyPort = Pref.systemProxyPort;
 
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('设置代理'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -590,9 +591,9 @@ void _showProxyDialog(BuildContext context) {
 
 void _showCacheDialog(BuildContext context, VoidCallback setState) {
   String valueStr = '';
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('最大缓存大小'),
       content: TextField(
         maxLength: 6,

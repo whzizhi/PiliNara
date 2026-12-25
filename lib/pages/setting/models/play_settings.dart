@@ -29,6 +29,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get playSettings => [
   NormalModel(
@@ -535,7 +536,7 @@ Future<void> _showSubtitleDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<SubtitlePrefType>(
+  final res = await prismShowDialog<SubtitlePrefType>(
     context: context,
     builder: (context) => SelectDialog<SubtitlePrefType>(
       title: '字幕选择偏好',
@@ -556,7 +557,7 @@ Future<void> _showSuperChatTimeDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<SuperChatTimeType>(
+  final res = await prismShowDialog<SuperChatTimeType>(
     context: context,
     builder: (context) => SelectDialog<SuperChatTimeType>(
       title: 'SuperChat 发送时间显示',
@@ -574,7 +575,7 @@ Future<void> _showFullScreenModeDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<FullScreenMode>(
+  final res = await prismShowDialog<FullScreenMode>(
     context: context,
     builder: (context) => SelectDialog<FullScreenMode>(
       title: '默认全屏方向',
@@ -592,7 +593,7 @@ Future<void> _showAngleDegreesDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('倾斜角度阈值'),
@@ -661,7 +662,7 @@ Future<void> showVolumeDialog(
   required double value,
   required ValueChanged<double> onChanged,
 }) async {
-  final res = await showDialog<double>(
+  final res = await prismShowDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: title,
@@ -682,7 +683,7 @@ Future<void> _showSuperResolutionDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<SuperResolutionType>(
+  final res = await prismShowDialog<SuperResolutionType>(
     context: context,
     builder: (context) => SelectDialog<SuperResolutionType>(
       title: '超分辨率',
@@ -707,7 +708,7 @@ Future<void> audioNormalization(
   final key = fallback
       ? SettingBoxKey.fallbackNormalization
       : SettingBoxKey.audioNormalization;
-  final res = await showDialog<String>(
+  final res = await prismShowDialog<String>(
     context: context,
     builder: (context) {
       String audioNormalization = fallback
@@ -744,9 +745,9 @@ Future<void> audioNormalization(
   if (res != null && context.mounted) {
     if (res == '3') {
       String param = '';
-      await showDialog(
+      await prismShowDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: const Text('自定义参数'),
           content: Column(
             mainAxisSize: MainAxisSize.min,

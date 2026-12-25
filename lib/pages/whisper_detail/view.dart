@@ -32,6 +32,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
 import 'package:mime/mime.dart';
 import 'package:PiliPlus/prism/prism_menu.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 const _kMaxExtent = 625.0;
 const _kConstraints = BoxConstraints(maxWidth: _kMaxExtent);
@@ -235,9 +236,9 @@ class _WhisperDetailPageState
 
   void onLongPress(int index, Msg item, bool isOwner) {
     Feedback.forLongPress(context);
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         content: isOwner

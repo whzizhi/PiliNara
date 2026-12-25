@@ -1,6 +1,7 @@
 import 'package:PiliPlus/services/download/download_folder_service.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// 新建 / 重命名文件夹的名称输入。
 Future<String?> showDownloadFolderNameDialog({
@@ -9,9 +10,9 @@ Future<String?> showDownloadFolderNameDialog({
   String? initialValue,
 }) async {
   final controller = TextEditingController(text: initialValue);
-  final value = await showDialog<String>(
+  final value = await prismShowDialog<String>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
+    builder: (dialogContext) => PrismAlertDialog(
       title: Text(title),
       content: TextField(
         controller: controller,
@@ -55,10 +56,10 @@ Future<List<String>?> showDownloadFolderPickerDialog({
     return null;
   }
   final selectedIds = <String>{};
-  return showDialog<List<String>>(
+  return prismShowDialog<List<String>>(
     context: context,
     builder: (dialogContext) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
+      builder: (context, setState) => PrismAlertDialog(
         title: Text(title),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),

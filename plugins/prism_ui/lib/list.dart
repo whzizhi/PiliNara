@@ -17,10 +17,12 @@ import 'package:prism_ui/item_position.dart';
 import 'package:prism_ui/list_text.dart';
 import 'package:prism_ui/loading.dart';
 import 'package:prism_ui/measure.dart';
+import 'package:prism_ui/liquid_glass.dart';
 import 'package:prism_ui/metrics.dart';
 import 'package:prism_ui/models.dart';
 import 'package:prism_ui/popup.dart';
 import 'package:prism_ui/shape.dart';
+import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/theme_data.dart';
 
 import 'card.dart';
@@ -351,18 +353,61 @@ class ListSectionGap extends StatelessWidget {
   }
 }
 
+/// [prism] 列表组玻璃：`generateGroup` 把整组行包进一层 LiquidGlass，
+/// 组内行的 Card 只留按压高亮、不再自己铺色。
+class _ListGroupGlass extends InheritedWidget {
+  const _ListGroupGlass({required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ListGroupGlass>() != null;
+
+  @override
+  bool updateShouldNotify(_ListGroupGlass oldWidget) => false;
+}
+
 /// A section's rows alone, for a group under a header its caller lays out.
 Widget generateGroup(Iterable<Widget> items) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      ...items.mapIndexed<Widget>(
-        (index, item) => ItemPositionProvider(
-          position: ItemPosition.get(index, items.length),
-          child: item,
+  final rows = items.toList();
+  return Builder(
+    builder: (context) {
+      final column = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ...rows.mapIndexed<Widget>(
+            (index, item) => ItemPositionProvider(
+              position: ItemPosition.get(index, rows.length),
+              child: item,
+            ),
+          ),
+        ],
+      );
+      if (rows.isEmpty || !LiquidGlassScope.of(context)) {
+        return column;
+      }
+      final colorScheme = context.colorScheme;
+      return _ListGroupGlass(
+        child: LiquidGlass(
+          style: LiquidGlassStyle(
+            tint: SurfaceLevel.card
+                .colorOf(colorScheme)
+                .withValues(alpha: 0.62),
+            blur: 12,
+            saturation: 2,
+            refraction: 24,
+            bevel: 12,
+            rim: 0.28,
+            rimWidth: 1.2,
+            rimTail: 0.17,
+            rimFocus: 1,
+            rimAdded: 0.38,
+            hairline: 0.25,
+            hairlineSide: 0.75,
+          ),
+          borderRadius: BorderRadius.circular(AppCorner.listGroup),
+          child: column,
         ),
-      ),
-    ],
+      );
+    },
   );
 }
 

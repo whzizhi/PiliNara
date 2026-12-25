@@ -2,6 +2,7 @@ import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class DualSliderDialog extends StatefulWidget {
   final double value1;
@@ -100,7 +101,7 @@ class _DualSliderDialogState extends State<DualSliderDialog> {
         ),
       );
     }
-    return AlertDialog(
+    return PrismAlertDialog(
       title: widget.title,
       contentPadding: const EdgeInsets.only(
         top: 20,

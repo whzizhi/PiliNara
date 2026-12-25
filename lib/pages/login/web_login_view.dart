@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class WebLoginView extends StatefulWidget {
   const WebLoginView({
@@ -230,9 +231,9 @@ class _WebLoginViewState extends State<WebLoginView>
       return;
     }
     final target = uri.uriValue;
-    final open = await showDialog<bool>(
+    final open = await prismShowDialog<bool>(
       context: this.context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('打开外部应用'),
         content: Text(uri.toString()),
         actions: [

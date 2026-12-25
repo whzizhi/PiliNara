@@ -22,9 +22,9 @@ Future<bool> showConfirmDialog({
       );
     }
   }
-  return await showDialog<bool>(
+  return await prismShowDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: title,
           content: content,
           actions: [
@@ -74,7 +74,7 @@ void showPgcFollowDialog({
   required int followStatus,
   required ValueChanged<int> onUpdateStatus,
 }) {
-  showDialog(
+  prismShowDialog(
     context: context,
     builder: (context) => SimpleDialog(
       clipBehavior: Clip.hardEdge,

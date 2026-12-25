@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// A dialog for editing a list of strings with add/remove/edit functionality
 /// Follows Material Design 3 style
@@ -204,7 +206,7 @@ class _ListEditorDialogState extends State<ListEditorDialog> {
             for (final (index, item) in _items.indexed)
               if (item.toLowerCase().contains(query)) index,
           ];
-    return AlertDialog(
+    return PrismAlertDialog(
       title: Row(
         children: [
           Expanded(child: Text(widget.title)),
@@ -306,7 +308,7 @@ class _ListEditorDialogState extends State<ListEditorDialog> {
                     itemCount: matches?.length ?? _items.length,
                     itemBuilder: (context, position) {
                       final index = matches?[position] ?? position;
-                      return Card(
+                      return PrismCard(
                         key: ObjectKey(_controllers[index]),
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(

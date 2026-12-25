@@ -27,6 +27,7 @@ import 'package:nativeapi/nativeapi.dart' as nativeapi show Clipboard, Image;
 import 'package:path/path.dart' as path;
 import 'package:saver_gallery/saver_gallery.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 abstract final class ImageUtils {
   static bool silentDownImg = Pref.silentDownImg;
@@ -177,7 +178,7 @@ abstract final class ImageUtils {
     if (status == PermissionStatus.denied ||
         status == PermissionStatus.permanentlyDenied) {
       SmartDialog.show(
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: const Text('提示'),
           content: const Text('存储权限未授权'),
           actions: [

@@ -24,6 +24,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 import 'package:PiliPlus/prism/prism_menu.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class WhisperSessionItem extends StatelessWidget {
   const WhisperSessionItem({
@@ -83,7 +84,7 @@ class WhisperSessionItem extends StatelessWidget {
               alpha: theme.isDark ? 0.4 : 0.8,
             )
           : null,
-      onLongPress: () => showDialog(
+      onLongPress: () => prismShowDialog(
         context: context,
         builder: (_) => SimpleDialog(
           clipBehavior: .hardEdge,

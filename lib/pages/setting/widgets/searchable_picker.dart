@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// 可搜索虚拟化选择器的单条选项。
 class SearchablePickerItem<T> {
@@ -75,7 +76,7 @@ Future<T?> showSearchablePicker<T>({
       useDialogOverride ?? (PlatformUtils.isDesktop || size.width >= 600);
 
   if (useDialog) {
-    return showDialog<T>(
+    return prismShowDialog<T>(
       context: context,
       builder: (context) => _SearchablePickerDialog<T>(
         title: title,

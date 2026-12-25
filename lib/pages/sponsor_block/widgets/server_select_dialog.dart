@@ -7,6 +7,7 @@ import 'package:PiliPlus/utils/sponsor_block_server_store.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 sealed class SponsorBlockServerResult {
   const SponsorBlockServerResult();
@@ -109,7 +110,7 @@ class _SponsorBlockServerDialogState extends State<SponsorBlockServerDialog> {
   }
 
   Future<void> _inputCustom() async {
-    final result = await showDialog<SponsorBlockServerResult>(
+    final result = await prismShowDialog<SponsorBlockServerResult>(
       context: context,
       builder: (context) =>
           _ServerInputDialog(initialValue: _normalizedCurrent),
@@ -226,7 +227,7 @@ class _SponsorBlockServerDialogState extends State<SponsorBlockServerDialog> {
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
     final textTheme = TextTheme.of(context);
-    return AlertDialog(
+    return PrismAlertDialog(
       clipBehavior: Clip.hardEdge,
       title: const Text('服务器地址'),
       constraints: const BoxConstraints.tightFor(width: 340),
@@ -365,7 +366,7 @@ class _ServerInputDialogState extends State<_ServerInputDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return PrismAlertDialog(
       title: const Text('自定义服务器地址'),
       content: TextField(
         controller: _controller,

@@ -67,6 +67,14 @@ class PrismGlassPolicy with WidgetsBindingObserver {
   }
 
   void _update() {
+    // 没开「FlClash 风格外观」时 prism 的 Scope/Host 根本不存在，别去跑玻璃。
+    if (!Pref.flclashStyle) {
+      const off = PrismGlassState(enabled: false, ultra: false);
+      if (state.value != off) {
+        state.value = off;
+      }
+      return;
+    }
     final level = Pref.prismGlassLevel;
     final next = switch (level) {
       PrismGlassLevel.full => PrismGlassState(

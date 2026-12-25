@@ -3,6 +3,7 @@
 // 页面代码不要直接 import `package:prism_ui/prism_ui.dart`：prism 与 Material 有一堆
 // 同名类（Theme / ThemeData / ColorScheme / Text / Switch / AppBar ...），
 // 一律通过本目录下的封装来用。
+export 'prism_card.dart';
 export 'prism_dialog.dart';
 export 'prism_dock.dart';
 export 'prism_fields.dart';

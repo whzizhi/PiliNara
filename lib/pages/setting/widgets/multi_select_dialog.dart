@@ -2,6 +2,7 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class MultiSelectDialog<T> extends StatefulWidget {
   final Iterable<T> initValues;
@@ -71,7 +72,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
         ),
       );
     }
-    return AlertDialog(
+    return PrismAlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.title),
       contentPadding: const EdgeInsets.only(top: 12),

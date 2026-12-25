@@ -87,6 +87,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 part 'widgets.dart';
 
@@ -2642,9 +2643,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     WebpPreset preset = WebpPreset.def;
 
     final success =
-        await showDialog<bool>(
+        await prismShowDialog<bool>(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => PrismAlertDialog(
             title: const Text('动态截图'),
             content: Column(
               spacing: 12,

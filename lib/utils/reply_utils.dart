@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 abstract final class ReplyUtils {
   static void onCheckReply({
@@ -113,7 +114,7 @@ abstract final class ReplyUtils {
         }
         return;
       }
-      showDialog(
+      prismShowDialog(
         context: Get.context!,
         barrierDismissible: isManual,
         builder: (context) {
@@ -153,7 +154,7 @@ abstract final class ReplyUtils {
                 ),
               ),
           ];
-          return AlertDialog(
+          return PrismAlertDialog(
             title: Text.rich(
               TextSpan(
                 children: [

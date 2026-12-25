@@ -69,6 +69,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide showBottomSheet;
 import 'package:media_kit/media_kit.dart' show NativePlayer;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class _BatteryInfo {
   const _BatteryInfo({
@@ -755,7 +756,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     onTap: () async {
                       Get.back();
-                      final result = await showDialog<CdnSelectResult>(
+                      final result = await prismShowDialog<CdnSelectResult>(
                         context: context,
                         builder: (context) => CdnSelectDialog(
                           sample: videoInfo.dash?.video?.firstOrNull,
@@ -1036,12 +1037,12 @@ class HeaderControlState extends State<HeaderControl>
     final vo = player.getProperty('current-vo');
     final volume =
         '${(double.tryParse(player.getProperty('volume')) ?? 0).toStringAsFixed(1)}%';
-    showDialog(
+    prismShowDialog(
       context: context,
       builder: (context) {
         final state = player.state;
         final colorScheme = ColorScheme.of(context);
-        return AlertDialog(
+        return PrismAlertDialog(
           title: const Text('播放信息'),
           contentPadding: const EdgeInsets.only(top: 16),
           content: Material(
@@ -1411,7 +1412,7 @@ class HeaderControlState extends State<HeaderControl>
   }
 
   void onExportSubtitle() {
-    showDialog(
+    prismShowDialog(
       context: context,
       builder: (context) {
         SubtitleFormat format = .vtt;

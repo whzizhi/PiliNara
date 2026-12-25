@@ -42,6 +42,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 abstract final class RequestUtils {
   static Future<void> syncHistoryStatus() async {
@@ -167,7 +168,7 @@ abstract final class RequestUtils {
       if (context.mounted) {
         bool isSpecialFollowed = followStatus!.special == 1;
         String text = isSpecialFollowed ? '移除特别关注' : '加入特别关注';
-        showDialog(
+        prismShowDialog(
           context: context,
           builder: (context) => SimpleDialog(
             clipBehavior: Clip.hardEdge,
@@ -333,7 +334,7 @@ abstract final class RequestUtils {
             SmartDialog.showToast('动态检查通过');
             return;
           }
-          showDialog(
+          prismShowDialog(
             context: Get.context!,
             barrierDismissible: isManual,
             builder: (context) {
@@ -364,7 +365,7 @@ abstract final class RequestUtils {
                     ),
                   ),
               ];
-              return AlertDialog(
+              return PrismAlertDialog(
                 title: Text.rich(
                   TextSpan(
                     children: [
@@ -448,10 +449,10 @@ abstract final class RequestUtils {
         final list = response.list;
         if (list == null || list.isEmpty) return;
         int? checkedId;
-        showDialog(
+        prismShowDialog(
           context: context,
           builder: (context) {
-            return AlertDialog(
+            return PrismAlertDialog(
               title: Text('${isCopy ? '复制' : '移动'}到'),
               contentPadding: const EdgeInsets.only(top: 5),
               content: SingleChildScrollView(
@@ -612,9 +613,9 @@ abstract final class RequestUtils {
     final res = await UserHttp.getUserRealName(mid);
     if (res case Success(:final response)) {
       final show = !response.name.isNullOrEmpty;
-      showDialog(
+      prismShowDialog(
         context: Get.context!,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: SelectionText(
             show ? response.name! : response.rejectPage?.title ?? '',
           ),

@@ -25,6 +25,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_all_linux/webview_all_linux.dart';
 import 'package:webview_platform_interface/webview_platform_interface.dart'
+import 'package:PiliPlus/prism/prism_dialog.dart';
     hide WebResourceResponse;
 
 final _prefixRegex = RegExp(r'^(?!(https?://))\S+://', caseSensitive: false);
@@ -443,7 +444,7 @@ document.styleSheets[0].insertRule('#app__display-area > div.control-panel {disp
                 },
                 onDownloadStartRequest: Platform.isAndroid
                     ? (controller, request) {
-                        showDialog(
+                        prismShowDialog(
                           context: context,
                           builder: (context) {
                             String suggestedFilename = request.suggestedFilename
@@ -457,7 +458,7 @@ document.styleSheets[0].insertRule('#app__display-area > div.control-panel {disp
                               if (kDebugMode) debugPrint(e.toString());
                             }
                             final url = request.url.toString();
-                            return AlertDialog(
+                            return PrismAlertDialog(
                               title: Text(
                                 '下载文件: $suggestedFilename ?',
                                 style: const TextStyle(fontSize: 18),

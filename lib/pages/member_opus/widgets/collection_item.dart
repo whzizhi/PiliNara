@@ -6,6 +6,7 @@ import 'package:PiliPlus/pages/member_opus/widgets/opus_grid.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart'
+import 'package:PiliPlus/prism/prism_card.dart';
     hide SliverGridDelegateWithMaxCrossAxisExtent;
 
 const double _kOpusChildRatio = 0.85;
@@ -104,7 +105,7 @@ class OpusCollectionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return PrismCard(
       shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
       child: InkWell(
         borderRadius: Style.borderRadius6,

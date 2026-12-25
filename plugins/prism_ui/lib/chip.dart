@@ -59,6 +59,7 @@ class Chip extends StatelessWidget {
     return SizedBox(
       height: TonalButtonSize.section.button,
       child: Card(
+        glass: false,
         shape: AppShape.full,
         isSelected: filled,
         fillsSelection: true,

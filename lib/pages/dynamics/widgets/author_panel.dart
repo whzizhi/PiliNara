@@ -35,6 +35,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class AuthorPanel extends StatelessWidget {
   final DynamicItemModel item;
@@ -506,7 +507,7 @@ class AuthorPanel extends StatelessWidget {
                       );
                       if (res case Success(:final response)) {
                         if (context.mounted) {
-                          showDialog(
+                          prismShowDialog(
                             context: context,
                             builder: (context) {
                               final selection = response.upReplySelection;
@@ -582,7 +583,7 @@ class AuthorPanel extends StatelessWidget {
                         }
                       }
 
-                      showDialog(
+                      prismShowDialog(
                         context: context,
                         builder: (context) => SimpleDialog(
                           clipBehavior: Clip.hardEdge,
@@ -628,9 +629,9 @@ class AuthorPanel extends StatelessWidget {
                   ListTile(
                     onTap: () {
                       Get.back();
-                      showDialog(
+                      prismShowDialog(
                         context: context,
-                        builder: (context) => AlertDialog(
+                        builder: (context) => PrismAlertDialog(
                           title: const Text('确定删除该动态?'),
                           actions: [
                             TextButton(

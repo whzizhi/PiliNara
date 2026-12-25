@@ -13,6 +13,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide RefreshIndicator;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 List<SettingsModel> get dynamicsSettings => [
   SplitModel(
@@ -141,9 +142,9 @@ List<SettingsModel> get dynamicsSettings => [
 
 void _showDynDialog(BuildContext context) {
   String dynamicPeriod = Pref.dynamicPeriod.toString();
-  showDialog(
+  prismShowDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PrismAlertDialog(
       title: const Text('检查周期'),
       content: TextFormField(
         autofocus: true,

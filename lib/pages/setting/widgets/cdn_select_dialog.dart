@@ -15,6 +15,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 sealed class CdnSelectResult {
   const CdnSelectResult();
@@ -338,7 +339,7 @@ class _CdnSelectDialogState extends State<CdnSelectDialog> {
   }
 
   Future<void> _pickNode() async {
-    final host = await showDialog<String>(
+    final host = await prismShowDialog<String>(
       context: context,
       builder: (context) =>
           CdnNodeDialog(sample: _tester?.sample ?? widget.sample),
@@ -349,7 +350,7 @@ class _CdnSelectDialogState extends State<CdnSelectDialog> {
   }
 
   Future<void> _inputCustom() async {
-    final host = await showDialog<String>(
+    final host = await prismShowDialog<String>(
       context: context,
       builder: (context) =>
           _CdnInputDialog(initialValue: VideoUtils.customCDNUrl),
@@ -363,7 +364,7 @@ class _CdnSelectDialogState extends State<CdnSelectDialog> {
   Widget build(BuildContext context) {
     final customHost = VideoUtils.customCDNUrl;
     const services = CDNService.values;
-    return AlertDialog(
+    return PrismAlertDialog(
       clipBehavior: Clip.hardEdge,
       title: const Text('CDN 设置'),
       constraints: const BoxConstraints.tightFor(width: 320),
@@ -467,7 +468,7 @@ class _CdnInputDialogState extends State<_CdnInputDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return PrismAlertDialog(
       title: const Text('自定义 CDN 节点'),
       content: TextField(
         controller: _controller,

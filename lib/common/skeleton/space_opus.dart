@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:PiliPlus/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class SpaceOpusSkeleton extends StatelessWidget {
   const SpaceOpusSkeleton({super.key});
@@ -9,7 +10,7 @@ class SpaceOpusSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = ColorScheme.of(context).onInverseSurface;
     return Skeleton(
-      child: Card(
+      child: PrismCard(
         shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
         child: Column(
           crossAxisAlignment: .start,

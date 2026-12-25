@@ -20,6 +20,8 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class VotePanel extends StatefulWidget {
   final VoteInfo voteInfo;
@@ -156,7 +158,7 @@ class _VotePanelState extends State<VotePanel> {
               return GestureDetector(
                 behavior: .opaque,
                 onTap: () {
-                  showDialog(
+                  prismShowDialog(
                     context: context,
                     builder: (context) {
                       final colorScheme = ColorScheme.of(context);
@@ -316,7 +318,7 @@ class _VotePanelState extends State<VotePanel> {
           .map((e) => SourceModel(url: e.imgUrl!))
           .toList(),
     );
-    return Card(
+    return PrismCard(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
       child: Builder(
         builder: (context) {
@@ -537,7 +539,7 @@ Future<void> showVoteDialog(
   final voteInfo = await DynamicsHttp.voteInfo(voteId);
   if (context.mounted) {
     if (voteInfo case Success(:final response)) {
-      showDialog(
+      prismShowDialog(
         context: context,
         builder: (context) => Dialog(
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 625),

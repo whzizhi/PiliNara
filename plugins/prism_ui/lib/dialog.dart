@@ -382,6 +382,10 @@ class _AlertFrame extends StatelessWidget {
 
 class AlertDialog extends StatelessWidget {
   final String title;
+
+  /// [prism] 标题直接给 Widget（如 Row / Text.rich）时用这个；
+  /// 传了就当标题用，忽略 [title]。
+  final Widget? titleWidget;
   final Widget? trailing;
   final Widget? child;
 
@@ -400,6 +404,7 @@ class AlertDialog extends StatelessWidget {
   const AlertDialog({
     super.key,
     required this.title,
+    this.titleWidget,
     this.trailing,
     this.actions,
     this.child,
@@ -524,17 +529,21 @@ class AlertDialog extends StatelessWidget {
 
   Widget _buildTitle() {
     final trailing = this.trailing;
+    final titleWidget = this.titleWidget ?? Text(title);
     if (!hasFields) {
       return trailing == null
-          ? Text(title)
+          ? titleWidget
           : Row(
               children: [
-                Expanded(child: Text(title)),
+                Expanded(child: titleWidget),
                 trailing,
               ],
             );
     }
-    final text = Text(title, textAlign: TextAlign.center);
+    final text = SizedBox(
+      width: double.infinity,
+      child: titleWidget,
+    );
     if (trailing == null) {
       return SizedBox(width: double.infinity, child: text);
     }

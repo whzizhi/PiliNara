@@ -50,6 +50,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class MemberPage extends StatefulWidget {
   const MemberPage({super.key});
@@ -640,9 +641,9 @@ class _MemberPageState extends State<MemberPage> {
   Future<void> _showFollowTime() async {
     void onShow() {
       if (!mounted) return;
-      showDialog(
+      prismShowDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PrismAlertDialog(
           title: Text(_userController.username ?? ''),
           content: Text(_cacheFollowTime!),
           actions: [
@@ -679,7 +680,7 @@ class _MemberPageState extends State<MemberPage> {
   Future<void> _showLiveMedalWall() async {
     void onShow() {
       if (!mounted) return;
-      showDialog(
+      prismShowDialog(
         context: context,
         builder: (context) => MedalWall(response: _cacheMedalData!),
       );

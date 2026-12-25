@@ -91,6 +91,8 @@ class _DecorationListItemState extends State<DecorationListItem> {
       states: _states,
       endIndent: insets.leading,
       child: Card(
+        glass: false,
+        fill: _ListGroupGlass.of(context) ? const Color(0x00000000) : null,
         shape: AppShape.of(listItemRadiusOf(position)),
         isError: widget.invalid,
         isSelected: widget.isSelected,

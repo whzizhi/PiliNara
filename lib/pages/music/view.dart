@@ -37,6 +37,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class MusicDetailPage extends StatefulWidget {
   const MusicDetailPage({super.key});
@@ -418,7 +419,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     final textTheme = theme.textTheme;
     return SizedBox(
       width: maxWidth,
-      child: Card(
+      child: PrismCard(
         margin: const EdgeInsets.all(8),
         child: Padding(
           padding: const EdgeInsets.all(16),

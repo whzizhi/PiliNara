@@ -16,6 +16,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 abstract final class Update {
   // 检查更新
@@ -69,7 +70,7 @@ abstract final class Update {
                   onPressed: () => onDownload(data, ext: ext, url: url),
                   child: Text(text),
                 );
-            return AlertDialog(
+            return PrismAlertDialog(
               title: const Text('🎉 发现新版本 '),
               content: SizedBox(
                 height: 280,

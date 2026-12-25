@@ -8,6 +8,7 @@ import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class MedalWall extends StatelessWidget {
   const MedalWall({super.key, required this.response});
@@ -17,7 +18,7 @@ class MedalWall extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return AlertDialog(
+    return PrismAlertDialog(
       clipBehavior: .hardEdge,
       title: const Text('粉丝勋章墙'),
       contentPadding: const .symmetric(vertical: 16),

@@ -24,6 +24,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class LoginPageController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -439,9 +440,9 @@ class LoginPageController extends GetxController
 
         TextEditingController textFieldController = TextEditingController();
         String captchaKey = '';
-        showDialog(
+        prismShowDialog(
           context: Get.context!,
-          builder: (context) => AlertDialog(
+          builder: (context) => PrismAlertDialog(
             titlePadding: const .only(left: 16, top: 18, right: 16, bottom: 12),
             contentPadding: const .symmetric(horizontal: 16),
             actionsPadding: const .symmetric(horizontal: 16, vertical: 12),
@@ -836,11 +837,11 @@ class LoginPageController extends GetxController
       ),
     };
     bool quickSelect = selectAccount.every((e) => e == selectAccount.first);
-    return showDialog(
+    return prismShowDialog(
       context: parentContext,
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
-        return AlertDialog(
+        return PrismAlertDialog(
           title: Row(
             crossAxisAlignment: .start,
             children: [

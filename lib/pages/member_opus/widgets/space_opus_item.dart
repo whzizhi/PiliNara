@@ -5,6 +5,7 @@ import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/models_new/space/space_opus/item.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class SpaceOpusItem extends StatelessWidget {
   const SpaceOpusItem({
@@ -17,7 +18,7 @@ class SpaceOpusItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasPic = item.cover?.url?.isNotEmpty == true;
-    return Card(
+    return PrismCard(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
       child: InkWell(
         onTap: () => PageUtils.pushDynFromId(id: item.opusId!),

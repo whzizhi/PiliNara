@@ -5,6 +5,7 @@ import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class HistoryBaseController extends GetxController {
   RxBool pauseStatus = false.obs;
@@ -16,9 +17,9 @@ class HistoryBaseController extends GetxController {
 
   // 清空观看历史
   void onClearHistory(BuildContext context, VoidCallback onSuccess) {
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('提示'),
         content: const Text('啊叻？你要清空历史记录功能吗？'),
         actions: [
@@ -52,9 +53,9 @@ class HistoryBaseController extends GetxController {
   // 暂停观看历史
   void onPauseHistory(BuildContext context) {
     final pauseStatus = !this.pauseStatus.value;
-    showDialog(
+    prismShowDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PrismAlertDialog(
         title: const Text('提示'),
         content: Text(pauseStatus ? '啊叻？你要暂停历史记录功能吗？' : '啊叻？要恢复历史记录功能吗？'),
         actions: [

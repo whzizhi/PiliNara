@@ -20,6 +20,7 @@ import 'package:PiliPlus/utils/request_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class RepostPanel extends CommonRichTextPubPage {
   const RepostPanel({
@@ -171,7 +172,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
     _buildRefWidget(),
   ];
 
-  Widget _buildRefWidget() => Card(
+  Widget _buildRefWidget() => PrismCard(
     margin: const EdgeInsets.symmetric(horizontal: 16),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(12)),

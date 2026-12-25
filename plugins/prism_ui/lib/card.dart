@@ -5,6 +5,7 @@ import 'package:prism_ui/common_button.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/icons/icons.dart';
 import 'package:prism_ui/list_leading_space.dart';
+import 'package:prism_ui/liquid_glass.dart';
 import 'package:prism_ui/metrics.dart';
 import 'package:prism_ui/models.dart';
 import 'package:prism_ui/shape.dart';
@@ -116,6 +117,7 @@ class Card extends StatelessWidget {
     this.inert = false,
     this.fillsSelection = false,
     this.fill,
+    this.glass,
     required this.child,
   }) : isSelected = isSelected ?? false;
 
@@ -131,6 +133,10 @@ class Card extends StatelessWidget {
   /// The resting fill in place of the card's level; transparent where what
   /// the card sits on already has that color.
   final Color? fill;
+
+  /// [prism] 卡面是否走液态玻璃。null 时跟随 [LiquidGlassScope]；
+  /// 列表行、芯片这种小而密或外面已经有玻璃的卡会显式传 false。
+  final bool? glass;
   final bool isError;
   final void Function()? onPressed;
   final Widget child;
@@ -176,12 +182,19 @@ class Card extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final level = context.raisedSurfaceLevel;
     final content = _contentColorsOf(colorScheme);
+    final restingFill = switch ((isError, _filled)) {
+      (true, _) => colorScheme.errorContainer,
+      (_, true) => colorScheme.primary,
+      _ => fill ?? level.colorOf(colorScheme),
+    };
+    // [prism] FlClash 液态玻璃卡面：LiquidGlassScope 打开时把卡面交给 prism 的
+    // LiquidGlass（折射 + 色散 + 高光）；关掉、选中实心、错误态，或调用方自己
+    // 给了透明底（外面已经有一层玻璃）时，退回原来的不透明卡面。
+    final wantGlass = glass ?? LiquidGlassScope.of(context);
+    final useGlass =
+        wantGlass && !_filled && !isError && restingFill.a > 0.001;
     final card = PressSurface(
-      fill: switch ((isError, _filled)) {
-        (true, _) => colorScheme.errorContainer,
-        (_, true) => colorScheme.primary,
-        _ => fill ?? level.colorOf(colorScheme),
-      },
+      fill: useGlass ? const Color(0x00000000) : restingFill,
       shape: shape ?? AppShape.all(radius ?? AppCorner.md),
       inkColor: _filled ? content.text : null,
       ringColor: isError ? colorScheme.error : null,
@@ -208,7 +221,39 @@ class Card extends StatelessWidget {
         ),
       ),
     );
-    return enterAnimated ? FadeScaleEnterBox(child: card) : card;
+    if (!useGlass) {
+      return enterAnimated ? FadeScaleEnterBox(child: card) : card;
+    }
+    final glassCard = LiquidGlass(
+      style: LiquidGlassStyle(
+        tint: restingFill.withValues(alpha: 0.62),
+        blur: 12,
+        saturation: 2,
+        refraction: 24,
+        bevel: 12,
+        rim: 0.28,
+        rimWidth: 1.2,
+        rimTail: 0.17,
+        rimFocus: 1,
+        rimAdded: 0.38,
+        hairline: 0.25,
+        hairlineSide: 0.75,
+      ),
+      borderRadius: _glassRadiusOf(context),
+      child: card,
+    );
+    return enterAnimated ? FadeScaleEnterBox(child: glassCard) : glassCard;
+  }
+
+  BorderRadius _glassRadiusOf(BuildContext context) {
+    final geometry = switch (shape) {
+      RoundedSuperellipseBorder(:final borderRadius) => borderRadius,
+      RoundedRectangleBorder(:final borderRadius) => borderRadius,
+      CircleBorder() => const BorderRadius.all(Radius.circular(1000)),
+      _ => null,
+    };
+    return (geometry ?? BorderRadius.circular(radius ?? AppCorner.md))
+        .resolve(Directionality.of(context));
   }
 
   static KeyEventResult _enterActionOnRight(FocusNode _, KeyEvent event) {

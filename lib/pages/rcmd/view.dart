@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class RcmdPage extends StatefulWidget {
   const RcmdPage({super.key});
@@ -104,7 +105,7 @@ class _RcmdPageState extends State<RcmdPage>
                         onTap: () => controller
                           ..animateToTop()
                           ..onRefresh(),
-                        child: Card(
+                        child: PrismCard(
                           child: Container(
                             alignment: Alignment.center,
                             padding: const .symmetric(horizontal: 10),

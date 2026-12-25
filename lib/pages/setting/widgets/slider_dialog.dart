@@ -2,6 +2,7 @@ import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class SliderDialog extends StatefulWidget {
   const SliderDialog({
@@ -72,7 +73,7 @@ class _SliderDialogState extends State<SliderDialog> {
         ),
       );
     }
-    return AlertDialog(
+    return PrismAlertDialog(
       title: widget.title,
       contentPadding: const .only(top: 20, left: 8, right: 8, bottom: 8),
       content: SizedBox(

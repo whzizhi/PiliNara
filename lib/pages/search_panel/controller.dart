@@ -14,6 +14,7 @@ import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class SearchPanelController<R extends SearchNumData<T>, T>
     extends CommonListController<R, T> {
@@ -243,7 +244,7 @@ class SearchPanelController<R extends SearchNumData<T>, T>
     required ThemeData theme,
     required bool isInclude,
   }) async {
-    final result = await showDialog<List<String>>(
+    final result = await prismShowDialog<List<String>>(
       context: context,
       builder: (context) => ListEditorDialog(
         title: title,

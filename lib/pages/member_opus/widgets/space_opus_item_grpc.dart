@@ -7,6 +7,7 @@ import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:flutter/foundation.dart' show clampDouble;
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_card.dart';
 
 class SpaceOpusItemGrpc extends StatelessWidget {
   const SpaceOpusItemGrpc({
@@ -23,7 +24,7 @@ class SpaceOpusItemGrpc extends StatelessWidget {
     final coverPic = hasPic ? flowItemOpus.coverPic : null;
     final hasExtend = item.hasExtend();
     final extend = hasExtend ? item.extend : null;
-    return Card(
+    return PrismCard(
       shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
       child: InkWell(
         onTap: () => PageUtils.pushDynFromId(id: item.oid.toString()),

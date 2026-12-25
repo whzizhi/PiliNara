@@ -23,6 +23,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class PostPanel extends CommonSlidePage {
   const PostPanel({
@@ -128,9 +129,9 @@ class PostPanel extends CommonSlidePage {
                   ],
                 );
                 if (PlatformUtils.isDesktop || MediaQuery.isTabletOf(context)) {
-                  res = await showDialog<String>(
+                  res = await prismShowDialog<String>(
                     context: context,
-                    builder: (context) => AlertDialog(
+                    builder: (context) => PrismAlertDialog(
                       content: textField,
                       title: Text(
                         '${isFirst ? '开始' : '结束'}: ',
@@ -303,9 +304,9 @@ class _PostPanelState extends State<PostPanel>
               ),
               child: FloatingActionButton(
                 tooltip: '提交',
-                onPressed: () => showDialog(
+                onPressed: () => prismShowDialog(
                   context: context,
-                  builder: (context) => AlertDialog(
+                  builder: (context) => PrismAlertDialog(
                     title: const Text('确定无误再提交'),
                     actions: [
                       TextButton(
