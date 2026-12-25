@@ -1,4 +1,5 @@
 import 'dart:async' show StreamSubscription, Timer;
+import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'dart:convert' show jsonDecode, utf8;
 import 'dart:io' show Platform, File;
 import 'dart:typed_data' show Uint8List;
@@ -1427,7 +1428,7 @@ class HeaderControlState extends State<HeaderControl>
               const Expanded(child: Text('保存字幕')),
               const Text('格式: ', style: TextStyle(fontSize: 14)),
               Builder(
-                builder: (context) => PopupMenuButton<SubtitleFormat>(
+                builder: (context) => StaticPopupMenuButton<SubtitleFormat>(
                   tooltip: '',
                   initialValue: format,
                   onSelected: (value) {

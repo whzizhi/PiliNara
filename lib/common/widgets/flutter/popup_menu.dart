@@ -6,6 +6,8 @@
 
 import 'package:material_ui/material_ui.dart' hide PopupMenuItem;
 import 'package:material_ui/material_ui.dart' as material show PopupMenuItem;
+import 'package:PiliPlus/prism/prism_menu.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 
 const _kDefaultPopupMenuPadding = EdgeInsets.all(8);
 const _kMd3eMenuContainerRadius = BorderRadius.all(Radius.circular(16));
@@ -51,6 +53,15 @@ Future<T?> showStaticPositionMenu<T>({
     ),
     Offset.zero & overlay.size,
   );
+  if (Pref.flclashStyle) {
+    return showPrismMenu<T>(
+      context: context,
+      position: position,
+      items: items,
+      initialValue: initialValue,
+      useRootNavigator: useRootNavigator,
+    );
+  }
   return showMenu<T>(
     context: context,
     position: position,
