@@ -366,9 +366,12 @@ class AnchoredPopupRoute<T> extends PopupRoute<T> {
                 colorScheme,
               ).colorOf(colorScheme),
               shadows: menuShadows(colorScheme),
+              // Open on the menu's own glass: `regular` carries a bright rim
+              // that lerps out as the platter lands, which reads as the edge
+              // flashing bright and then dimming.
               glass: glass
                   ? (
-                      from: LiquidGlassStyle.regular(colorScheme),
+                      from: LiquidGlassStyle.menu(colorScheme),
                       to: LiquidGlassStyle.menu(colorScheme),
                       rim: LiquidGlassRim.menu(colorScheme),
                       coarse:
