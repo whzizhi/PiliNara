@@ -1757,7 +1757,7 @@ abstract final class Pref {
   static PrismGlassLevel get prismGlassLevel =>
       PrismGlassLevel.values[_setting.get(
         SettingBoxKey.prismGlassLevel,
-        defaultValue: PrismGlassLevel.balanced.index,
+        defaultValue: PrismGlassLevel.full.index,
       )];
 
   static bool get enableCurrentPageRefresh => _setting.get(

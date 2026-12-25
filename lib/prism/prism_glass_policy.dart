@@ -26,27 +26,16 @@ class PrismGlassState {
   int get hashCode => Object.hash(enabled, ultra);
 }
 
-/// 「一次性的玻璃许可」：均衡档下弹窗打开前申请，关闭后必须 release。
+/// 兼容旧调用点的空许可：现在玻璃按档位常驻，不再需要临时开启/归还。
 class PrismGlassLease {
-  PrismGlassLease._(this._policy);
-
-  final PrismGlassPolicy _policy;
-  bool _released = false;
-
-  void release() {
-    if (_released) {
-      return;
-    }
-    _released = true;
-    _policy._releaseTransient();
-  }
+  void release() {}
 }
 
 /// 按「档位 + 系统省电模式 + 前后台」决定要不要真跑液态玻璃。
 ///
-/// - 完整：前台且未开省电 → 允许，ultra 质量；
-/// - 均衡：默认不跑，只有弹窗等短时浮层通过 [leaseTransient] 临时开一次 standard；
-/// - 省电：永远不跑。
+/// - 完整（默认）：前台且未开省电 → 允许，ultra 质量（FlClash 原版观感）；
+/// - 标准：前台且未开省电 → 允许，standard 质量（保留磨砂，少些折射细节）；
+/// - 省电：永远不跑，纯色圆角兜底。
 class PrismGlassPolicy with WidgetsBindingObserver {
   PrismGlassPolicy._() {
     WidgetsBinding.instance.addObserver(this);
@@ -62,7 +51,6 @@ class PrismGlassPolicy with WidgetsBindingObserver {
 
   bool _resumed = true;
   bool _batterySaver = false;
-  int _transient = 0;
   Timer? _timer;
 
   /// 设置项改完档位后调一下，重新计算状态。
@@ -71,23 +59,8 @@ class PrismGlassPolicy with WidgetsBindingObserver {
     _update();
   }
 
-  /// 均衡档下，为弹窗这类短暂浮层申请一次标准玻璃；不需要时返回 null。
-  PrismGlassLease? leaseTransient() {
-    if (Pref.prismGlassLevel != PrismGlassLevel.balanced || !_resumed) {
-      return null;
-    }
-    _transient++;
-    _update();
-    return PrismGlassLease._(this);
-  }
-
-  void _releaseTransient() {
-    if (_transient == 0) {
-      return;
-    }
-    _transient--;
-    _update();
-  }
+  /// 兼容旧调用：玻璃已常驻，返回 null 即可。
+  PrismGlassLease? leaseTransient() => null;
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -125,7 +98,7 @@ class PrismGlassPolicy with WidgetsBindingObserver {
     final next = switch (level) {
       PrismGlassLevel.full => PrismGlassState(enabled: active, ultra: active),
       PrismGlassLevel.balanced => PrismGlassState(
-        enabled: active && _transient > 0,
+        enabled: active,
         ultra: false,
       ),
       PrismGlassLevel.saver => const PrismGlassState(
@@ -139,9 +112,9 @@ class PrismGlassPolicy with WidgetsBindingObserver {
     state.value = next;
   }
 
-  /// 只有「完整」档在前台时才低频查一下省电模式，其余档位零轮询。
+  /// 只有「完整 / 标准」档在前台时才低频查一下省电模式，省电档零轮询。
   void _syncTimer(PrismGlassLevel level) {
-    final needTimer = level == PrismGlassLevel.full && _resumed;
+    final needTimer = level != PrismGlassLevel.saver && _resumed;
     if (needTimer) {
       _timer ??= Timer.periodic(
         const Duration(seconds: 60),

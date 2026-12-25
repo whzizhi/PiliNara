@@ -6,6 +6,7 @@
 export 'prism_dialog.dart';
 export 'prism_dock.dart';
 export 'prism_fields.dart';
+export 'prism_frosted.dart';
 export 'prism_glass_level.dart';
 export 'prism_glass_policy.dart';
 export 'prism_glyphs.dart';

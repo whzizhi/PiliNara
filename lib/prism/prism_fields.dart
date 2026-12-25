@@ -1,9 +1,10 @@
+import 'package:PiliPlus/prism/prism_frosted.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/icons/glyph_icon.dart' show GlyphIcon;
 import 'package:prism_ui/icons/glyphs.dart' show Glyphs;
 import 'package:prism_ui/prism_ui.dart' as prism;
 
-/// FlClash 风格的「点一下就跳搜索页」搜索胶囊。
+/// FlClash 风格的「点一下就跳搜索页」搜索胶囊（磨砂玻璃底）。
 class PrismSearchCapsule extends StatelessWidget {
   const PrismSearchCapsule({
     super.key,
@@ -21,39 +22,43 @@ class PrismSearchCapsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = prism.Theme.of(context).colorScheme;
-    return prism.Card(
+    return PrismFrosted(
       radius: height / 2,
-      padding: EdgeInsets.zero,
-      onPressed: onTap,
-      child: SizedBox(
-        height: height,
-        child: Row(
-          children: [
-            const SizedBox(width: 14),
-            GlyphIcon(Glyphs.search, size: 20, color: cs.onSurfaceVariant),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                hint,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 15, color: cs.onSurfaceVariant),
-              ),
-            ),
-            if (trailing != null) ...[
-              const SizedBox(width: 8),
-              trailing!,
-              const SizedBox(width: 8),
-            ] else
+      child: prism.Card(
+        radius: height / 2,
+        fill: Colors.transparent,
+        padding: EdgeInsets.zero,
+        onPressed: onTap,
+        child: SizedBox(
+          height: height,
+          child: Row(
+            children: [
               const SizedBox(width: 14),
-          ],
+              GlyphIcon(Glyphs.search, size: 20, color: cs.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  hint,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 15, color: cs.onSurfaceVariant),
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 8),
+                trailing!,
+                const SizedBox(width: 8),
+              ] else
+                const SizedBox(width: 14),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// prism 的输入框搜索框（搜索页 / 设置搜索页 / 弹层内搜索用）。
+/// prism 的输入框搜索框（磨砂玻璃底；搜索页 / 设置搜索页 / 弹层内搜索用）。
 class PrismSearchField extends StatelessWidget {
   const PrismSearchField({
     super.key,
@@ -78,15 +83,19 @@ class PrismSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return prism.SearchField(
-      controller: controller,
-      focusNode: focusNode,
-      autofocus: autofocus,
-      height: height,
-      hintText: hintText,
-      onChanged: onChanged,
-      onSubmitted: onSubmitted,
-      trailing: trailing,
+    return PrismFrosted(
+      radius: height / 2,
+      child: prism.SearchField(
+        controller: controller,
+        focusNode: focusNode,
+        autofocus: autofocus,
+        height: height,
+        fill: Colors.transparent,
+        hintText: hintText,
+        onChanged: onChanged,
+        onSubmitted: onSubmitted,
+        trailing: trailing,
+      ),
     );
   }
 }
