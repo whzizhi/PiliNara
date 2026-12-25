@@ -6,8 +6,8 @@ import 'package:PiliPlus/pages/member_opus/widgets/opus_grid.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart'
-import 'package:PiliPlus/prism/prism_card.dart';
     hide SliverGridDelegateWithMaxCrossAxisExtent;
+import 'package:PiliPlus/prism/prism_card.dart';
 
 const double _kOpusChildRatio = 0.85;
 const _kGridDelegate = OpusGridDelegate(

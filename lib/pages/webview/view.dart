@@ -25,8 +25,8 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_all_linux/webview_all_linux.dart';
 import 'package:webview_platform_interface/webview_platform_interface.dart'
-import 'package:PiliPlus/prism/prism_dialog.dart';
     hide WebResourceResponse;
+import 'package:PiliPlus/prism/prism_dialog.dart';
 
 final _prefixRegex = RegExp(r'^(?!(https?://))\S+://', caseSensitive: false);
 
