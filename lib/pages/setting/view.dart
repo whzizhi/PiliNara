@@ -11,13 +11,16 @@ import 'package:PiliPlus/pages/setting/dynamics_setting.dart';
 import 'package:PiliPlus/pages/setting/reply_setting.dart';
 import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
 import 'package:PiliPlus/pages/webdav/view.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class _SettingsModel {
   final SettingType type;
@@ -191,7 +194,110 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  /// FlClash 风：把 11 个入口重新分成 5 组卡片（允许重排）。
+  static const _historyGroups = <(String, List<SettingType>)>[
+    ('播放与内容', [
+      SettingType.playSetting,
+      SettingType.dmSetting,
+      SettingType.videoSetting,
+      SettingType.replySetting,
+    ]),
+    ('推荐与动态', [
+      SettingType.recommendSetting,
+      SettingType.dynamicsSetting,
+    ]),
+    ('外观与接口', [
+      SettingType.styleSetting,
+      SettingType.extraSetting,
+    ]),
+  ];
+
+  static const _dataGroups = <(String, List<SettingType>)>[
+    ('数据与关于', [
+      SettingType.webdavSetting,
+      SettingType.about,
+    ]),
+  ];
+
+  _SettingsModel _itemOf(SettingType type) =>
+      _items.firstWhere((e) => e.type == type);
+
+  Widget _prismTypeRow(SettingType type, ThemeData theme) {
+    final item = _itemOf(type);
+    return PrismSettingRow(
+      leading: item.icon,
+      title: Text(item.type.title),
+      subtitle: item.subtitle == null
+          ? null
+          : Text(item.subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis),
+      isSelected: !_isPortrait && _type == type,
+      onTap: () => _toPage(type),
+    );
+  }
+
+  Widget _buildPrismList(ThemeData theme) {
+    final padding = MediaQuery.viewPaddingOf(context);
+    final children = <Widget>[
+      PrismSearchCapsule(
+        hint: '搜索设置',
+        onTap: () => Get.toNamed('/settingsSearch'),
+      ),
+    ];
+    for (final (title, types) in _historyGroups) {
+      children.add(
+        prism.generateSection(
+          title: title,
+          items: [for (final t in types) _prismTypeRow(t, theme)],
+        ),
+      );
+    }
+    // 账号与隐私：privacySetting + 切换账号 / 退出登录
+    children.add(
+      prism.generateSection(
+        title: '账号与隐私',
+        items: [
+          if (SettingType.privacySetting
+              case final privacy) _prismTypeRow(privacy, theme),
+          PrismSettingRow(
+            leading: const Icon(Icons.switch_account_outlined),
+            title: const Text('切换账号'),
+            onTap: () => LoginPageController.switchAccountDialog(context),
+          ),
+          Obx(
+            () => _noAccount.value
+                ? const SizedBox.shrink()
+                : PrismSettingRow(
+                    leading: const Icon(Icons.logout_outlined),
+                    title: const Text('退出登录'),
+                    onTap: () => _logoutDialog(context),
+                  ),
+          ),
+        ],
+      ),
+    );
+    for (final (title, types) in _dataGroups) {
+      children.add(
+        prism.generateSection(
+          title: title,
+          items: [for (final t in types) _prismTypeRow(t, theme)],
+          last: true,
+        ),
+      );
+    }
+    return prism.SectionsView(
+      bottom: padding.bottom + 100,
+      children: children,
+    );
+  }
+
   Widget _buildList(ThemeData theme) {
+    if (Pref.flclashStyle) {
+      return _buildPrismList(theme);
+    }
+    return _buildMaterialList(theme);
+  }
+
+  Widget _buildMaterialList(ThemeData theme) {
     final padding = MediaQuery.viewPaddingOf(context);
     TextStyle titleStyle = theme.textTheme.titleMedium!;
     TextStyle subTitleStyle = theme.textTheme.labelMedium!.copyWith(

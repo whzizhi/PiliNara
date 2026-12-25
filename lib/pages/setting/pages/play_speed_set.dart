@@ -13,6 +13,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class PlaySpeedPage extends StatefulWidget {
   const PlaySpeedPage({super.key});
@@ -114,7 +115,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
 
   // 设定倍速弹窗
   void showBottomSheet(ThemeData theme, int index) {
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

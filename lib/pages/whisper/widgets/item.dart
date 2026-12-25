@@ -23,6 +23,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/prism/prism_menu.dart';
 
 class WhisperSessionItem extends StatelessWidget {
   const WhisperSessionItem({
@@ -128,7 +129,7 @@ class WhisperSessionItem extends StatelessWidget {
         ),
       ),
       onSecondaryTapUp: PlatformUtils.isDesktop
-          ? (details) => showMenu(
+          ? (details) => showPrismMenu(
               context: context,
               position: PageUtils.menuPosition(details.globalPosition),
               clipBehavior: Clip.antiAlias,

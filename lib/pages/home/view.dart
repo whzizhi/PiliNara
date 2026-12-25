@@ -6,6 +6,7 @@ import 'package:PiliPlus/pages/common/common_page.dart';
 import 'package:PiliPlus/pages/home/controller.dart';
 import 'package:PiliPlus/pages/home/home_preview_scope.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/pages/mine/controller.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
@@ -46,6 +47,20 @@ class _HomePageState extends CommonPageState<HomePage>
     super.build(context);
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
+      if (Pref.flclashStyle) {
+        // [prism] FlClash 风分段 Tab：少 Tab 用 SegmentedControl，多 Tab 用胶囊条
+        tabBar = Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 6),
+          child: ListenableBuilder(
+            listenable: _homeController.tabController,
+            builder: (context, _) => PrismTabs(
+              labels: _homeController.tabs.map((e) => e.label).toList(),
+              index: _homeController.tabController.index,
+              onChanged: _onTabTap,
+            ),
+          ),
+        );
+      } else {
       tabBar = Padding(
         padding: const EdgeInsets.only(top: 4),
         child: SizedBox(
@@ -72,6 +87,7 @@ class _HomePageState extends CommonPageState<HomePage>
           ),
         ),
       );
+      }
     } else {
       tabBar = const SizedBox(height: 6);
     }
@@ -95,7 +111,140 @@ class _HomePageState extends CommonPageState<HomePage>
     );
   }
 
+  static const double _prismTopBarHeight = 98.0;
+
+  @override
+  double get topBarHeight =>
+      Pref.flclashStyle ? _prismTopBarHeight : Style.topBarHeight;
+
+  void _onTabTap(int index) {
+    final tc = _homeController.tabController;
+    feedBack();
+    if (tc.index == index) {
+      if (Pref.enableCurrentPageRefresh) {
+        _homeController.toTopAndRefresh();
+      } else {
+        _homeController.animateToTop();
+      }
+      return;
+    }
+    tc.animateTo(index);
+  }
+
+  void _openSearch() {
+    Get.toNamed(
+      '/search',
+      parameters: _homeController.enableSearchWord
+          ? {'hintText': _homeController.defaultSearch.value}
+          : null,
+    );
+  }
+
+  Widget _prismSearchCapsule() {
+    return SizedBox(
+      height: 44,
+      child: Obx(
+        () => PrismSearchCapsule(
+          hint: _homeController.defaultSearch.value,
+          onTap: _openSearch,
+        ),
+      ),
+    );
+  }
+
+  /// FlClash 原生风顶栏：大标题（当前 Tab）+ 消息/头像 + 圆角搜索胶囊。
+  Widget _buildPrismTopBar() {
+    const padding = EdgeInsets.fromLTRB(16, 6, 8, 4);
+    final child = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: ListenableBuilder(
+                listenable: _homeController.tabController,
+                builder: (context, _) {
+                  final tabs = _homeController.tabs;
+                  final idx = tabs.isEmpty
+                      ? 0
+                      : _homeController.tabController.index.clamp(
+                          0,
+                          tabs.length - 1,
+                        );
+                  return Text(
+                    tabs.isEmpty ? '首页' : tabs[idx].label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      height: 1.15,
+                      color: _colorScheme.onSurface,
+                    ),
+                  );
+                },
+              ),
+            ),
+            msgBadge(_mainController),
+            userAvatar(
+              colorScheme: _colorScheme,
+              mainController: _mainController,
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        _prismSearchCapsule(),
+      ],
+    );
+    if (_homeController.hideTopBar) {
+      if (_mainController.barOffset case final barOffset?) {
+        return Obx(
+          () {
+            final offset = barOffset.value;
+            return CustomHeightWidget(
+              offset: Offset(0, -offset),
+              height: _prismTopBarHeight - offset,
+              child: Padding(padding: padding, child: child),
+            );
+          },
+        );
+      }
+      if (_homeController.showTopBar case final showTopBar?) {
+        final bar = Container(
+          height: _prismTopBarHeight,
+          padding: padding,
+          child: child,
+        );
+        return Obx(() {
+          final showSearchBar = showTopBar.value;
+          return AnimatedOpacity(
+            opacity: showSearchBar ? 1 : 0,
+            duration: const Duration(milliseconds: 300),
+            child: ClipRect(
+              child: AnimatedAlign(
+                alignment: Alignment.bottomCenter,
+                curve: Curves.easeInOutCubicEmphasized,
+                duration: const Duration(milliseconds: 500),
+                heightFactor: showSearchBar ? 1 : 0,
+                child: bar,
+              ),
+            ),
+          );
+        });
+      }
+    }
+    return Container(
+      height: _prismTopBarHeight,
+      padding: padding,
+      child: child,
+    );
+  }
+
   Widget customAppBar() {
+    if (Pref.flclashStyle) {
+      return _buildPrismTopBar();
+    }
     const padding = EdgeInsets.fromLTRB(14, 6, 14, 0);
     final child = Row(
       children: [

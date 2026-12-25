@@ -26,6 +26,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class LiveHeaderControl extends StatefulWidget {
   const LiveHeaderControl({
@@ -367,7 +368,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
       SmartDialog.showToast('直播流信息未就绪');
       return;
     }
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

@@ -16,6 +16,7 @@ import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class DynMentionPanel extends StatefulWidget {
   const DynMentionPanel({
@@ -35,26 +36,17 @@ class DynMentionPanel extends StatefulWidget {
     ValueChanged<double>? onCachePos,
     MentionItem? top,
   }) {
-    return showModalBottomSheet(
+    return prismModalSheet(
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
       constraints: BoxConstraints(
         maxWidth: min(600, MediaQuery.shortestSideOf(context)),
       ),
-      builder: (context) => DraggableScrollableSheet(
-        expand: false,
-        snap: true,
-        minChildSize: 0,
-        maxChildSize: 1,
-        initialChildSize: offset == 0 ? 0.65 : 1,
-        initialScrollOffset: offset,
-        snapSizes: const [0.65],
-        builder: (context, scrollController) => DynMentionPanel(
-          scrollController: scrollController,
-          onCachePos: onCachePos,
-          top: top,
-        ),
+      builder: (context) => DynMentionPanel(
+        scrollController: PrimaryScrollController.maybeOf(context),
+        onCachePos: onCachePos,
+        top: top,
       ),
     );
   }

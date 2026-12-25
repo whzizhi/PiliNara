@@ -42,6 +42,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:html/parser.dart' as parser;
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class ArticlePage extends StatefulWidget {
   const ArticlePage({super.key});
@@ -547,7 +548,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                               return;
                             }
                             final summary = controller.summary;
-                            showModalBottomSheet(
+                            prismModalSheet(
                               context: context,
                               isScrollControlled: true,
                               useSafeArea: true,

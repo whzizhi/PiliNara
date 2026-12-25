@@ -1,5 +1,7 @@
 import 'package:PiliPlus/utils/extension/num_ext.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class DualSliderDialog extends StatefulWidget {
   final double value1;
@@ -42,8 +44,62 @@ class _DualSliderDialogState extends State<DualSliderDialog> {
     _tempValue2 = widget.value2;
   }
 
+  static String _titleText(Widget title) =>
+      title is Text ? (title.data ?? '') : '';
+
   @override
   Widget build(BuildContext context) {
+    if (Pref.flclashStyle) {
+      return prism.AlertDialog(
+        title: _titleText(widget.title),
+        actions: [
+          prism.TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('取消'),
+          ),
+          prism.TextButton(
+            onPressed: () =>
+                Navigator.pop(context, (_tempValue1, _tempValue2)),
+            child: const Text('确定'),
+          ),
+        ],
+        child: Column(
+          mainAxisSize: .min,
+          children: [
+            widget.description1,
+            SizedBox(
+              height: 48,
+              child: prism.Slider(
+                value: _tempValue1,
+                min: widget.min,
+                max: widget.max,
+                divisions: widget.divisions,
+                label:
+                    '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
+                onChanged: (double value) => setState(() {
+                  _tempValue1 = value.toPrecision(widget.precise);
+                }),
+              ),
+            ),
+            widget.description2,
+            SizedBox(
+              height: 48,
+              child: prism.Slider(
+                value: _tempValue2,
+                min: widget.min,
+                max: widget.max,
+                divisions: widget.divisions,
+                label:
+                    '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
+                onChanged: (double value) => setState(() {
+                  _tempValue2 = value.toPrecision(widget.precise);
+                }),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return AlertDialog(
       title: widget.title,
       contentPadding: const EdgeInsets.only(

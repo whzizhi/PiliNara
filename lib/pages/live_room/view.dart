@@ -63,6 +63,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 const baseWhite = Color(0xFFEEEEEE);
 
@@ -1214,7 +1215,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (liveController.ruid case final ruid?) {
       final resumeEpoch = _onPushPopupRoute();
       final heightFactor = PlatformUtils.isMobile && !isPortrait ? 1.0 : 0.7;
-      showModalBottomSheet(
+      prismModalSheet(
         context: context,
         useSafeArea: true,
         clipBehavior: .hardEdge,

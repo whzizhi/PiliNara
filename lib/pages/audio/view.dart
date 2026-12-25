@@ -47,6 +47,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
@@ -245,7 +246,7 @@ class _AudioPageState extends State<AudioPage> {
       final scrollController = ScrollController(
         initialScrollOffset: initialScrollOffset,
       );
-      showModalBottomSheet(
+      prismModalSheet(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -494,7 +495,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showPlaySettings() {
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -626,7 +627,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showMore() {
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

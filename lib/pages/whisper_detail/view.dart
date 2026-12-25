@@ -31,6 +31,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart' hide TextField;
 import 'package:mime/mime.dart';
+import 'package:PiliPlus/prism/prism_menu.dart';
 
 const _kMaxExtent = 625.0;
 const _kConstraints = BoxConstraints(maxWidth: _kMaxExtent);
@@ -177,7 +178,7 @@ class _WhisperDetailPageState
                     onLongPress: () => onLongPress(index, item, isOwner),
                     onSecondaryTapUp: PlatformUtils.isDesktop
                         ? (e) =>
-                              _showMenu(e.globalPosition, index, item, isOwner)
+                              _showPrismMenu(e.globalPosition, index, item, isOwner)
                         : null,
                     isOwner: isOwner,
                   );
@@ -193,8 +194,8 @@ class _WhisperDetailPageState
     };
   }
 
-  void _showMenu(Offset offset, int index, Msg item, bool isOwner) {
-    showMenu(
+  void _showPrismMenu(Offset offset, int index, Msg item, bool isOwner) {
+    showPrismMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       clipBehavior: Clip.antiAlias,

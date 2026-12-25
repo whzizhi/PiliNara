@@ -36,6 +36,7 @@ import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_menu.dart';
 
 class ImageModel {
   ImageModel({
@@ -142,10 +143,10 @@ class ImageGridView extends StatelessWidget {
 
   static bool enableImgMenu = Pref.enableImgMenu;
 
-  void _showMenu(BuildContext context, int index, Offset offset) {
+  void _showPrismMenu(BuildContext context, int index, Offset offset) {
     HapticFeedback.mediumImpact();
     final item = picArr[index];
-    showMenu(
+    showPrismMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       clipBehavior: Clip.antiAlias,
@@ -204,10 +205,10 @@ class ImageGridView extends StatelessWidget {
         picArr: picArr,
         onTap: (index) => _onTap(context, index),
         onSecondaryTapUp: enableImgMenu && PlatformUtils.isDesktop
-            ? (index, offset) => _showMenu(context, index, offset)
+            ? (index, offset) => _showPrismMenu(context, index, offset)
             : null,
         onLongPressStart: enableImgMenu && PlatformUtils.isMobile
-            ? (index, offset) => _showMenu(context, index, offset)
+            ? (index, offset) => _showPrismMenu(context, index, offset)
             : null,
         builder: (BuildContext context, ImageGridInfo info) {
           final width = info.size.width;

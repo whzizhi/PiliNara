@@ -61,6 +61,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:protobuf/protobuf.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 part 'package:PiliPlus/common/widgets/context_menu/reply_menu_helper.dart';
 
@@ -448,7 +449,7 @@ class ReplyItemGrpc extends StatelessWidget {
   static bool enableWordRe = Pref.enableWordRe;
   static int? replyLengthLimit = Pref.replyLengthLimit;
 
-  void _showMore(BuildContext context) => showModalBottomSheet(
+  void _showMore(BuildContext context) => prismModalSheet(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -883,7 +884,7 @@ class ReplyItemGrpc extends StatelessWidget {
   }) {
     final (padding, borderRadius) = _subReplyDecoration(index, length);
 
-    void showMore() => showModalBottomSheet(
+    void showMore() => prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

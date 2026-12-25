@@ -24,6 +24,7 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class FavDetailPage extends StatefulWidget {
   const FavDetailPage({super.key});
@@ -261,7 +262,7 @@ class _FavDetailPageState extends State<FavDetailPage>
                 ),
               if (BiliUtils.isPublicFav(folderInfo.attr))
                 PopupMenuItem(
-                  onTap: () => showModalBottomSheet(
+                  onTap: () => prismModalSheet(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,

@@ -1,5 +1,7 @@
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class MultiSelectDialog<T> extends StatefulWidget {
   final Iterable<T> initValues;
@@ -26,9 +28,49 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
     _tempValues = widget.initValues.toSet();
   }
 
+  void _toggle(T key) {
+    if (_tempValues.contains(key)) {
+      _tempValues.remove(key);
+    } else {
+      _tempValues.add(key);
+    }
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (Pref.flclashStyle) {
+      return prism.AlertDialog(
+        title: widget.title,
+        actions: [
+          prism.TextButton(
+            onPressed: Get.back,
+            child: const Text('取消'),
+          ),
+          prism.TextButton(
+            onPressed: () => Get.back(result: _tempValues),
+            child: const Text('确定'),
+          ),
+        ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 360),
+          child: SingleChildScrollView(
+            child: prism.generateGroup([
+              for (final i in widget.values.entries)
+                prism.DecorationListItem(
+                  title: Text(i.value),
+                  trailing: prism.Checkbox(
+                    value: _tempValues.contains(i.key),
+                    onChanged: (_) => _toggle(i.key),
+                  ),
+                  onPressed: () => _toggle(i.key),
+                ),
+            ]),
+          ),
+        ),
+      );
+    }
     return AlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.title),

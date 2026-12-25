@@ -24,6 +24,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -232,7 +233,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _openWebLogin() async {
-    final loggedIn = await showModalBottomSheet<bool>(
+    final loggedIn = await prismModalSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

@@ -94,6 +94,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart' hide Subtitle;
 import 'package:path/path.dart' as path;
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 typedef SubtitleData = ({bool isData, String id});
 
@@ -2359,7 +2360,7 @@ class VideoDetailController extends GetxController
           : cid.value;
       final index = episodes.indexWhere((e) => e.cid == targetCid);
 
-      showModalBottomSheet(
+      prismModalSheet(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,

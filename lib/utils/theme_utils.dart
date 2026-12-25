@@ -301,6 +301,40 @@ abstract final class ThemeUtils {
         ),
         side: BorderSide(color: hairline, width: 0.5),
       ),
+      tabBarTheme: theme.tabBarTheme.copyWith(
+        labelColor: cs.primary,
+        unselectedLabelColor: cs.onSurfaceVariant,
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.label,
+      ),
+      inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+        filled: true,
+        fillColor: cs.surfaceContainerHighest.withValues(alpha: 0.45),
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 10,
+        ),
+        hintStyle: TextStyle(color: cs.onSurfaceVariant, fontFamily: fontFamily),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: cs.primary, width: 1),
+        ),
+      ),
+      navigationBarTheme: theme.navigationBarTheme.copyWith(
+        backgroundColor: cs.surface,
+        indicatorColor: cs.secondaryContainer,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+      ),
     );
   }
 

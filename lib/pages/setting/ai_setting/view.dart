@@ -3,6 +3,7 @@ import 'package:PiliPlus/pages/setting/widgets/searchable_picker.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 /// M3 Filled 文本域：容器用 surfaceContainerHighest 填充、无描边，
 /// 只有底部 active indicator（聚焦时为主题色），标签浮动在填充内，
@@ -470,7 +471,7 @@ class AiSettingPage extends StatelessWidget {
     BuildContext context,
     AiSettingController controller,
   ) {
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

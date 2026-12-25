@@ -34,6 +34,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 class AuthorPanel extends StatelessWidget {
   final DynamicItemModel item;
@@ -279,7 +280,7 @@ class AuthorPanel extends StatelessWidget {
     } catch (_) {}
     final commentType = item.basic!.commentType;
 
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

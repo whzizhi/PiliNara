@@ -1,7 +1,9 @@
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
@@ -90,6 +92,32 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
     final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
       color: theme.colorScheme.outline,
     );
+
+    if (Pref.flclashStyle) {
+      final hasOnTap = widget.onTap != null;
+      return PrismSettingRow(
+        title: Text(
+          widget.title,
+          style: hasOnTap && !val
+              ? TextStyle(color: theme.colorScheme.outline)
+              : null,
+        ),
+        subtitle: widget.subtitle == null
+            ? null
+            : Text(
+                widget.subtitle!,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+        leading: widget.leading,
+        enabled: !hasOnTap || val,
+        onTap: hasOnTap ? () => widget.onTap!(context) : switchChange,
+        trailing: PrismSettingSwitch(
+          value: val,
+          onChanged: switchChange,
+        ),
+      );
+    }
 
     final switchBtn = Transform.scale(
       scale: 0.8,

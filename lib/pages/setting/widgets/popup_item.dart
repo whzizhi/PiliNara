@@ -1,7 +1,9 @@
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 import 'package:material_ui/material_ui.dart' as material show PopupMenuItem;
 
@@ -54,22 +56,8 @@ class PopupListTile<T> extends StatefulWidget {
 class _PopupListTileState<T> extends State<PopupListTile<T>> {
   final _key = PlatformUtils.isDesktop ? null : GlobalKey();
 
-  void _showButtonMenu(
-    BuildContext menuContext,
-    TapUpDetails details,
-    T value,
-  ) {
-    final thisOffset = details.globalPosition - details.localPosition;
-    final double dx;
-    if (PlatformUtils.isDesktop) {
-      dx = details.globalPosition.dx + 1;
-    } else {
-      final thisBox = context.findRenderObject();
-      final titleBox = _key!.currentContext!.findRenderObject() as RenderBox;
-      final titleOffset = titleBox.localToGlobal(.zero, ancestor: thisBox);
-      dx = thisOffset.dx + titleOffset.dx;
-    }
-    final items = widget.itemBuilder(context).map((item) {
+  List<PopupMenuEntry<T>> _buildItems(T value) {
+    return widget.itemBuilder(context).map((item) {
       if (item is CustomPopupMenuItem<T>) {
         return CustomPopupMenuItem<T>(
           value: item.value,
@@ -103,17 +91,58 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
       }
       return item;
     }).toList();
-    showMenu<T?>(
+  }
+
+  void _handleSelected(T value, T? newValue) {
+    if (!mounted) return;
+    if (newValue == null || newValue == value) return;
+    widget.onSelected(newValue, _refresh);
+  }
+
+  void _showButtonMenu(
+    BuildContext menuContext,
+    TapUpDetails details,
+    T value,
+  ) {
+    final thisOffset = details.globalPosition - details.localPosition;
+    final double dx;
+    if (PlatformUtils.isDesktop) {
+      dx = details.globalPosition.dx + 1;
+    } else {
+      final thisBox = context.findRenderObject();
+      final titleBox = _key!.currentContext!.findRenderObject() as RenderBox;
+      final titleOffset = titleBox.localToGlobal(.zero, ancestor: thisBox);
+      dx = thisOffset.dx + titleOffset.dx;
+    }
+    showPrismMenu<T?>(
       context: menuContext,
       position: RelativeRect.fromLTRB(dx, thisOffset.dy + 5, dx, 0),
-      items: items,
+      items: _buildItems(value),
       initialValue: value,
       requestFocus: false,
-    ).then<void>((newValue) {
-      if (!mounted) return;
-      if (newValue == null || newValue == value) return;
-      widget.onSelected(newValue, _refresh);
-    });
+    ).then((newValue) => _handleSelected(value, newValue));
+  }
+
+  void _showPrismButtonMenu(BuildContext rowContext, T value) {
+    final box = rowContext.findRenderObject() as RenderBox?;
+    final overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox?;
+    if (box == null || overlay == null) return;
+    final topLeft = box.localToGlobal(Offset.zero, ancestor: overlay);
+    final bottomRight = box.localToGlobal(
+      box.size.bottomRight(Offset.zero),
+      ancestor: overlay,
+    );
+    showPrismMenu<T?>(
+      context: rowContext,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(topLeft, bottomRight),
+        Offset.zero & overlay.size,
+      ),
+      items: _buildItems(value),
+      initialValue: value,
+      requestFocus: false,
+    ).then((newValue) => _handleSelected(value, newValue));
   }
 
   void _refresh() {
@@ -126,6 +155,51 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final (value, descStr) = widget.value();
+
+    if (Pref.flclashStyle) {
+      return Builder(
+        builder: (rowContext) {
+          Widget? subtitle;
+          Widget? trailing;
+          Widget title = widget.title;
+          final desc = Text(
+            descStr,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          );
+          switch (widget.descPosType) {
+            case DescPosType.subtitle:
+              subtitle = desc;
+            case DescPosType.title:
+              title = Row(
+                spacing: 12,
+                mainAxisSize: .min,
+                children: [title, desc],
+              );
+            case DescPosType.trailing:
+              trailing = desc;
+          }
+          return PrismSettingRow(
+            title: title,
+            subtitle: subtitle,
+            leading: widget.leading,
+            enabled: widget.enabled,
+            onTap: () => _showPrismButtonMenu(rowContext, value),
+            trailing: trailing == null
+                ? prismChevron(rowContext)
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      trailing,
+                      const SizedBox(width: 4),
+                      prismChevron(rowContext),
+                    ],
+                  ),
+          );
+        },
+      );
+    }
+
     Widget title = KeyedSubtree(key: _key, child: widget.title);
     Widget? subtitle;
     Widget? trailing;

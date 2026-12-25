@@ -5,10 +5,14 @@
 // 一律通过本目录下的封装来用。
 export 'prism_dialog.dart';
 export 'prism_dock.dart';
+export 'prism_fields.dart';
 export 'prism_glass_level.dart';
 export 'prism_glass_policy.dart';
 export 'prism_glyphs.dart';
 export 'prism_l10n.dart';
+export 'prism_menu.dart';
 export 'prism_scope.dart';
+export 'prism_settings.dart';
 export 'prism_sheet.dart';
+export 'prism_tabs.dart';
 export 'prism_theme.dart';

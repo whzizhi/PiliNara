@@ -18,6 +18,9 @@ import 'package:PiliPlus/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
+import 'package:PiliPlus/utils/storage_pref.dart';
 
 class SettingsSearchPage extends StatefulWidget {
   const SettingsSearchPage({super.key});
@@ -84,38 +87,65 @@ class _SettingsSearchPageState
           ),
           const SizedBox(width: 10),
         ],
-        title: TextField(
-          autofocus: true,
-          controller: _textEditingController,
-          textAlignVertical: TextAlignVertical.center,
-          onChanged: ctr!.add,
-          decoration: const InputDecoration(
-            isDense: true,
-            hintText: '搜索',
-            visualDensity: .standard,
-            border: InputBorder.none,
-          ),
-        ),
+        title: Pref.flclashStyle
+            ? PrismSearchField(
+                autofocus: true,
+                controller: _textEditingController,
+                hintText: '搜索',
+                onChanged: ctr!.add,
+              )
+            : TextField(
+                autofocus: true,
+                controller: _textEditingController,
+                textAlignVertical: TextAlignVertical.center,
+                onChanged: ctr!.add,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  hintText: '搜索',
+                  visualDensity: .standard,
+                  border: InputBorder.none,
+                ),
+              ),
       ),
-      body: ViewInsetsSafeArea(
-        child: CustomScrollView(
-          slivers: [
-            ViewSliverSafeArea(
-              sliver: Obx(
-                () => _list.isEmpty
-                    ? const HttpError()
-                    : SliverMasonryGrid(
-                        gridDelegate: gridDelegate,
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) => _list[index].widget,
-                          childCount: _list.length,
-                        ),
-                      ),
+      body: Pref.flclashStyle
+          ? ViewInsetsSafeArea(
+              child: Obx(
+                () => prism.SectionsView(
+                  bottom: 90,
+                  children: _list.isEmpty
+                      ? const [
+                          Padding(
+                            padding: EdgeInsets.only(top: 80),
+                            child: Center(child: HttpError()),
+                          ),
+                        ]
+                      : [
+                          prism.generateSection(
+                            items: _list.map((e) => e.widget).toList(),
+                          ),
+                        ],
+                ),
+              ),
+            )
+          : ViewInsetsSafeArea(
+              child: CustomScrollView(
+                slivers: [
+                  ViewSliverSafeArea(
+                    sliver: Obx(
+                      () => _list.isEmpty
+                          ? const HttpError()
+                          : SliverMasonryGrid(
+                              gridDelegate: gridDelegate,
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) => _list[index].widget,
+                                childCount: _list.length,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 

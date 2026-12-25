@@ -19,6 +19,7 @@ import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_menu.dart';
 
 part 'package:PiliPlus/common/widgets/context_menu/live_menu_helper.dart';
 
@@ -102,12 +103,12 @@ class _SuperChatCardState extends State<SuperChatCard> {
     super.dispose();
   }
 
-  void _showMenu(Offset offset, SuperChatItem item) {
+  void _showPrismMenu(Offset offset, SuperChatItem item) {
     final flag = _timer != null;
     if (flag) {
       _cancelTimer();
     }
-    showMenu(
+    showPrismMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       clipBehavior: Clip.antiAlias,
@@ -175,7 +176,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
     return _build(
       item: widget.item,
       remains: _remains,
-      showMenu: _showMenu,
+      showMenu: _showPrismMenu,
       showTime: _showTime,
     );
   }

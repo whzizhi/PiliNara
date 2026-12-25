@@ -1,5 +1,7 @@
 import 'package:PiliPlus/utils/extension/num_ext.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class SliderDialog extends StatefulWidget {
   const SliderDialog({
@@ -34,8 +36,42 @@ class _SliderDialogState extends State<SliderDialog> {
     _tempValue = widget.value;
   }
 
+  static String _titleText(Widget title) =>
+      title is Text ? (title.data ?? '') : '';
+
   @override
   Widget build(BuildContext context) {
+    if (Pref.flclashStyle) {
+      return prism.AlertDialog(
+        title: _titleText(widget.title),
+        actions: [
+          prism.TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('取消'),
+          ),
+          prism.TextButton(
+            onPressed: () => Navigator.pop(context, _tempValue),
+            child: const Text('确定'),
+          ),
+        ],
+        child: SizedBox(
+          height: 48,
+          child: prism.Slider(
+            value: _tempValue,
+            min: widget.min,
+            max: widget.max,
+            divisions: widget.divisions,
+            label:
+                '${_tempValue.toStringAsFixed(widget.precise)}${widget.suffix}',
+            onChanged: (double value) {
+              setState(() {
+                _tempValue = value.toPrecision(widget.precise);
+              });
+            },
+          ),
+        ),
+      );
+    }
     return AlertDialog(
       title: widget.title,
       contentPadding: const .only(top: 20, left: 8, right: 8, bottom: 8),

@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/prism/prism.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 
 class NormalItem extends StatefulWidget {
@@ -33,10 +35,24 @@ class _NormalItemState extends State<NormalItem> {
   @override
   Widget build(BuildContext context) {
     late final theme = Theme.of(context);
+    final subtitleText = widget.subtitle ?? widget.getSubtitle?.call();
+    if (Pref.flclashStyle) {
+      return PrismSettingRow(
+        title: Text(widget.title ?? widget.getTitle!()),
+        subtitle: subtitleText == null
+            ? null
+            : Text(subtitleText, maxLines: 3, overflow: TextOverflow.ellipsis),
+        leading: widget.leading,
+        onTap: widget.onTap == null
+            ? null
+            : () => widget.onTap!(context, refresh),
+        trailing: widget.getTrailing?.call(theme),
+      );
+    }
     Widget? subtitle;
-    if ((widget.subtitle ?? widget.getSubtitle?.call()) case final text?) {
+    if (subtitleText != null) {
       subtitle = Text(
-        text,
+        subtitleText,
         style: theme.textTheme.labelMedium!.copyWith(
           color: theme.colorScheme.outline,
         ),

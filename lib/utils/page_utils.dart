@@ -37,6 +37,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 abstract final class PageUtils {
   static RelativeRect menuPosition(Offset offset) {
@@ -96,7 +97,7 @@ abstract final class PageUtils {
     }
 
     if (context.mounted) {
-      showModalBottomSheet(
+      prismModalSheet(
         context: context,
         builder: (context) => SharePanel(
           content: content,
@@ -154,7 +155,7 @@ abstract final class PageUtils {
     required BuildContext context,
     required FavMixin ctr,
   }) {
-    showModalBottomSheet(
+    prismModalSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -162,23 +163,11 @@ abstract final class PageUtils {
         maxWidth: min(640, MediaQuery.shortestSideOf(context)),
       ),
       builder: (BuildContext context) {
-        final maxChildSize =
-            PlatformUtils.isMobile && !MediaQuery.isPortraitOf(context)
-            ? 1.0
-            : 0.7;
-        return DraggableScrollableSheet(
-          minChildSize: 0,
-          maxChildSize: 1,
-          snap: true,
-          expand: false,
-          snapSizes: [maxChildSize],
-          initialChildSize: maxChildSize,
-          builder: (BuildContext context, ScrollController scrollController) {
-            return FavPanel(
-              ctr: ctr,
-              scrollController: scrollController,
-            );
-          },
+        // [prism] SnapSheet 已提供滚动控制器（PrimaryScrollController），
+        // 不再套 DraggableScrollableSheet。
+        return FavPanel(
+          ctr: ctr,
+          scrollController: PrimaryScrollController.maybeOf(context),
         );
       },
     );

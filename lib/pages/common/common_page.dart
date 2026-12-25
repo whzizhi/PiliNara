@@ -13,6 +13,9 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
 
   bool get needsCorrection => false;
 
+  /// 顶部栏高度（滚动折叠时的最大位移）；首页 prism 顶栏更高。
+  double get topBarHeight => Style.topBarHeight;
+
   @override
   void initState() {
     super.initState();
@@ -58,7 +61,7 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
     _barOffset!.value = clampDouble(
       _barOffset!.value + scrollDelta,
       0.0,
-      Style.topBarHeight,
+      topBarHeight,
     );
   }
 
@@ -78,7 +81,7 @@ abstract class CommonPageState<T extends StatefulWidget> extends State<T> {
         final newValue = clampDouble(
           value + scrollDelta,
           0.0,
-          Style.topBarHeight,
+          topBarHeight,
         );
         final offset = value - newValue;
         if (offset != 0) {

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:PiliPlus/prism/prism_sheet.dart';
 
 /// 可搜索虚拟化选择器的单条选项。
 class SearchablePickerItem<T> {
@@ -91,7 +92,7 @@ Future<T?> showSearchablePicker<T>({
     );
   }
 
-  return showModalBottomSheet<T>(
+  return prismModalSheet<T>(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,

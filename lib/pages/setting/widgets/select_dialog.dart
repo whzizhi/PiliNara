@@ -1,4 +1,6 @@
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class SelectDialog<T> extends StatelessWidget {
   final T? value;
@@ -20,6 +22,41 @@ class SelectDialog<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final titleMedium = TextTheme.of(context).titleMedium!;
+    if (Pref.flclashStyle) {
+      final cs = prism.Theme.of(context).colorScheme;
+      return prism.AlertDialog(
+        title: title,
+        actions: [
+          prism.TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('取消'),
+          ),
+        ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 360),
+          child: SingleChildScrollView(
+            child: prism.generateGroup([
+              for (var index = 0; index < values.length; index++)
+                Builder(
+                  builder: (context) {
+                    final item = values[index];
+                    final selected = item.$1 == value;
+                    return prism.DecorationListItem(
+                      title: Text(item.$2),
+                      subtitle: subtitleBuilder?.call(context, index, item.$1),
+                      isSelected: selected,
+                      trailing: selected
+                          ? Icon(Icons.check, size: 20, color: cs.primary)
+                          : null,
+                      onPressed: () => Navigator.of(context).pop(item.$1),
+                    );
+                  },
+                ),
+            ]),
+          ),
+        ),
+      );
+    }
     return AlertDialog(
       clipBehavior: Clip.hardEdge,
       title: Text(title),
