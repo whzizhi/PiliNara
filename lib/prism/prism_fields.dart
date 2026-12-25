@@ -24,6 +24,7 @@ class PrismSearchCapsule extends StatelessWidget {
     final cs = prism.Theme.of(context).colorScheme;
     return PrismFrosted(
       radius: height / 2,
+      pill: true,
       child: prism.Card(
         radius: height / 2,
         fill: Colors.transparent,
@@ -85,6 +86,7 @@ class PrismSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     return PrismFrosted(
       radius: height / 2,
+      pill: true,
       child: prism.SearchField(
         controller: controller,
         focusNode: focusNode,
