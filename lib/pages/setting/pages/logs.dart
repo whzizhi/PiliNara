@@ -18,6 +18,7 @@ import 'package:catcher_2/utils/log_printer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_page.dart';
 
 const _snackBarDisplayDuration = Duration(seconds: 1);
 
@@ -108,10 +109,9 @@ class _LogsPageState extends State<LogsPage> {
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('日志'),
-        actions: [
+    return PrismPage(
+      title: '日志',
+      actions: [
           StaticPopupMenuButton(
             itemBuilder: (_) => [
               if (kDebugMode)
@@ -157,8 +157,7 @@ class _LogsPageState extends State<LogsPage> {
             ],
           ),
           const SizedBox(width: 6),
-        ],
-      ),
+      ],
       body: logsContent.isNotEmpty || _deviceInfo != null
           ? Padding(
               padding: EdgeInsets.only(

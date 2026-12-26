@@ -85,14 +85,21 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
               return Builder(
                 builder: (context) {
                   bool isChecked = _tempValues.contains(i.key);
-                  return CheckboxListTile(
-                    dense: true,
-                    value: isChecked,
+                  return prism.DecorationListItem(
                     title: Text(
                       i.value,
                       style: theme.textTheme.titleMedium!,
                     ),
-                    onChanged: (value) {
+                    trailing: prism.Checkbox(
+                      value: isChecked,
+                      onChanged: (_) {
+                        isChecked
+                            ? _tempValues.remove(i.key)
+                            : _tempValues.add(i.key);
+                        (context as Element).markNeedsBuild();
+                      },
+                    ),
+                    onPressed: () {
                       isChecked
                           ? _tempValues.remove(i.key)
                           : _tempValues.add(i.key);

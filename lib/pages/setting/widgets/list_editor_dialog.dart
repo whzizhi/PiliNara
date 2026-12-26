@@ -1,3 +1,4 @@
+import 'package:PiliPlus/prism/prism_settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -311,15 +312,8 @@ class _ListEditorDialogState extends State<ListEditorDialog> {
                       return PrismCard(
                         key: ObjectKey(_controllers[index]),
                         margin: const EdgeInsets.only(bottom: 8),
-                        child: ListTile(
-                          dense: true,
-                          contentPadding: const EdgeInsets.only(
-                            left: 12,
-                            right: 4,
-                            top: 4,
-                            bottom: 4,
-                          ),
-                          title: widget.allowEdit
+                        child: PrismSettingRow(
+title: widget.allowEdit
                               ? TextField(
                                   controller: _controllers[index],
                                   keyboardType: widget.keyboardType,
@@ -341,7 +335,7 @@ class _ListEditorDialogState extends State<ListEditorDialog> {
                                   _items[index],
                                   style: theme.textTheme.bodyMedium,
                                 ),
-                          trailing: IconButton(
+trailing: IconButton(
                             icon: const Icon(Icons.delete_outline, size: 20),
                             onPressed: () => _removeItem(index),
                             tooltip: '删除',
@@ -351,7 +345,7 @@ class _ListEditorDialogState extends State<ListEditorDialog> {
                               minHeight: 32,
                             ),
                           ),
-                        ),
+),
                       );
                     },
                   ),

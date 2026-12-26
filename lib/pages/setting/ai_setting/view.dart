@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
 import 'package:PiliPlus/prism/prism_card.dart';
+import 'package:PiliPlus/prism/prism_page.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 import 'package:PiliPlus/prism/prism_dialog.dart';
 
 /// FlClash / prism 风的圆角填充文本域：大圆角填充底、无下划线，
@@ -54,25 +57,24 @@ class AiSettingPage extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('AI 视频总结设置')),
+    return PrismPage(
+      title: 'AI 视频总结设置',
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         children: [
           // 总开关
           PrismCard(
             child: Obx(
-              () => SwitchListTile(
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
-                ),
+              () => PrismSettingRow(
                 title: const Text('启用 AI 视频助手'),
                 subtitle: const Text('关闭后视频详情页不再显示 AI 按钮'),
-                value: controller.enableAiChat.value,
-                onChanged: (value) {
-                  controller.enableAiChat.value = value;
-                  Pref.enableAiChat = value;
-                },
+                trailing: PrismSettingSwitch(
+                  value: controller.enableAiChat.value,
+                  onChanged: (value) {
+                    controller.enableAiChat.value = value;
+                    Pref.enableAiChat = value;
+                  },
+                ),
               ),
             ),
           ),
@@ -325,16 +327,14 @@ class AiSettingPage extends StatelessWidget {
                 children: [
                   Text('交互与显示', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 8),
-                  Obx(() => SwitchListTile(
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(16)),
-                        ),
-                        contentPadding: EdgeInsets.zero,
+                  Obx(() => PrismSettingRow(
                         title: const Text('禁用 AI 回复自动滚动'),
                         subtitle: const Text('AI 回复时不主动滚动到最新内容'),
-                        value: !controller.aiAutoScroll.value,
-                        onChanged: (value) =>
-                            controller.saveAiAutoScroll(!value),
+                        trailing: PrismSettingSwitch(
+                          value: !controller.aiAutoScroll.value,
+                          onChanged: (value) =>
+                              controller.saveAiAutoScroll(!value),
+                        ),
                       )),
                 ],
               ),
@@ -461,7 +461,7 @@ class AiSettingPage extends StatelessWidget {
       color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
+      child: PrismSettingRow(
         onTap: () => _showReasoningEffortSheet(context, controller),
         leading: Icon(
           Icons.lightbulb_outline_rounded,
@@ -725,7 +725,7 @@ class _ReasoningEffortSheetState extends State<_ReasoningEffortSheet> {
             AiSettingController.reasoningEffortLabel(_options[_index]),
             style: theme.textTheme.titleMedium,
           ),
-          Slider(
+          prism.Slider(
             value: _value,
             max: (_options.length - 1).toDouble(),
             divisions: _options.length - 1,

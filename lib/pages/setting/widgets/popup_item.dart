@@ -1,9 +1,7 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 import 'package:material_ui/material_ui.dart' as material show PopupMenuItem;
 
@@ -153,99 +151,47 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final (value, descStr) = widget.value();
-
-    if (Pref.flclashStyle) {
-      return Builder(
-        builder: (rowContext) {
-          Widget? subtitle;
-          Widget? trailing;
-          Widget title = widget.title;
-          final desc = Text(
-            descStr,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          );
-          switch (widget.descPosType) {
-            case DescPosType.subtitle:
-              subtitle = desc;
-            case DescPosType.title:
-              title = Row(
-                spacing: 12,
-                mainAxisSize: .min,
-                children: [title, desc],
-              );
-            case DescPosType.trailing:
-              trailing = desc;
-          }
-          return PrismSettingRow(
-            title: title,
-            subtitle: subtitle,
-            leading: widget.leading,
-            enabled: widget.enabled,
-            onTap: () => _showPrismButtonMenu(rowContext, value),
-            trailing: trailing == null
-                ? prismChevron(rowContext)
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      trailing,
-                      const SizedBox(width: 4),
-                      prismChevron(rowContext),
-                    ],
-                  ),
-          );
-        },
-      );
-    }
-
-    Widget title = KeyedSubtree(key: _key, child: widget.title);
-    Widget? subtitle;
-    Widget? trailing;
-    final desc = Text(
-      descStr,
-      style: (widget.descStyle ?? theme.textTheme.labelMedium!).copyWith(
-        color: widget.enabled
-            ? theme.colorScheme.secondary
-            : theme.disabledColor,
-      ),
-    );
-    switch (widget.descPosType) {
-      case DescPosType.subtitle:
-        subtitle = desc;
-      case DescPosType.title:
-        title = Row(
-          spacing: 12,
-          mainAxisSize: .min,
-          children: [title, desc],
+    return Builder(
+      builder: (rowContext) {
+        Widget? subtitle;
+        Widget? trailing;
+        Widget title = widget.title;
+        final desc = Text(
+          descStr,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         );
-      case DescPosType.trailing:
-        trailing = desc;
-    }
-    final menuTheme = theme.copyWith(highlightColor: Colors.transparent);
-    return Theme(
-      data: menuTheme,
-      child: Builder(
-        builder: (menuContext) => Theme(
-          data: theme,
-          child: ListTile(
-            dense: widget.dense,
-            safeArea: widget.safeArea,
-            enabled: widget.enabled,
-            onTapUp: (details) => _showButtonMenu(
-              menuContext,
-              details,
-              value,
-            ),
-            leading: widget.leading,
-            title: title,
-            titleTextStyle: widget.titleStyle ?? theme.textTheme.titleMedium,
-            subtitle: subtitle,
-            trailing: trailing,
-          ),
-        ),
-      ),
+        switch (widget.descPosType) {
+          case DescPosType.subtitle:
+            subtitle = desc;
+          case DescPosType.title:
+            title = Row(
+              spacing: 12,
+              mainAxisSize: .min,
+              children: [title, desc],
+            );
+          case DescPosType.trailing:
+            trailing = desc;
+        }
+        return PrismSettingRow(
+          title: title,
+          subtitle: subtitle,
+          leading: widget.leading,
+          enabled: widget.enabled,
+          onTap: () => _showPrismButtonMenu(rowContext, value),
+          trailing: trailing == null
+              ? prismChevron(rowContext)
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    trailing,
+                    const SizedBox(width: 4),
+                    prismChevron(rowContext),
+                  ],
+                ),
+        );
+      },
     );
   }
 }

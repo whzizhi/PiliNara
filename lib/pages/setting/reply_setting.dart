@@ -1,9 +1,10 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/grpc/reply.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/models/reply_settings.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/prism/prism.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class ReplySetting extends StatefulWidget {
   const ReplySetting({
@@ -48,24 +49,19 @@ class _ReplySettingState extends State<ReplySetting> {
 
   @override
   Widget build(BuildContext context) {
-    final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     final theme = Theme.of(context);
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      appBar: showAppBar ? AppBar(title: const Text('评论设置')) : null,
-      body: ListView(
-        padding: EdgeInsets.only(
-          left: showAppBar ? padding.left : 0,
-          right: showAppBar ? padding.right : 0,
-          bottom: padding.bottom + 100,
-        ),
+    return PrismPage(
+      showAppBar: widget.showAppBar,
+      title: '评论设置',
+      body: prism.SectionsView(
+        bottom: padding.bottom + 100,
         children: [
-          ...list.map((item) => item.widget),
-          _buildLevelSlider(theme),
-          ListTile(
-            dense: true,
-            subtitle: Text(
+          prism.generateSection(items: list.map((item) => item.widget).toList()),
+          prism.generateSection(items: [_buildLevelSlider()]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+            child: Text(
               '* 屏蔽用户后，该用户发布的评论将不会显示。\n'
               '* 评论区屏蔽用户优先于白名单生效。\n'
               '* 白名单用户与动态流/推荐流共享，白名单优先于带货屏蔽和常规过滤。\n'
@@ -84,11 +80,11 @@ class _ReplySettingState extends State<ReplySetting> {
     );
   }
 
-  Widget _buildLevelSlider(ThemeData theme) {
+  Widget _buildLevelSlider() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ListTile(
+        PrismSettingRow(
           leading: const Icon(Icons.shield_outlined),
           title: const Text('屏蔽低等级用户评论'),
           subtitle: Text(
@@ -96,12 +92,12 @@ class _ReplySettingState extends State<ReplySetting> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
           child: Row(
             children: [
-              const Text('Lv0'),
+              const Text('Lv0', style: TextStyle(fontSize: 12)),
               Expanded(
-                child: Slider(
+                child: prism.Slider(
                   min: 0,
                   max: 6,
                   divisions: 6,
@@ -115,7 +111,7 @@ class _ReplySettingState extends State<ReplySetting> {
                   },
                 ),
               ),
-              const Text('Lv6'),
+              const Text('Lv6', style: TextStyle(fontSize: 12)),
             ],
           ),
         ),

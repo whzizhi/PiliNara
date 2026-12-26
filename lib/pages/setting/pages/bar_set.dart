@@ -1,11 +1,14 @@
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/icons/glyph_icon.dart' show GlyphIcon;
+import 'package:prism_ui/icons/glyphs.dart' show Glyphs;
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class BarSetPage extends StatefulWidget {
   const BarSetPage({super.key});
@@ -68,20 +71,19 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleScaffold(
-      appBar: AppBar(
-        title: Text('$title编辑'),
-        actions: [
-          TextButton(onPressed: onReset, child: const Text('重置')),
-          TextButton(onPressed: saveEdit, child: const Text('保存')),
-          const SizedBox(width: 12),
-        ],
-      ),
+    return PrismPage(
+      title: '$title编辑',
+      actions: [
+        prism.TextButton(onPressed: onReset, child: const Text('重置')),
+        prism.TextButton(onPressed: saveEdit, child: const Text('保存')),
+        const SizedBox(width: 8),
+      ],
       body: ReorderableListView(
+        padding: EdgeInsets.only(top: 0, bottom: padding.bottom + 24),
         onReorderItem: onReorderItem,
         proxyDecorator: proxyDecorator,
         footer: Padding(
-          padding: padding,
+          padding: const EdgeInsets.only(top: 10, right: 34),
           child: const Align(
             alignment: Alignment.centerRight,
             child: Text('*长按拖动排序'),
@@ -89,15 +91,17 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
         ),
         children: list
             .map(
-              (e) => CheckboxListTile(
+              (e) => PrismSettingRow(
                 key: ValueKey(e.hashCode),
-                value: e.second,
-                onChanged: (bool? value) {
-                  e.second = value!;
-                  setState(() {});
-                },
+                leading: prism.Checkbox(
+                  value: e.second,
+                  onChanged: (bool? value) {
+                    e.second = value!;
+                    setState(() {});
+                  },
+                ),
                 title: Text(e.first.label),
-                secondary: const Icon(Icons.drag_indicator_rounded),
+                trailing: const GlyphIcon(Glyphs.dragHandle, size: 20),
               ),
             )
             .toList(),

@@ -13,6 +13,7 @@ export 'prism_glass_policy.dart';
 export 'prism_glyphs.dart';
 export 'prism_l10n.dart';
 export 'prism_menu.dart';
+export 'prism_page.dart';
 export 'prism_scope.dart';
 export 'prism_settings.dart';
 export 'prism_sheet.dart';

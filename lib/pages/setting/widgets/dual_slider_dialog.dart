@@ -115,35 +115,33 @@ class _DualSliderDialogState extends State<DualSliderDialog> {
           widget.description1,
           Builder(
             builder: (context) {
-              return Slider(
-                value: _tempValue1,
-                min: widget.min,
-                max: widget.max,
-                divisions: widget.divisions,
-                label:
-                    '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
-                onChanged: (double value) {
+              return prism.Slider(
+value: _tempValue1,
+min: widget.min,
+max: widget.max,
+divisions: widget.divisions,
+label: '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
+onChanged: (double value) {
                   _tempValue1 = value.toPrecision(widget.precise);
                   (context as Element).markNeedsBuild();
                 },
-              );
+);
             },
           ),
           widget.description2,
           Builder(
             builder: (context) {
-              return Slider(
-                value: _tempValue2,
-                min: widget.min,
-                max: widget.max,
-                divisions: widget.divisions,
-                label:
-                    '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
-                onChanged: (double value) {
+              return prism.Slider(
+value: _tempValue2,
+min: widget.min,
+max: widget.max,
+divisions: widget.divisions,
+label: '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
+onChanged: (double value) {
                   _tempValue2 = value.toPrecision(widget.precise);
                   (context as Element).markNeedsBuild();
                 },
-              );
+);
             },
           ),
         ],

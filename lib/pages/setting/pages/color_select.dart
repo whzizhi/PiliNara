@@ -29,6 +29,8 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_card.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class ColorSelectPage extends StatefulWidget {
   const ColorSelectPage({super.key});
@@ -90,7 +92,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
         ),
         children: [
-          ListTile(
+          PrismSettingRow(
             onTap: () async {
               final result = await prismShowDialog<ThemeType>(
                 context: context,
@@ -140,15 +142,11 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           ),
           if (!Platform.isIOS)
             Obx(
-              () => ListTile(
+              () => PrismSettingRow(
                 title: const Text('动态取色'),
-                leading: ExcludeFocus(
-                  child: Checkbox(
-                    value: ctr.dynamicColor.value,
-                    onChanged: _onChanged,
-                    materialTapTargetSize: .shrinkWrap,
-                    visualDensity: const .new(horizontal: -4, vertical: -4),
-                  ),
+                leading: prism.Checkbox(
+                  value: ctr.dynamicColor.value,
+                  onChanged: _onChanged,
                 ),
                 onTap: _onChanged,
               ),

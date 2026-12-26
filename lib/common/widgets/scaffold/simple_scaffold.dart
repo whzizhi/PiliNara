@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
+import 'package:PiliPlus/prism/prism_page.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SimpleScaffold extends StatelessWidget {
@@ -18,8 +20,31 @@ class SimpleScaffold extends StatelessWidget {
   final Widget? appBar;
   final Widget body;
 
+  /// 能直接映射到 prism 页面壳的 Material AppBar。
+  ///
+  /// 带 bottom / flexibleSpace / fab 的复杂头部不强行转换，保持 Material（后面按页拆）。
+  AppBar? _prismBar() {
+    final bar = appBar;
+    if (bar is! AppBar) return null;
+    if (fab != null) return null;
+    if (bar.bottom != null || bar.flexibleSpace != null) return null;
+    return bar;
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (Pref.flclashStyle) {
+      final bar = _prismBar();
+      if (bar != null) {
+        return PrismPage(
+          title: bar.title,
+          leading: bar.leading,
+          actions: bar.actions ?? const <Widget>[],
+          backgroundColor: backgroundColor,
+          body: body,
+        );
+      }
+    }
     return Material(
       color: backgroundColor,
       child: ScaffoldLayout(

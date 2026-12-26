@@ -1,7 +1,8 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/models/dynamics_settings.dart';
-import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/prism/prism.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class DynamicsSetting extends StatefulWidget {
   const DynamicsSetting({
@@ -44,23 +45,18 @@ class _DynamicsSettingState extends State<DynamicsSetting> {
 
   @override
   Widget build(BuildContext context) {
-    final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     final theme = Theme.of(context);
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      appBar: widget.showAppBar ? AppBar(title: const Text('动态流设置')) : null,
-      body: ListView(
-        padding: EdgeInsets.only(
-          left: showAppBar ? padding.left : 0,
-          right: showAppBar ? padding.right : 0,
-          bottom: padding.bottom + 100,
-        ),
+    return PrismPage(
+      showAppBar: widget.showAppBar,
+      title: '动态流设置',
+      body: prism.SectionsView(
+        bottom: padding.bottom + 100,
         children: [
-          ...list.map((item) => item.widget),
-          ListTile(
-            dense: true,
-            subtitle: Text(
+          prism.generateSection(items: list.map((item) => item.widget).toList()),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+            child: Text(
               '* 屏蔽用户后，该用户发布的动态将不会显示。\n'
               '* 动态流屏蔽用户优先于白名单生效。\n'
               '* 白名单用户与推荐流/评论区共享，白名单优先于带货屏蔽和常规过滤。\n'

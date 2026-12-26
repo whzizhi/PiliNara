@@ -1,4 +1,5 @@
 import 'package:PiliPlus/pages/setting/widgets/checkbox_num.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OrderedCheckboxListTile extends StatelessWidget {
@@ -168,45 +169,19 @@ class OrderedCheckboxListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget control;
-
-    control = OrderedCheckbox(value: value, onChanged: null);
+    Widget control = OrderedCheckbox(value: value, onChanged: null);
     if (checkboxScaleFactor != 1.0) {
       control = Transform.scale(scale: checkboxScaleFactor, child: control);
     }
-
-    final ThemeData theme = Theme.of(context);
-    final CheckboxThemeData checkboxTheme = CheckboxTheme.of(context);
-    final Set<WidgetState> states = <WidgetState>{
-      if (value != null) WidgetState.selected,
-    };
-    final Color effectiveActiveColor =
-        activeColor ??
-        checkboxTheme.fillColor?.resolve(states) ??
-        theme.colorScheme.secondary;
     return MergeSemantics(
-      child: ListTile(
-        selectedColor: effectiveActiveColor,
+      child: PrismSettingRow(
         leading: control,
-        title: title,
+        title: title ?? const SizedBox.shrink(),
         subtitle: subtitle,
         trailing: trailing,
-        isThreeLine: isThreeLine,
-        dense: dense,
+        isSelected: value != null,
         enabled: onChanged != null,
         onTap: onChanged != null ? () => onChanged!(value) : null,
-        selected: value != null,
-        autofocus: autofocus,
-        contentPadding: contentPadding,
-        shape: shape,
-        selectedTileColor: selectedTileColor,
-        tileColor: tileColor,
-        visualDensity: visualDensity,
-        focusNode: focusNode,
-        onFocusChange: onFocusChange,
-        enableFeedback: enableFeedback,
-        titleAlignment: titleAlignment,
-        internalAddSemanticForOnTap: internalAddSemanticForOnTap,
       ),
     );
   }

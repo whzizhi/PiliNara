@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/pages/setting/widgets/switch_item.dart';
@@ -12,7 +11,9 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 import 'package:PiliPlus/prism/prism_sheet.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
 
@@ -130,16 +131,12 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
           children: [
             const SizedBox(height: 10),
             ...sheetMenu.map(
-              (item) => ListTile(
-                enabled: enableAutoLongPressSpeed && item.id == 2
-                    ? false
-                    : true,
+              (item) => PrismSettingRow(
+                enabled: !(enableAutoLongPressSpeed && item.id == 2),
                 onTap: () {
                   Get.back();
                   menuAction(index, item.id);
                 },
-                minLeadingWidth: 0,
-                iconColor: theme.colorScheme.onSurface,
                 leading: item.icon,
                 title: Text(
                   item.title,
@@ -188,7 +185,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
       appBar: AppBar(
         title: const Text('倍速设置'),
         actions: [
-          TextButton(
+          prism.TextButton(
             onPressed: () async {
               await video.delete(VideoBoxKey.speedsList);
               speedList = Pref.speedList;
@@ -217,7 +214,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 style: TextStyle(color: theme.colorScheme.outline),
               ),
             ),
-            ListTile(
+            PrismSettingRow(
               title: const Text('默认倍速'),
               subtitle: Text(playSpeedDefault.toString()),
             ),
@@ -241,7 +238,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
               },
             ),
             if (!enableAutoLongPressSpeed)
-              ListTile(
+              PrismSettingRow(
                 title: const Text('默认长按倍速'),
                 subtitle: Text(longPressSpeedDefault.toString()),
               ),
@@ -259,7 +256,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(width: 12),
-                  TextButton(
+                  prism.TextButton(
                     onPressed: onAddSpeed,
                     child: const Text('添加'),
                   ),
@@ -278,10 +275,9 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 runSpacing: 2,
                 children: List.generate(
                   speedList.length,
-                  (index) => FilledButton.tonal(
-                    style: FilledButton.styleFrom(tapTargetSize: .padded),
+                  (index) => prism.TonalButton(
+                    label: speedList[index].toString(),
                     onPressed: () => showBottomSheet(theme, index),
-                    child: Text(speedList[index].toString()),
                   ),
                 ),
               ),

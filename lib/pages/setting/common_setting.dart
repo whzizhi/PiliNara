@@ -1,7 +1,6 @@
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 
@@ -77,7 +76,7 @@ class _CommonSettingState extends State<CommonSetting> {
     return groups;
   }
 
-  Widget _buildPrismList(bool showAppBar) {
+  Widget _buildPrismList() {
     final groups = _groupModels();
     return prism.SectionsView(
       bottom: padding.bottom + 100,
@@ -93,21 +92,10 @@ class _CommonSettingState extends State<CommonSetting> {
 
   @override
   Widget build(BuildContext context) {
-    final showAppBar = widget.showAppBar;
-    return SimpleScaffold(
-      appBar: showAppBar ? AppBar(title: Text(widget.settingType.title)) : null,
-      body: Pref.flclashStyle
-          ? _buildPrismList(showAppBar)
-          : ListView.builder(
-              key: ValueKey(widget.settingType),
-              padding: EdgeInsets.only(
-                left: showAppBar ? padding.left : 0,
-                right: showAppBar ? padding.right : 0,
-                bottom: padding.bottom + 100,
-              ),
-              itemCount: settings.length,
-              itemBuilder: (context, index) => settings[index].widget,
-            ),
+    return PrismPage(
+      showAppBar: widget.showAppBar,
+      title: widget.settingType.title,
+      body: _buildPrismList(),
     );
   }
 }

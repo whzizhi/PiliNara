@@ -78,19 +78,18 @@ class _SliderDialogState extends State<SliderDialog> {
       contentPadding: const .only(top: 20, left: 8, right: 8, bottom: 8),
       content: SizedBox(
         height: 40,
-        child: Slider(
-          value: _tempValue,
-          min: widget.min,
-          max: widget.max,
-          divisions: widget.divisions,
-          label:
-              '${_tempValue.toStringAsFixed(widget.precise)}${widget.suffix}',
-          onChanged: (double value) {
+        child: prism.Slider(
+value: _tempValue,
+min: widget.min,
+max: widget.max,
+divisions: widget.divisions,
+label: '${_tempValue.toStringAsFixed(widget.precise)}${widget.suffix}',
+onChanged: (double value) {
             setState(() {
               _tempValue = value.toPrecision(widget.precise);
             });
           },
-        ),
+),
       ),
       actions: [
         TextButton(

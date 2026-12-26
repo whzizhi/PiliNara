@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 const kFullScreenSCWidth = 255.0;
 
@@ -105,17 +106,17 @@ class _FullScreenScState extends State<FullScreenSc> {
         title: Row(
           children: [
             const Text('全屏 SuperChat 设置'),
-            Transform.scale(
-              scale: 0.8,
-              alignment: .centerRight,
-              child: Switch(
-                value: _enable,
-                onChanged: _onEnableChanged,
-              ),
+            const SizedBox(width: 8),
+            prism.Switch(
+              value: _enable,
+              onChanged: _onEnableChanged,
             ),
           ],
         ),
-        actions: [TextButton(onPressed: _onReset, child: const Text('重置'))],
+        actions: [
+          prism.TextButton(onPressed: _onReset, child: const Text('重置')),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -160,10 +161,9 @@ class _FullScreenScState extends State<FullScreenSc> {
                             ),
                             Expanded(
                               flex: 7,
-                              child: Slider(
+                              child: prism.Slider(
                                 min: 0.1,
                                 max: 1.0,
-                                padding: .zero,
                                 value: _opacity,
                                 onChanged: _onOpacityChanged,
                                 onChangeEnd: _onOpacityChangeEnd,
@@ -179,10 +179,9 @@ class _FullScreenScState extends State<FullScreenSc> {
                             ),
                             Expanded(
                               flex: 7,
-                              child: Slider(
+                              child: prism.Slider(
                                 min: 0.1,
                                 max: 1.0,
-                                padding: .zero,
                                 value: _scale,
                                 onChanged: _onScaleChanged,
                                 onChangeEnd: _onScaleChangeEnd,

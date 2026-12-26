@@ -2,6 +2,9 @@ import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:prism_ui/icons/glyph_icon.dart' show GlyphIcon;
+import 'package:prism_ui/icons/glyphs.dart' show Glyphs;
 
 class SelectDialog<T> extends StatelessWidget {
   final T? value;
@@ -68,24 +71,24 @@ class SelectDialog<T> extends StatelessWidget {
       content: Material(
         type: .transparency,
         child: SingleChildScrollView(
-          child: RadioGroup<T>(
-            onChanged: (v) => Navigator.of(context).pop(v ?? value),
-            groupValue: value,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: List.generate(
-                values.length,
-                (index) {
-                  final item = values[index];
-                  return RadioListTile<T>(
-                    toggleable: toggleable,
-                    dense: true,
-                    value: item.$1,
-                    title: Text(item.$2, style: titleMedium),
-                    subtitle: subtitleBuilder?.call(context, index, item.$1),
-                  );
-                },
-              ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: List.generate(
+              values.length,
+              (index) {
+                final item = values[index];
+                return PrismSettingRow(
+                  title: Text(item.$2, style: titleMedium),
+                  subtitle: subtitleBuilder?.call(context, index, item.$1),
+                  isSelected: value == item.$1,
+                  trailing: value == item.$1
+                      ? const GlyphIcon(Glyphs.check, size: 18)
+                      : null,
+                  onTap: () => Navigator.of(context).pop(
+                    toggleable && value == item.$1 ? null : item.$1,
+                  ),
+                );
+              },
             ),
           ),
         ),

@@ -1,11 +1,9 @@
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:material_ui/material_ui.dart';
 
 class SetSwitchItem extends StatefulWidget {
   final String title;
@@ -82,83 +80,28 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final titleStyle =
-        widget.titleStyle ??
-        theme.textTheme.titleMedium!.copyWith(
-          color: widget.onTap != null && !val
-              ? theme.colorScheme.outline
-              : null,
-        );
-    final subTitleStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
-    );
-
-    if (Pref.flclashStyle) {
-      final hasOnTap = widget.onTap != null;
-      return PrismSettingRow(
-        title: Text(
-          widget.title,
-          style: hasOnTap && !val
-              ? TextStyle(color: theme.colorScheme.outline)
-              : null,
-        ),
-        subtitle: widget.subtitle == null
-            ? null
-            : Text(
-                widget.subtitle!,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-        leading: widget.leading,
-        enabled: !hasOnTap || val,
-        onTap: hasOnTap ? () => widget.onTap!(context) : switchChange,
-        trailing: PrismSettingSwitch(
-          value: val,
-          onChanged: switchChange,
-        ),
-      );
-    }
-
-    final switchBtn = Transform.scale(
-      scale: 0.8,
-      alignment: .centerRight,
-      child: Switch(
+    final hasOnTap = widget.onTap != null;
+    return PrismSettingRow(
+      title: Text(
+        widget.title,
+        style: hasOnTap && !val
+            ? TextStyle(color: theme.colorScheme.outline)
+            : null,
+      ),
+      subtitle: widget.subtitle == null
+          ? null
+          : Text(
+              widget.subtitle!,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+      leading: widget.leading,
+      enabled: !hasOnTap || val,
+      onTap: hasOnTap ? () => widget.onTap!(context) : switchChange,
+      trailing: PrismSettingSwitch(
         value: val,
         onChanged: switchChange,
       ),
     );
-
-    Widget child(Widget? trailing) => ListTile(
-      contentPadding: widget.contentPadding,
-      enabled: widget.onTap == null ? true : val,
-      onTap: widget.onTap == null ? switchChange : () => widget.onTap!(context),
-      title: Text(widget.title, style: titleStyle),
-      subtitle: widget.subtitle != null
-          ? Text(widget.subtitle!, style: subTitleStyle)
-          : null,
-      leading: widget.leading,
-      trailing: trailing,
-    );
-
-    if (widget.isSplit) {
-      return Row(
-        children: [
-          Expanded(child: child(null)),
-          SizedBox(
-            height: 25,
-            child: VerticalDivider(
-              width: 1,
-              color: theme.colorScheme.outline.withValues(alpha: .3),
-            ),
-          ),
-          Padding(
-            padding: const .only(left: 4, right: 24),
-            child: switchBtn,
-          ),
-        ],
-      );
-    }
-
-    return child(switchBtn);
   }
 }

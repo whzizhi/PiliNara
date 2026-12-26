@@ -1,6 +1,5 @@
 import 'package:PiliPlus/prism/prism_glass_policy.dart';
 import 'package:PiliPlus/prism/prism_theme.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:prism_ui/prism_ui.dart' as prism;
@@ -17,9 +16,9 @@ class PrismScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!Pref.flclashStyle) {
-      return child;
-    }
+    // 全量 prism 化后：页面组件已经是 prism，主题必须常驻，
+    // 否则关掉「FlClash 风格外观」会直接抛 prism Theme 找不到。
+    // 这个开关现在只控制玻璃质感档位（PrismGlassPolicy）。
     final materialScheme = Theme.of(context).colorScheme;
     final size = MediaQuery.sizeOf(context);
     final textScaler = MediaQuery.textScalerOf(context);

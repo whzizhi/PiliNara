@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:collection/collection.dart';
@@ -8,7 +7,11 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_displaymode/flutter_displaymode.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:PiliPlus/prism/prism.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/icons/glyph_icon.dart' show GlyphIcon;
+import 'package:prism_ui/icons/glyphs.dart' show Glyphs;
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class SetDisplayMode extends StatefulWidget {
   const SetDisplayMode({super.key});
@@ -62,44 +65,38 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleScaffold(
-      appBar: AppBar(title: const Text('屏幕帧率设置')),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final scheme = Theme.of(context).colorScheme;
+    return PrismPage(
+      title: '屏幕帧率设置',
+      body: prism.SectionsView(
+        bottom: MediaQuery.viewPaddingOf(context).bottom + 24,
         children: [
           Padding(
-            padding:
-                MediaQuery.viewPaddingOf(context).copyWith(top: 0, bottom: 0) +
-                const EdgeInsets.only(left: 25, top: 10, bottom: 5),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
             child: Text(
               '没有生效？重启app试试',
-              style: TextStyle(color: Theme.of(context).colorScheme.outline),
+              style: TextStyle(color: scheme.outline, fontSize: 12),
             ),
           ),
-          Expanded(
-            child: RadioGroup(
-              onChanged: (newMode) {
-                FlutterDisplayMode.setPreferredMode(newMode!).whenComplete(
-                  () => Timer(const Duration(milliseconds: 100), fetchAll),
-                );
-              },
-              groupValue: preferred,
-              child: ListView.builder(
-                itemCount: modes.length,
-                padding: .only(
-                  bottom: MediaQuery.viewPaddingOf(context).bottom,
+          prism.generateSection(
+            items: [
+              for (final mode in modes)
+                PrismSettingRow(
+                  title: Text(
+                    mode == DisplayMode.auto
+                        ? '自动'
+                        : '$mode${mode == active ? '  [系统]' : ''}',
+                  ),
+                  trailing: mode == preferred
+                      ? const GlyphIcon(Glyphs.check, size: 18)
+                      : null,
+                  onTap: () {
+                    FlutterDisplayMode.setPreferredMode(mode).whenComplete(
+                      () => Timer(const Duration(milliseconds: 100), fetchAll),
+                    );
+                  },
                 ),
-                itemBuilder: (context, index) {
-                  final DisplayMode mode = modes[index];
-                  return RadioListTile<DisplayMode>(
-                    value: mode,
-                    title: mode == DisplayMode.auto
-                        ? const Text('自动')
-                        : Text('$mode${mode == active ? '  [系统]' : ''}'),
-                  );
-                },
-              ),
-            ),
+            ],
           ),
         ],
       ),

@@ -15,6 +15,7 @@ import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 /// 弹幕字体来源（下拉内置项）；选择已导入字体时下拉值为该字体的池 key
 enum DanmakuFontSource { global, system }
@@ -195,7 +196,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
     return SimpleScaffold(
       appBar: AppBar(
         actions: [
-          TextButton(
+          prism.TextButton(
             onPressed: () => setState(() {
               _selectedFont = null;
               _selectedWeight = _normalFontWeight;
@@ -203,7 +204,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
             }),
             child: const Text('重置'),
           ),
-          TextButton(
+          prism.TextButton(
             onPressed: _saveFontSetting,
             child: const Text('确定'),
           ),
@@ -290,13 +291,11 @@ class _FontSettingPageState extends State<FontSettingPage> {
                     ),
                   ),
                   Expanded(
-                    child: Slider(
-                      padding: .zero,
+                    child: prism.Slider(
                       value: _selectedWeight.toDouble(),
                       min: 0,
                       max: 8,
                       divisions: 8,
-                      secondaryTrackValue: _normalFontWeight.toDouble(),
                       label: 'w${(_selectedWeight + 1) * 100}',
                       onChanged: (value) {
                         setState(() => _selectedWeight = value.toInt());
@@ -322,13 +321,11 @@ class _FontSettingPageState extends State<FontSettingPage> {
                     child: Text('小', style: TextStyle(fontSize: 11.9)),
                   ),
                   Expanded(
-                    child: Slider(
-                      padding: .zero,
+                    child: prism.Slider(
                       value: _selectedScale,
                       min: 0.85,
                       max: 1.6,
                       divisions: 15,
-                      secondaryTrackValue: 1,
                       label: _selectedScale == 1.0
                           ? '默认'
                           : _selectedScale.toStringAsFixed(2),

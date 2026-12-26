@@ -1,7 +1,5 @@
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/login.dart';
 import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/pages/about/view.dart';
@@ -112,12 +110,9 @@ class _SettingPageState extends State<SettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleScaffold(
-      appBar: AppBar(
-        title: _isPortrait ? const Text('设置') : Text(_type.title),
-      ),
-      body: ViewSafeArea(
-        child: _isPortrait
+    return PrismPage(
+      title: _isPortrait ? '设置' : _type.title,
+      body: _isPortrait
             ? _buildList(theme)
             : Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +148,6 @@ class _SettingPageState extends State<SettingPage> {
                   ),
                 ],
               ),
-      ),
     );
   }
 

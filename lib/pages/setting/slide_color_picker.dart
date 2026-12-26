@@ -3,6 +3,7 @@ import 'package:flutter/services.dart'
     show LengthLimitingTextInputFormatter, FilteringTextInputFormatter;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class SlideColorPicker extends StatefulWidget {
   const SlideColorPicker({
@@ -58,8 +59,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
               trackHeight: 10,
               thumbSize: const WidgetStatePropertyAll(Size(4, 25)),
             ),
-            child: Slider(
-              padding: EdgeInsets.zero,
+            child: prism.Slider(
               min: 0,
               max: 255,
               divisions: 255,
