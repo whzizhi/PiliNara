@@ -301,3 +301,11 @@ flutter analyze
 - 产物：`PiliNara_android_2.2.2-422207dbe+6355_arm64-v8a.apk`（27,112,039 字节，artifact `17893282602`）；签名 → `/sdcard/Download/PiliNara_android_2.2.2-prism-v9_arm64-v8a_sign.apk`（27,170,102 字节，证书 sha256 `fed55eaf…d285b8`）。
 - root 静默安装成功：`pm install -r` → `Success`；`dumpsys package com.example.pilinara` 确认 `versionName=2.2.2-422207dbe`，`lastUpdateTime=2026-12-26 13:07:32`。
 - patch 已刷新：`flclash-style.patch` 167 文件 / 299,060 字节（workspace 与 `/sdcard/Download/prism-ci/`）；`prism_ui-glass.patch` 不变（6 文件 / 8,971 字节）。
+
+## 十六、Windows x64 首版构建 + GitHub 发布（v9，2026-12-26）
+
+- 用仓库自带 `build.yml`（`build_win_x64=true`）在 `windows-latest` 上构建，run `51903405150` **success**，基于提交 `f774a5c19`（v9 + README/docs）。
+- 产物：`PiliNara_windows_2.2.2+6356_x64_setup.exe`（35,763,923 字节）与 `PiliNara_windows_2.2.2+6356_x64_portable.zip`（48,648,799 字节，解压运行 PiliNara.exe）。
+- `lib/scripts/patch.ps1 windows` 与 vendored `prism_ui`（纯 Dart + shader）在 Windows 构建链上无需额外适配即可通过。
+- README 在 `prism-test` 顶部新增「FlClash / prism_ui 风格改版」说明；迁移文档与三份补丁/源码交付物放到 `docs/prism/`。
+- GitHub Release `prism-v9`（id 498088927）附带：签名的 Android v9 arm64 APK、Windows setup.exe / portable.zip、`flclash-style.patch`、`prism_ui-glass.patch`。
