@@ -569,7 +569,7 @@ class _AiChatPageState extends State<AiChatPage>
         ? _selectedPromptIndex
         : 0;
     final selectedName = _templates[selectedIndex].name;
-    const radius = BorderRadius.all(Radius.circular(12));
+    const radius = BorderRadius.all(Radius.circular(16));
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -619,9 +619,10 @@ class _AiChatPageState extends State<AiChatPage>
             height: _isCompact ? 34 : 40,
             padding: const EdgeInsets.fromLTRB(12, 0, 8, 0),
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerLow,
+              color: colorScheme.surfaceContainerHighest.withValues(
+                alpha: 0.55,
+              ),
               borderRadius: radius,
-              border: Border.all(color: colorScheme.outlineVariant),
             ),
             child: Row(
               children: [
@@ -919,7 +920,7 @@ class _AiChatPageState extends State<AiChatPage>
                     color: isLoadingCur
                         ? colorScheme.secondaryContainer
                         : colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(isLoadingCur ? 12 : 99),
+                    borderRadius: BorderRadius.circular(99),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -967,7 +968,7 @@ class _AiChatPageState extends State<AiChatPage>
           ],
           InkWell(
             onTap: requesting ? null : _showPartPickerSheet,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(99),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Container(
@@ -975,7 +976,7 @@ class _AiChatPageState extends State<AiChatPage>
                 padding: const EdgeInsets.fromLTRB(9, 0, 5, 0),
                 decoration: BoxDecoration(
                   color: colorScheme.surfaceContainerHigh,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(99),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1051,12 +1052,7 @@ class _AiChatPageState extends State<AiChatPage>
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: theme.colorScheme.primaryContainer,
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(16),
-            topRight: Radius.circular(16),
-            bottomLeft: Radius.circular(16),
-            bottomRight: Radius.circular(4),
-          ),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
         child: Text(
           content,
@@ -1088,12 +1084,7 @@ class _AiChatPageState extends State<AiChatPage>
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: colorScheme.surfaceContainerHighest,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
-                bottomLeft: Radius.circular(4),
-                bottomRight: Radius.circular(16),
-              ),
+              borderRadius: const BorderRadius.all(Radius.circular(16)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1211,7 +1202,7 @@ class _AiChatPageState extends State<AiChatPage>
                         ),
                         codeblockDecoration: BoxDecoration(
                           color: colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         codeblockPadding: const EdgeInsets.all(12),
                         listBullet: TextStyle(
@@ -1300,11 +1291,10 @@ class _AiChatPageState extends State<AiChatPage>
               padding: const EdgeInsets.only(left: 4, bottom: 4),
               child: Material(
                 color: colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(16),
-                elevation: 2,
+                borderRadius: BorderRadius.circular(99),
                 child: InkWell(
                   onTap: () => _copyMessage(msg),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(99),
                   child: Padding(
                     padding: const EdgeInsets.all(6),
                     child: Icon(
@@ -1420,6 +1410,7 @@ class _AiChatPageState extends State<AiChatPage>
             final requesting = chatCtl.isRequesting.value;
             return IconButton.filled(
               onPressed: requesting ? chatCtl.cancelRequest : _sendCustomPrompt,
+              style: IconButton.styleFrom(shape: const CircleBorder()),
               tooltip: requesting ? '停止生成' : '发送',
               icon: requesting
                   ? SizedBox.square(
@@ -1722,7 +1713,7 @@ class _PartPickerSheetState extends State<_PartPickerSheet> {
                             ? colorScheme.primaryContainer.withValues(alpha: 0.45)
                             : colorScheme.surface,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(16),
                       side: BorderSide(
                         color: isLoaded
                             ? Colors.transparent
@@ -1732,7 +1723,7 @@ class _PartPickerSheetState extends State<_PartPickerSheet> {
                       ),
                     ),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(16),
                       onTap: (isLoaded || cid == null)
                           ? null
                           : () {
@@ -1915,7 +1906,7 @@ class _PartMiniTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(99),
       ),
       child: Text(
         label,
@@ -2144,10 +2135,10 @@ class _ReasoningBlockState extends State<_ReasoningBlock> {
       alignment: Alignment.centerLeft,
       child: Material(
         color: colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(99),
         child: InkWell(
           onTap: _onCapsuleTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(99),
           child: SizedBox(
             height: 30,
             child: Padding(
@@ -2189,7 +2180,7 @@ class _ReasoningBlockState extends State<_ReasoningBlock> {
     return Container(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
       child: Column(
@@ -2198,7 +2189,7 @@ class _ReasoningBlockState extends State<_ReasoningBlock> {
         children: [
           InkWell(
             onTap: _onHeaderTap,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
               child: Row(

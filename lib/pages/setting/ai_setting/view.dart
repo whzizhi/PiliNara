@@ -7,9 +7,8 @@ import 'package:PiliPlus/prism/prism_sheet.dart';
 import 'package:PiliPlus/prism/prism_card.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
 
-/// M3 Filled 文本域：容器用 surfaceContainerHighest 填充、无描边，
-/// 只有底部 active indicator（聚焦时为主题色），标签浮动在填充内，
-/// 不在边框上开洞
+/// FlClash / prism 风的圆角填充文本域：大圆角填充底、无下划线，
+/// 聚焦时描一圈主题色细边。
 InputDecoration _filledDecoration(
   ColorScheme colorScheme, {
   String? labelText,
@@ -19,18 +18,32 @@ InputDecoration _filledDecoration(
   bool? alignLabelWithHint,
   Widget? prefixIcon,
   Widget? suffixIcon,
-}) => InputDecoration(
-  labelText: labelText,
-  hintText: hintText,
-  helperText: helperText,
-  helperMaxLines: helperMaxLines,
-  alignLabelWithHint: alignLabelWithHint,
-  filled: true,
-  fillColor: colorScheme.surfaceContainerHighest,
-  border: const UnderlineInputBorder(),
-  prefixIcon: prefixIcon,
-  suffixIcon: suffixIcon,
-);
+}) {
+  final radius = BorderRadius.circular(16);
+  return InputDecoration(
+    labelText: labelText,
+    hintText: hintText,
+    helperText: helperText,
+    helperMaxLines: helperMaxLines,
+    alignLabelWithHint: alignLabelWithHint,
+    prefixIcon: prefixIcon,
+    suffixIcon: suffixIcon,
+    filled: true,
+    fillColor: colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+    border: OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: BorderSide.none,
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: BorderSide.none,
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: BorderSide(color: colorScheme.primary, width: 1),
+    ),
+  );
+}
 
 class AiSettingPage extends StatelessWidget {
   const AiSettingPage({super.key});
@@ -47,7 +60,12 @@ class AiSettingPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         children: [
           // 总开关
-          Obx(() => SwitchListTile(
+          PrismCard(
+            child: Obx(
+              () => SwitchListTile(
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                ),
                 title: const Text('启用 AI 视频助手'),
                 subtitle: const Text('关闭后视频详情页不再显示 AI 按钮'),
                 value: controller.enableAiChat.value,
@@ -55,7 +73,9 @@ class AiSettingPage extends StatelessWidget {
                   controller.enableAiChat.value = value;
                   Pref.enableAiChat = value;
                 },
-              )),
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
 
           // API 配置
@@ -213,7 +233,7 @@ class AiSettingPage extends StatelessWidget {
                               padding: const EdgeInsets.only(right: 20),
                               decoration: BoxDecoration(
                                 color: colorScheme.errorContainer,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(16),
                               ),
                               child: Icon(
                                 Icons.delete_outline,
@@ -226,7 +246,7 @@ class AiSettingPage extends StatelessWidget {
                                 controller.deleteTemplate(index),
                             child: Material(
                               color: colorScheme.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(16),
                               clipBehavior: Clip.antiAlias,
                               child: InkWell(
                                 // 点击整行进编辑；删除收进左滑与编辑弹窗
@@ -306,6 +326,9 @@ class AiSettingPage extends StatelessWidget {
                   Text('交互与显示', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 8),
                   Obx(() => SwitchListTile(
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(16)),
+                        ),
                         contentPadding: EdgeInsets.zero,
                         title: const Text('禁用 AI 回复自动滚动'),
                         subtitle: const Text('AI 回复时不主动滚动到最新内容'),
@@ -372,9 +395,9 @@ class AiSettingPage extends StatelessWidget {
   ) {
     final colorScheme = theme.colorScheme;
     final model = controller.model.value;
-    const radius = BorderRadius.vertical(top: Radius.circular(4));
+    const radius = BorderRadius.all(Radius.circular(16));
     return Material(
-      color: colorScheme.surfaceContainerHighest,
+      color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -435,8 +458,8 @@ class AiSettingPage extends StatelessWidget {
     ColorScheme colorScheme,
   ) {
     return Material(
-      color: colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(12),
+      color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+      borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         onTap: () => _showReasoningEffortSheet(context, controller),
@@ -449,10 +472,10 @@ class AiSettingPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
                 color: colorScheme.outline.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(99),
               ),
               child: Text(
                 AiSettingController.reasoningEffortLabel(

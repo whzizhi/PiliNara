@@ -205,7 +205,7 @@ class _SearchablePickerDialog<T> extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16)),
+        borderRadius: BorderRadius.all(Radius.circular(24)),
       ),
       // Dialog 已自动扣除 viewInsets 与 insetPadding，按真实布局约束定高避免低矮窗口溢出
       child: LayoutBuilder(
@@ -377,7 +377,7 @@ class _SearchablePickerBody<T> extends StatefulWidget {
 }
 
 class _SearchablePickerBodyState<T> extends State<_SearchablePickerBody<T>> {
-  static const _itemRadius = BorderRadius.all(Radius.circular(10));
+  static const _itemRadius = BorderRadius.all(Radius.circular(16));
 
   late final TextEditingController _searchCtl;
   late final ScrollController _scrollCtl;
@@ -677,7 +677,7 @@ class _SearchablePickerBodyState<T> extends State<_SearchablePickerBody<T>> {
               vertical: 8,
             ),
             border: const OutlineInputBorder(
-              borderRadius: BorderRadius.all(Radius.circular(12)),
+              borderRadius: BorderRadius.all(Radius.circular(16)),
               borderSide: BorderSide.none,
             ),
           ),

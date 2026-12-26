@@ -50,7 +50,7 @@ class _HomePageState extends CommonPageState<HomePage>
       if (Pref.flclashStyle) {
         // [prism] FlClash 风分段 Tab：少 Tab 用 SegmentedControl，多 Tab 用胶囊条
         tabBar = Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 6),
+          padding: const EdgeInsets.only(top: 14, bottom: 8),
           child: ListenableBuilder(
             listenable: _homeController.tabController,
             builder: (context, _) => PrismTabs(
