@@ -71,6 +71,8 @@ class _PrismTabPill extends StatelessWidget {
       padding: EdgeInsets.zero,
       isSelected: selected,
       fillsSelection: true,
+      // 未选中不画底：去掉分类栏整排的白色胶囊底，只留选中项的主题色胶囊
+      fill: Colors.transparent,
       onPressed: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 38),
