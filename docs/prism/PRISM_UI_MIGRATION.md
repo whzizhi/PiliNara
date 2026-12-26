@@ -309,3 +309,79 @@ flutter analyze
 - `lib/scripts/patch.ps1 windows` 与 vendored `prism_ui`（纯 Dart + shader）在 Windows 构建链上无需额外适配即可通过。
 - README 在 `prism-test` 顶部新增「FlClash / prism_ui 风格改版」说明；迁移文档与三份补丁/源码交付物放到 `docs/prism/`。
 - GitHub Release `prism-v9`（id 498088927）附带：签名的 Android v9 arm64 APK、Windows setup.exe / portable.zip、`flclash-style.patch`、`prism_ui-glass.patch`。
+
+## 十七、全量 prism 化 批次 B2（电脑端 DSH，2026-12-27）
+
+> 说明：B1 交付记录第 17 章由手机端在会话中提供，仓库 `prism-test` 的文档目前只到第十六章。
+> 手机端会把第 17 章 + `tools/prism_audit.sh` 补推到 `docs/prism/` 与 `tools/`；届时本章顺延为第十八章。
+> 本批为电脑端独立分支 `swarm/b2-common` 的交付，未直接推 `prism-test`。
+
+### 1. 范围与决策
+
+- 批次：P1/B2 `lib/common` 通用件 prism 化（dialog / bottom_sheet / loading / http_error / list_tile / scaffold），并在用户确认下执行 A 单轨清理。
+- A 单轨：`Pref.flclashStyle` 从「外观总开关」降级为**纯玻璃开关**（仅 `PrismGlassPolicy` 读取，关=不叠 `LiquidGlass`，不回退 Material）。
+- 复用 B1 的 `lib/prism/` 17 个包装；vendored `plugins/prism_ui` 未改动；Impeller 未动；未新增 `Pref.flclashStyle` 外观门控。
+- 玻璃只用于悬浮层：弹窗 / Sheet 保持 prism 玻璃；加载态、错误态、普通列表不加 `PrismCard` / `generateGroup`。
+- 每个改动文件保留 `// [prism]` 标记。
+
+### 2. 改动清单（29 个已有文件 + 新增 `tools/prism_audit.sh`、`HANDOVER_DSH_PC.md`）
+
+**a) 通用件 prism 化（dialog 组）**
+- `lib/common/widgets/dialog/dialog.dart`：`showConfirmDialog` 恒走 prism 弹窗（普通 Text 标题走 `showPrismConfirmDialog`，`Text.rich`/Widget 标题走 `PrismAlertDialog.titleWidget`，两条路径 content 都有透明 Material 兜底）；actions 改 `prism.TextButton`。`showPgcFollowDialog` 改 `PrismAlertDialog` + `PrismSettingRow`（`ItemPositionProvider` 连续圆角、`isSelected` + `GlyphIcon(Glyphs.check)`，未用 `generateGroup`），保留四参签名与「看过3→在看2→想看1→取消-1」回调顺序。
+- `lib/common/widgets/dialog/report_member.dart`：actions 改 `prism.TextButton`；标题图标改 `prism.IconButton`；多选 3 项与单选 6 项的 Material `ListTile` 改 `PrismSettingRow` + `prism.Checkbox`（单选 `isCircle: true`），行包 `ItemPositionProvider`；单选切项用外层 `Builder` 的 `groupContext` 标脏整组，避免旧选中行不刷新。`reason`/`reasonV2` 逻辑不变。
+- `lib/common/widgets/dialog/report.dart`：actions 改 `prism.TextButton`；标题图标改 `prism.IconButton`。举报理由 `RadioGroup`/`WrapRadioOptionsGroup`、`TextFormField`、`CheckBoxText`（被 `pages/dynamics/widgets/vote.dart` 复用）暂保留 Material，由弹窗透明 Material 兜底。
+- `lib/common/widgets/dialog/export_import.dart`：全部 `TextButton` 改 `prism.TextButton`；两处 Material `SimpleDialog` + `DialogOption` + `Divider` 改 `PrismAlertDialog` + `PrismSettingRow` 行 + `prism.Divider`；新增本地 `_dialogGroupRows` 给行加 `ItemPositionProvider` 连续圆角（不使用 `generateGroup`）。所有导入导出时序与签名不变。
+- `lib/common/widgets/dialog/simple_dialog_option.dart`：`DialogOption` 内部改 `PrismSettingRow`（`enabled: onPressed != null`，保持禁用语义），`{onPressed, child}` 签名不变（18 个文件 / 65 处调用点）。
+
+**b) loading / http_error**
+- `lib/common/widgets/loading_widget/loading_widget.dart`：`m3eLoading` → `const Center(child: prism.ActivityIndicator(size: 40, semanticLabel: '加载中'))`；`linearLoading` → `const SliverToBoxAdapter(child: prism.LinearProgressIndicator())`；`scrollableError` / `scrollErrorWidget` 签名不变（调用方 0 改动）。
+- `lib/common/widgets/loading_widget/http_error.dart`：`FilledButton.tonal` → `prism.TonalButton(label: btnText ?? '点击重试', onPressed: onReload)`；SVG 插画 `Assets.error`、`SelectionText`、透明 `Column`、`isSliver`/`safeArea`/`onReload == null` 行为全部保留，类名 `HttpError` 不变。
+- `lib/common/widgets/custom_toast.dart`：重复的 `LoadingWidget` 里 `CircularProgressIndicator` → `prism.ActivityIndicator(size: 40, color: onSurfaceVariant, semanticLabel: '加载中')`；`CustomToast`、`NotifyWarning`、`toastOpacity`、`LoadingWidget.new` 不变。
+- 保留未改：顶层 `loading_widget.dart`（RxDouble 确定进度 Arc 版）、`custom_arc.dart`、`m3e_loading_indicator.dart`、`morphs.dart`。
+
+**c) scaffold / bottom_sheet**
+- `lib/common/widgets/scaffold/simple_scaffold.dart`：删除 `Pref.flclashStyle` 外观门控（恒尝试 `PrismPage`）；`_prismBar()` 新增 `if (bar.shape != null) return null;` 守卫，保留带分割线的 5 处 `SimpleScaffold` 调用（`common_dyn_page`、`main_reply`、`match_info`、`search_result` 的字面量 AppBar + `search/view.dart` 的 `_buildAppBar`）。剩余 `fab` / helper 返回 / 自定义头部仍走 ScaffoldLayout，留待页面批次。
+- `lib/common/widgets/scaffold/mini_scaffold.dart`：仅顶部加 `// [prism]` 说明注释，逻辑未动。`bottom_sheet.dart`、`bottom_sheet_layout.dart` 未改——prism_ui 只有模态 Sheet，没有持久式 `PersistentBottomSheetController` 等价物。
+- 弹层式调用 `prismModalSheet` 已在 37 处 / 33 文件使用；除 `prism_sheet.dart` 回退分支外全库无其它 Material `showModalBottomSheet` 调用。
+
+**d) A 单轨清理（仅删旧外观回退分支）**
+- `lib/prism/prism_dialog.dart`：`prismShowDialog` 删 `!Pref.flclashStyle` Material 回退；`showPrismConfirmDialog` 给 `content` 垫透明 `_MaterialBox`（修复 5 处含 `TextFormField/TextField` 确认框缺 Material 祖先的风险）；删多余 `storage_pref` 导入。
+- `lib/prism/prism_sheet.dart`：`prismModalSheet` 删 `!Pref.flclashStyle` 回退；删多余导入。
+- `lib/prism/prism_menu.dart`：删 `flclashStyle` 门控与 `elevation/menuPadding` 的开关分支（无法映射条目时仍退回 Material `showMenu` 作为功能兜底，elevation 压 0）；删导入。
+- `lib/common/widgets/flutter/popup_menu.dart`：`showStaticPositionMenu` 恒走 `showPrismMenu`；删除只服务于旧分支的 `_wrapPopupMenuItems` 与 `material as` 导入。
+- `lib/pages/home/view.dart`：恒为 prism 顶栏（`_buildPrismTopBar`）与 `PrismTabs`，`topBarHeight` 恒 98；删除 Material 顶栏、`TabBar` 回退与旧 `searchBar()`；`_onTabTap` 的 `feedBack`/刷新逻辑保留。
+- `lib/pages/main/view.dart`：`_bottomNav` 恒为 `PrismBottomDock`；删除 `FloatingNavigationBar` / `NavigationBar` / `BottomNavigationBar` 三个 Material 回退分支与 `floating_navigation_bar` 导入；`hideBottomBar`/`barOffset`/`showBottomBar` 逻辑完整保留。
+- `lib/pages/main/controller.dart`：移除只服务于已删分支的 `enableMYBar`、`floatingNavBar` 字段。
+- `lib/pages/search/view.dart`：标题恒用 `PrismSearchField`，删除 Material `TextField` 回退；删 `storage_pref` 导入。
+- `lib/utils/theme_utils.dart`：恒应用 `_flclashStyle`（Material 侧大圆角/去阴影/描边），保留 `darkenTheme` 等逻辑。
+- `lib/pages/setting/view.dart`：`_buildList` 恒返回 `_buildPrismList`；`_buildMaterialList` 按 B1 遗留死代码保留在文件内（加 `// ignore: unused_element`，留待收尾批清理）；`popup_item.dart` 的 `_showButtonMenu` 同理保留未动。
+- `lib/pages/setting/models/style_settings.dart`：移除只驱动已删 Material 底栏分支的两个失效开关「MD3样式底栏」(`enableMYBar`)、「悬浮底栏」(`floatingNavBar`)；「FlClash 风格外观」改名「FlClash 玻璃质感」并改副标题为玻璃开关语义；存储键与 `Pref` 读取器保留以兼容旧配置。
+- `lib/pages/setting/widgets/dual_slider_dialog.dart`、`slider_dialog.dart`、`multi_select_dialog.dart`：删 `if (Pref.flclashStyle) … else` 中的旧分支，保留 prism 分支与全部返回值/回调语义。
+- `lib/pages/setting/widgets/select_dialog.dart`：同上；并在 prism 分支恢复 `toggleable` 语义（再点已选项 `pop(null)`）。
+- `lib/prism/prism_glass_policy.dart`、`prism_scope.dart`、`lib/main.dart`、`lib/utils/storage_pref.dart`：仅更新过时注释（单轨后 `flclashStyle` 只控制玻璃）。
+
+### 3. 校验与验证（如实）
+
+- 环境：Flutter 3.50.2 stable / Dart 3.14.2、Git 2.56.1、JDK Corretto 21.0.5、Android SDK（platform android-37.0、build-tools 37.0.0、NDK 28.2.13676358）。
+- 官方补丁：`lib/scripts/patch.ps1 android` 全部应用成功（Flutter SDK、material_ui、cupertino_ui 的 android 补丁）。
+- `dart analyze lib/prism` → **No issues found!**（exit 0）。
+- 全量 `dart analyze lib`（同环境、官方补丁后）：B1 基线 `ec7d44b` **107 条**（WARNING 4 + INFO 103，ERROR 0）；B2 改后 **107 条**（WARNING 4 + INFO 103，ERROR 0）。按「文件 + 错误码 + 消息」归一化对比：**新增 0，消失 0**。仅注释/行号有变化。
+- `bash tools/prism_audit.sh lib` 对比：
+
+| 指标 | B1 基线（实测） | B2 后（实测） | 变化 |
+|---|---|---|---|
+| material_ui 文件 | 563 | 563 | 0 |
+| ListTile( | 183 | **179** | **-4** |
+| Switch( | 17 | 17 | 0 |
+| Slider( | 22 | 22 | 0 |
+
+  `lib/common/` 行：`material_ui` 108→108、`ListTile` 14→**10**（其余 5 个模块行不变）。
+- 说明：B1 记录口径为 `ListTile 182 / Switch 14`，与本机按用户提供脚本原文实测的 `183 / 17` 有 +1/+3 偏差（`Switch` 多出的匹配含 `lib/services/shutdown_timer_service.dart:316`，疑似非页面组件）；本批对比以上表实测为准。
+- **未做**：本地 Android 构建 / 装机 / 真机截图验收。`flutter test` 在当前环境因 `cnativeapi-0.6.3` 的 native-assets hook 需要 MSVC 编译器（Visual Studio C++ 工具链）而未能运行，属环境缺口，不是本批代码问题。
+
+### 4. 遗留 / 待验收
+
+- **待真机验收**：dialog 外观（确认框、追番状态菜单、举报弹窗多选/单选/提交、导入导出弹窗、`DialogOption` 65 处调用点观感）、`HttpError` 的重试按钮（`prism.TonalButton` 默认高度 36，旧 Material 是 48 命中区）、加载指示器主题色/动效、`PrismSearchField` 搜索页、底栏 Dock、首页顶栏。
+- **本批不改/后续批次**：`MiniScaffold` / `BottomSheet_` / `BottomSheetLayout` 持久式面板（prism_ui 无等价物，仅加说明注释）；`common/widgets/flutter/list_tile.dart` 65 KB vendored Flutter `ListTile`（13 个页面直接 import，不能整体替换）；`skeleton/` 两处骨架占位 `ListTile`；页面层 51 文件 Material `ListTile`；report.dart 的 `RadioGroup` / `TextFormField` / `CheckBoxText`。
+- **既有行为（非本批引入，单轨后为唯一路径）**：`prismShowDialog` / `prismModalSheet` / `showStaticPositionMenu` 的部分参数被 prism 路由忽略（如 `enableDrag: false`、`constraints`、`barrierColor`）；`PrismTabs` 的 `SegmentedControl` 模式点当前 Tab 不回调 `onChanged`；`main/view.dart` 隐藏底栏位移分母仍用 `Style.topBarHeight`。
+- **交接同步**：`HANDOVER_DSH_PC.md` 进度看板已同步到 P1/B2（待推送）；手机端未执行任何安装或 root 操作。

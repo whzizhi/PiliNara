@@ -13,7 +13,6 @@ import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
 import 'package:PiliPlus/utils/utils.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -285,12 +284,14 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildList(ThemeData theme) {
-    if (Pref.flclashStyle) {
-      return _buildPrismList(theme);
-    }
-    return _buildMaterialList(theme);
+    // [prism] B2 起单轨：恒返回 prism 设置列表；
+    // _buildMaterialList 作为 B1 记录的遗留死代码原样保留（统一留到收尾批清理）。
+    return _buildPrismList(theme);
   }
 
+  // [prism] B2：B1 遗留死代码，按用户要求保留在文件内不删，统一留到收尾批清理；
+  // 暂用 ignore 抑制未使用告警，避免新增 analyze issue。
+  // ignore: unused_element
   Widget _buildMaterialList(ThemeData theme) {
     final padding = MediaQuery.viewPaddingOf(context);
     TextStyle titleStyle = theme.textTheme.titleMedium!;

@@ -1,3 +1,8 @@
+// [prism] B2 说明：本文件是持久式/内嵌式底部面板（showBottomSheet 同步返回
+// PersistentBottomSheetController，带 LocalHistoryEntry 返回键关闭、dragHeight、
+// 动画控制器复用、GlobalKey<MiniScaffoldState> 跨页接管等），prism_ui 目前只有
+// 模态 Sheet 路由（showSheet/showSnapSheet，Future 语义且宽屏变侧栏），没有等价物；
+// 因此 B2 保持 Material 内部实现不动，只在此标注原因，留待后续专项适配。
 import 'dart:async' show Completer;
 
 import 'package:PiliPlus/common/widgets/scaffold/bottom_sheet.dart';

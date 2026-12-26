@@ -152,14 +152,8 @@ List<SettingsModel> get styleSettings => [
     defaultVal: true,
     needReboot: true,
   ),
-  const SwitchModel(
-    title: 'MD3样式底栏',
-    subtitle: 'Material You设计规范底栏，关闭可变窄',
-    leading: Icon(Icons.design_services_outlined),
-    setKey: SettingBoxKey.enableMYBar,
-    defaultVal: true,
-    needReboot: true,
-  ),
+  // [prism] B2：原「MD3样式底栏」(enableMYBar) 只驱动已删除的 Material 底栏分支，
+  // 单轨后恒为 PrismBottomDock，故移除这个失效开关；存储键/读取器保留以兼容旧配置。
   const SwitchModel(
     title: '首页背景渐变',
     subtitle: '主框架背景由纯色改为渐变色',
@@ -167,16 +161,12 @@ List<SettingsModel> get styleSettings => [
     setKey: SettingBoxKey.enableGradientBg,
     defaultVal: false,
   ),
+  // [prism] B2：原「悬浮底栏」(floatingNavBar) 同样只驱动已删除的 Material 底栏分支，
+  // 一并移除这个失效开关；存储键/读取器保留以兼容旧配置。
+  // [prism] B2 起单轨：prism 外观常驻，此开关降级为纯玻璃开关。
   const SwitchModel(
-    title: '悬浮底栏',
-    leading: Icon(MdiIcons.soundbar),
-    setKey: SettingBoxKey.floatingNavBar,
-    defaultVal: false,
-    needReboot: true,
-  ),
-  const SwitchModel(
-    title: 'FlClash 风格外观',
-    subtitle: '悬浮 Dock 底栏 + iOS 风格弹窗 + 分组圆角主题，关闭即可退回原外观',
+    title: 'FlClash 玻璃质感',
+    subtitle: 'prism 外观常驻；开启时悬浮层叠加液态玻璃（档位见「玻璃质感」），关闭则不叠玻璃层',
     leading: Icon(Icons.auto_awesome_outlined),
     setKey: SettingBoxKey.flclashStyle,
     defaultVal: true,

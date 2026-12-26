@@ -387,7 +387,7 @@ class MyApp extends StatelessWidget {
     }
     return BackDetector(
       onBack: onAppBack,
-      // [prism] FlClash 风格外观的 Scope 桥接层；开关关闭时原样返回 child
+      // [prism] B2 起单轨：PrismScope 常驻挂载（仅玻璃层受 Pref.flclashStyle 控制）
       child: PrismScope(child: child),
     );
   }

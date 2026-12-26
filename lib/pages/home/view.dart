@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
@@ -47,47 +46,19 @@ class _HomePageState extends CommonPageState<HomePage>
     super.build(context);
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
-      if (Pref.flclashStyle) {
-        // [prism] FlClash 风分段 Tab：少 Tab 用 SegmentedControl，多 Tab 用胶囊条
-        tabBar = Padding(
-          padding: const EdgeInsets.only(top: 14, bottom: 8),
-          child: ListenableBuilder(
-            listenable: _homeController.tabController,
-            builder: (context, _) => PrismTabs(
-              labels: _homeController.tabs.map((e) => e.label).toList(),
-              index: _homeController.tabController.index,
-              onChanged: _onTabTap,
-            ),
-          ),
-        );
-      } else {
+      // [prism] B2 起单轨：FlClash 风分段 Tab（少 Tab 用 SegmentedControl，多 Tab 用胶囊条），
+      // 不再按 Pref.flclashStyle 在 TabBar 与 PrismTabs 间切换。
       tabBar = Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: SizedBox(
-          height: 42,
-          width: double.infinity,
-          child: TabBar(
-            controller: _homeController.tabController,
-            tabs: _homeController.tabs.map((e) => Tab(text: e.label)).toList(),
-            isScrollable: true,
-            dividerColor: Colors.transparent,
-            dividerHeight: 0,
-            splashBorderRadius: Style.mdRadius,
-            tabAlignment: TabAlignment.center,
-            onTap: (_) {
-              feedBack();
-              if (!_homeController.tabController.indexIsChanging) {
-                if (Pref.enableCurrentPageRefresh) {
-                  _homeController.toTopAndRefresh();
-                } else {
-                  _homeController.animateToTop();
-                }
-              }
-            },
+        padding: const EdgeInsets.only(top: 14, bottom: 8),
+        child: ListenableBuilder(
+          listenable: _homeController.tabController,
+          builder: (context, _) => PrismTabs(
+            labels: _homeController.tabs.map((e) => e.label).toList(),
+            index: _homeController.tabController.index,
+            onChanged: _onTabTap,
           ),
         ),
       );
-      }
     } else {
       tabBar = const SizedBox(height: 6);
     }
@@ -113,9 +84,9 @@ class _HomePageState extends CommonPageState<HomePage>
 
   static const double _prismTopBarHeight = 98.0;
 
+  // [prism] B2 起单轨：顶栏恒为 prism 大标题形态，高度固定。
   @override
-  double get topBarHeight =>
-      Pref.flclashStyle ? _prismTopBarHeight : Style.topBarHeight;
+  double get topBarHeight => _prismTopBarHeight;
 
   void _onTabTap(int index) {
     final tc = _homeController.tabController;
@@ -241,113 +212,9 @@ class _HomePageState extends CommonPageState<HomePage>
     );
   }
 
-  Widget customAppBar() {
-    if (Pref.flclashStyle) {
-      return _buildPrismTopBar();
-    }
-    const padding = EdgeInsets.fromLTRB(14, 6, 14, 0);
-    final child = Row(
-      children: [
-        searchBar(),
-        const SizedBox(width: 4),
-        msgBadge(_mainController),
-        const SizedBox(width: 8),
-        userAvatar(colorScheme: _colorScheme, mainController: _mainController),
-      ],
-    );
-    if (_homeController.hideTopBar) {
-      if (_mainController.barOffset case final barOffset?) {
-        return Obx(
-          () {
-            final offset = barOffset.value;
-            return CustomHeightWidget(
-              offset: Offset(0, -offset),
-              height: Style.topBarHeight - offset,
-              child: Padding(
-                padding: padding,
-                child: child,
-              ),
-            );
-          },
-        );
-      }
-      if (_homeController.showTopBar case final showTopBar?) {
-        final bar = Container(
-          height: Style.topBarHeight,
-          padding: padding,
-          child: child,
-        );
-        return Obx(() {
-          final showSearchBar = showTopBar.value;
-          return AnimatedOpacity(
-            opacity: showSearchBar ? 1 : 0,
-            duration: const Duration(milliseconds: 300),
-            child: ClipRect(
-              child: AnimatedAlign(
-                alignment: Alignment.bottomCenter,
-                curve: Curves.easeInOutCubicEmphasized,
-                duration: const Duration(milliseconds: 500),
-                heightFactor: showSearchBar ? 1 : 0,
-                child: bar,
-              ),
-            ),
-          );
-        });
-      }
-    }
-    return Container(
-      height: Style.topBarHeight,
-      padding: padding,
-      child: child,
-    );
-  }
-
-  Widget searchBar() {
-    const borderRadius = BorderRadius.all(Radius.circular(25));
-    return Expanded(
-      child: SizedBox(
-        height: 44,
-        child: Material(
-          borderRadius: borderRadius,
-          color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-          child: InkWell(
-            borderRadius: borderRadius,
-            splashColor: _colorScheme.primaryContainer.withValues(
-              alpha: 0.3,
-            ),
-            onTap: () => Get.toNamed(
-              '/search',
-              parameters: _homeController.enableSearchWord
-                  ? {'hintText': _homeController.defaultSearch.value}
-                  : null,
-            ),
-            child: Row(
-              children: [
-                const SizedBox(width: 14),
-                Icon(
-                  Icons.search_outlined,
-                  color: _colorScheme.onSecondaryContainer,
-                  semanticLabel: '搜索',
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Obx(
-                    () => Text(
-                      _homeController.defaultSearch.value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _colorScheme.outline),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 5),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  // [prism] B2 起单轨：恒为 prism 顶栏；Material 版顶栏与旧 searchBar 已删除
+  // （骨架占位此前已随自定义顶栏一起移除，未再被引用）。
+  Widget customAppBar() => _buildPrismTopBar();
 }
 
 Widget userAvatar({

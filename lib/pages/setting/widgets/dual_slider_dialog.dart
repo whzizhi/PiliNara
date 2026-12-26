@@ -1,8 +1,6 @@
 import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
-import 'package:PiliPlus/prism/prism_dialog.dart';
 
 class DualSliderDialog extends StatefulWidget {
   final double value1;
@@ -50,115 +48,56 @@ class _DualSliderDialogState extends State<DualSliderDialog> {
 
   @override
   Widget build(BuildContext context) {
-    if (Pref.flclashStyle) {
-      return prism.AlertDialog(
-        title: _titleText(widget.title),
-        actions: [
-          prism.TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('取消'),
-          ),
-          prism.TextButton(
-            onPressed: () =>
-                Navigator.pop(context, (_tempValue1, _tempValue2)),
-            child: const Text('确定'),
-          ),
-        ],
-        child: Column(
-          mainAxisSize: .min,
-          children: [
-            widget.description1,
-            SizedBox(
-              height: 48,
-              child: prism.Slider(
-                value: _tempValue1,
-                min: widget.min,
-                max: widget.max,
-                divisions: widget.divisions,
-                label:
-                    '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
-                onChanged: (double value) => setState(() {
-                  _tempValue1 = value.toPrecision(widget.precise);
-                }),
-              ),
-            ),
-            widget.description2,
-            SizedBox(
-              height: 48,
-              child: prism.Slider(
-                value: _tempValue2,
-                min: widget.min,
-                max: widget.max,
-                divisions: widget.divisions,
-                label:
-                    '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
-                onChanged: (double value) => setState(() {
-                  _tempValue2 = value.toPrecision(widget.precise);
-                }),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    return PrismAlertDialog(
-      title: widget.title,
-      contentPadding: const EdgeInsets.only(
-        top: 20,
-        left: 8,
-        right: 8,
-        bottom: 8,
-      ),
-      content: Column(
-        mainAxisSize: .min,
-        children: [
-          widget.description1,
-          Builder(
-            builder: (context) {
-              return prism.Slider(
-value: _tempValue1,
-min: widget.min,
-max: widget.max,
-divisions: widget.divisions,
-label: '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
-onChanged: (double value) {
-                  _tempValue1 = value.toPrecision(widget.precise);
-                  (context as Element).markNeedsBuild();
-                },
-);
-            },
-          ),
-          widget.description2,
-          Builder(
-            builder: (context) {
-              return prism.Slider(
-value: _tempValue2,
-min: widget.min,
-max: widget.max,
-divisions: widget.divisions,
-label: '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
-onChanged: (double value) {
-                  _tempValue2 = value.toPrecision(widget.precise);
-                  (context as Element).markNeedsBuild();
-                },
-);
-            },
-          ),
-        ],
-      ),
+    // [prism] B2 起单轨：恒为 prism 玻璃弹窗 + prism.Slider；
+    // 旧的 PrismAlertDialog 回退分支已删除。
+    return prism.AlertDialog(
+      title: _titleText(widget.title),
       actions: [
-        TextButton(
-          onPressed: Navigator.of(context).pop,
-          child: Text(
-            '取消',
-            style: TextStyle(color: Theme.of(context).colorScheme.outline),
-          ),
+        prism.TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('取消'),
         ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, (_tempValue1, _tempValue2)),
+        prism.TextButton(
+          onPressed: () =>
+              Navigator.pop(context, (_tempValue1, _tempValue2)),
           child: const Text('确定'),
         ),
       ],
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          widget.description1,
+          SizedBox(
+            height: 48,
+            child: prism.Slider(
+              value: _tempValue1,
+              min: widget.min,
+              max: widget.max,
+              divisions: widget.divisions,
+              label:
+                  '${_tempValue1.toStringAsFixed(widget.precise)}${widget.suffix}',
+              onChanged: (double value) => setState(() {
+                _tempValue1 = value.toPrecision(widget.precise);
+              }),
+            ),
+          ),
+          widget.description2,
+          SizedBox(
+            height: 48,
+            child: prism.Slider(
+              value: _tempValue2,
+              min: widget.min,
+              max: widget.max,
+              divisions: widget.divisions,
+              label:
+                  '${_tempValue2.toStringAsFixed(widget.precise)}${widget.suffix}',
+              onChanged: (double value) => setState(() {
+                _tempValue2 = value.toPrecision(widget.precise);
+              }),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

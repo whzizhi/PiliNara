@@ -67,7 +67,8 @@ class PrismGlassPolicy with WidgetsBindingObserver {
   }
 
   void _update() {
-    // 没开「FlClash 风格外观」时 prism 的 Scope/Host 根本不存在，别去跑玻璃。
+    // [prism] B2 起单轨：PrismScope 常驻，Pref.flclashStyle 只控制是否叠玻璃层；
+    // 关掉它时让 LiquidGlassScope/Host 停用（纯色圆角兜底），不影响 prism 外观。
     if (!Pref.flclashStyle) {
       const off = PrismGlassState(enabled: false, ultra: false);
       if (state.value != off) {

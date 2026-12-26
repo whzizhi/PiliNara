@@ -1,5 +1,4 @@
 import 'package:PiliPlus/prism/prism_glass_policy.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 
@@ -28,9 +27,9 @@ Future<T?> showPrismSheet<T>({
 
 /// 与 Material `showModalBottomSheet` 参数对齐的兼容壳。
 ///
-/// - 开启「FlClash 风格外观」时：走 prism 的 SnapSheet（FlClash 底部弹层，含拖拽手柄、
-///   分段停靠、键盘避让）；
-/// - 关闭时：原样回退 Material 的 `showModalBottomSheet`。
+/// [prism] B2 起单轨：恒走 prism 的 SnapSheet（FlClash 底部弹层，含拖拽手柄、
+/// 分段停靠、键盘避让）；Pref.flclashStyle 只控制玻璃质感，不再回退 Material。
+/// 保留原参数以兼容调用方签名。
 Future<T?> prismModalSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -54,31 +53,7 @@ Future<T?> prismModalSheet<T>({
   AnimationStyle? sheetAnimationStyle,
   bool? requestFocus,
 }) {
-  if (!Pref.flclashStyle) {
-    return showModalBottomSheet<T>(
-      context: context,
-      builder: builder,
-      backgroundColor: backgroundColor,
-      barrierLabel: barrierLabel,
-      elevation: elevation,
-      shape: shape,
-      clipBehavior: clipBehavior,
-      constraints: constraints,
-      barrierColor: barrierColor,
-      isScrollControlled: isScrollControlled,
-      scrollControlDisabledMaxHeightRatio: scrollControlDisabledMaxHeightRatio,
-      useRootNavigator: useRootNavigator,
-      isDismissible: isDismissible,
-      enableDrag: enableDrag,
-      showDragHandle: showDragHandle,
-      useSafeArea: useSafeArea,
-      routeSettings: routeSettings,
-      transitionAnimationController: transitionAnimationController,
-      anchorPoint: anchorPoint,
-      sheetAnimationStyle: sheetAnimationStyle,
-      requestFocus: requestFocus,
-    );
-  }
+  // [prism] B2 起单轨：恒走 prism SnapSheet，不再按 Pref.flclashStyle 回退 Material。
   final lease = PrismGlassPolicy.instance.leaseTransient();
   final detents = isScrollControlled
       ? const <double>[0.55, 0.92]

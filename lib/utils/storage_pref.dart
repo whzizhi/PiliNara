@@ -1749,7 +1749,9 @@ abstract final class Pref {
   static bool get floatingNavBar =>
       _setting.get(SettingBoxKey.floatingNavBar, defaultValue: false);
 
-  // [prism] FlClash 风格外观总开关（默认开，关掉即回到原 Material 外观）
+  // [prism] B2 起单轨：prism 外观常驻，本开关降级为纯玻璃开关
+  // （默认开；关掉只停用 LiquidGlass 玻璃层，不回退 Material 外观）。
+  // enableMYBar / floatingNavBar 两个旧底栏读取器保留只为兼容历史配置，不再被 UI 读取。
   static bool get flclashStyle =>
       _setting.get(SettingBoxKey.flclashStyle, defaultValue: true);
 

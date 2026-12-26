@@ -1,7 +1,10 @@
 import 'package:PiliPlus/prism/prism_dialog.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/icons/glyph_icon.dart' show GlyphIcon;
+import 'package:prism_ui/icons/glyphs.dart' show Glyphs;
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 Future<bool> showConfirmDialog({
   required BuildContext context,
@@ -10,8 +13,11 @@ Future<bool> showConfirmDialog({
   // @Deprecated('use `bool result = await showConfirmDialog()` instead')
   VoidCallback? onConfirm,
 }) async {
-  // [prism] FlClash 风格外观开启时，确认框走 prism 弹窗
-  if (Pref.flclashStyle && title is Text) {
+  // [prism] B2 起单轨：确认框恒走 prism 弹窗，不再按 Pref.flclashStyle 回退 Material。
+  // 标题是普通 Text 时用 prism.AlertDialog 的文本标题（居中的 FlClash 确认框）；
+  // 标题是任意 Widget / Text.rich / 空文本时交给 PrismAlertDialog 的 titleWidget，
+  // 两种路径的内容都由透明 Material 兜底。
+  if (title is Text) {
     final titleText = title.data;
     if (titleText != null && titleText.isNotEmpty) {
       return showPrismConfirmDialog(
@@ -28,14 +34,11 @@ Future<bool> showConfirmDialog({
           title: title,
           content: content,
           actions: [
-            TextButton(
+            prism.TextButton(
               onPressed: Get.back,
-              child: Text(
-                '取消',
-                style: TextStyle(color: ColorScheme.of(context).outline),
-              ),
+              child: const Text('取消'),
             ),
-            TextButton(
+            prism.TextButton(
               onPressed: () {
                 Get.back(result: true);
                 onConfirm?.call();
@@ -48,23 +51,25 @@ Future<bool> showConfirmDialog({
       false;
 }
 
-Widget _statusItem({
-  required bool enabled,
-  required String text,
-  required VoidCallback onTap,
+// [prism] B2：追番/追剧状态菜单改用 PrismSettingRow 行（不再用 Material ListTile）。
+// 行按首尾位置包 ItemPositionProvider 得到连续圆角，但不套 generateGroup
+// （generateGroup 会在弹窗玻璃上再叠一层 LiquidGlass，弹窗内不用嵌套玻璃）。
+Widget _followRow({
+  required Widget title,
+  required prism.ItemPosition position,
+  bool enabled = true,
+  VoidCallback? onTap,
+  Widget? trailing,
 }) {
-  return ListTile(
-    dense: true,
-    enabled: enabled,
-    title: Padding(
-      padding: const EdgeInsets.only(left: 10),
-      child: Text(
-        '标记为 $text',
-        style: const TextStyle(fontSize: 14),
-      ),
+  return prism.ItemPositionProvider(
+    position: position,
+    child: PrismSettingRow(
+      title: title,
+      enabled: enabled,
+      isSelected: !enabled,
+      trailing: trailing,
+      onTap: onTap,
     ),
-    trailing: !enabled ? const Icon(size: 22, Icons.check) : null,
-    onTap: onTap,
   );
 }
 
@@ -74,41 +79,48 @@ void showPgcFollowDialog({
   required int followStatus,
   required ValueChanged<int> onUpdateStatus,
 }) {
+  const statusItems = [
+    (followStatus: 3, title: '看过'),
+    (followStatus: 2, title: '在看'),
+    (followStatus: 1, title: '想看'),
+  ];
   prismShowDialog(
     context: context,
-    builder: (context) => SimpleDialog(
-      clipBehavior: Clip.hardEdge,
-      contentPadding: const EdgeInsets.symmetric(vertical: 12),
-      children: [
-        ...const [
-          (followStatus: 3, title: '看过'),
-          (followStatus: 2, title: '在看'),
-          (followStatus: 1, title: '想看'),
-        ].map(
-          (item) => _statusItem(
-            enabled: followStatus != item.followStatus,
-            text: item.title,
-            onTap: () {
-              Get.back();
-              onUpdateStatus(item.followStatus);
-            },
-          ),
-        ),
-        ListTile(
-          dense: true,
-          title: Padding(
-            padding: const EdgeInsets.only(left: 10),
-            child: Text(
+    builder: (context) => PrismAlertDialog(
+      title: const Text('追番状态'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < statusItems.length; i++)
+            _followRow(
+              position: prism.ItemPosition.get(i, statusItems.length + 1),
+              enabled: followStatus != statusItems[i].followStatus,
+              trailing: followStatus == statusItems[i].followStatus
+                  ? const GlyphIcon(Glyphs.check, size: 18)
+                  : null,
+              title: Text(
+                '标记为 ${statusItems[i].title}',
+                style: const TextStyle(fontSize: 14),
+              ),
+              onTap: () {
+                Get.back();
+                onUpdateStatus(statusItems[i].followStatus);
+              },
+            ),
+          _followRow(
+            position: prism.ItemPosition.end,
+            title: Text(
               '取消$type',
               style: const TextStyle(fontSize: 14),
             ),
+            onTap: () {
+              Get.back();
+              onUpdateStatus(-1);
+            },
           ),
-          onTap: () {
-            Get.back();
-            onUpdateStatus(-1);
-          },
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }

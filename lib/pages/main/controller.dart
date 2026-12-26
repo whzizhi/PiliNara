@@ -60,8 +60,8 @@ class MainController extends GetxController
   late final RxnString msgUnReadCount = RxnString(null);
   late int lastCheckUnreadAt = 0;
 
-  final enableMYBar = Pref.enableMYBar;
-  final floatingNavBar = Pref.floatingNavBar;
+  // [prism] B2：底栏恒为 PrismBottomDock，原 enableMYBar / floatingNavBar 只服务于
+  // 已删除的 Material 底栏分支，字段一并移除（存储键与 Pref 读取器保留以兼容旧配置）。
   final useSideBar = Pref.useSideBar;
   final hideSideBarLabel = Pref.hideSideBarLabel;
   final mainTabBarView = Pref.mainTabBarView;

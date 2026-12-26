@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
 import 'package:PiliPlus/prism/prism_page.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SimpleScaffold extends StatelessWidget {
@@ -28,22 +27,28 @@ class SimpleScaffold extends StatelessWidget {
     if (bar is! AppBar) return null;
     if (fab != null) return null;
     if (bar.bottom != null || bar.flexibleSpace != null) return null;
+    // [prism] B2：带 shape（如底部分割线）的头部 PrismPage 无法承载，保留原样，
+    // 避免静默丢掉分割线。实际命中 5 处 SimpleScaffold 调用：common_dyn_page、
+    // main_reply、match_info、search_result 的字面量 AppBar，以及搜索页
+    // search/view.dart 的 _buildAppBar（shape: Border(bottom: …)）。
+    if (bar.shape != null) return null;
     return bar;
   }
 
   @override
   Widget build(BuildContext context) {
-    if (Pref.flclashStyle) {
-      final bar = _prismBar();
-      if (bar != null) {
-        return PrismPage(
-          title: bar.title,
-          leading: bar.leading,
-          actions: bar.actions ?? const <Widget>[],
-          backgroundColor: backgroundColor,
-          body: body,
-        );
-      }
+    // [prism] B2 起单轨：简单头部恒走 PrismPage，不再按 Pref.flclashStyle 回退 Material；
+    // 复杂头部（fab / bottom / flexibleSpace / shape / helper 返回）仍用 ScaffoldLayout，
+    // 属页面级改造，留待 B3+ 页面批次。
+    final bar = _prismBar();
+    if (bar != null) {
+      return PrismPage(
+        title: bar.title,
+        leading: bar.leading,
+        actions: bar.actions ?? const <Widget>[],
+        backgroundColor: backgroundColor,
+        body: body,
+      );
     }
     return Material(
       color: backgroundColor,

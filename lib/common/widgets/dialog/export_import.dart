@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:typed_data' show Uint8List;
 
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/utils/config_archive.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/extension/file_ext.dart';
@@ -24,6 +23,33 @@ import 'package:re_highlight/re_highlight.dart';
 import 'package:re_highlight/styles/base16/github.dart';
 import 'package:re_highlight/styles/github-dark.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
+
+// [prism] B2：把若干 PrismSettingRow 包成首尾圆角连续的列表组，但不像 generateGroup
+// 那样在弹窗玻璃上再叠一层 LiquidGlass（弹窗内只用布局圆角）。
+Widget _dialogGroupRows(List<Widget> rows) {
+  final children = <Widget>[];
+  var rowIndex = 0;
+  for (final row in rows) {
+    if (row is prism.Divider || row is Divider) {
+      children.add(row);
+      continue;
+    }
+    children.add(
+      prism.ItemPositionProvider(
+        position: prism.ItemPosition.get(rowIndex, rows.where((e) => e is! prism.Divider && e is! Divider).length),
+        child: row,
+      ),
+    );
+    rowIndex++;
+  }
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: children,
+  );
+}
 
 void exportToClipBoard({
   required ValueGetter<String> onExport,
@@ -91,11 +117,12 @@ Future<void> importFromClipBoard<T>(
               child: Text.rich(renderer.span!),
             ),
             actions: [
-              TextButton(
+              // [prism] B2：actions 改 prism.TextButton。
+              prism.TextButton(
                 onPressed: Get.back,
-                child: Text('取消', style: TextStyle(color: colorScheme.outline)),
+                child: const Text('取消'),
               ),
-              TextButton(
+              prism.TextButton(
                 onPressed: () => Get.back(result: true),
                 child: const Text('确定'),
               ),
@@ -179,16 +206,11 @@ void importFromInput<T>(
         },
       ),
       actions: [
-        TextButton(
+        prism.TextButton(
           onPressed: Get.back,
-          child: Text(
-            '取消',
-            style: TextStyle(
-              color: ColorScheme.of(context).outline,
-            ),
-          ),
+          child: const Text('取消'),
         ),
-        TextButton(
+        prism.TextButton(
           onPressed: () async {
             if (key.currentState?.validate() == true) {
               try {
@@ -270,14 +292,11 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
   if (!context.mounted) return;
 
   final actions = [
-    TextButton(
+    prism.TextButton(
       onPressed: Get.back,
-      child: Text(
-        '取消',
-        style: TextStyle(color: ColorScheme.of(context).outline),
-      ),
+      child: const Text('取消'),
     ),
-    TextButton(
+    prism.TextButton(
       onPressed: () => Get.back(result: true),
       child: const Text('继续'),
     ),
@@ -324,25 +343,26 @@ Future<void> showDataImportExportDialog(BuildContext context) {
     context: context,
     builder: (context) {
       const style = TextStyle(fontSize: 15);
-      return SimpleDialog(
-        clipBehavior: .hardEdge,
+      // [prism] B2：原 Material SimpleDialog + DialogOption 改为 PrismAlertDialog
+      // + 普通 Column 里的 PrismSettingRow（弹窗内不套 generateGroup，避免嵌套玻璃）。
+      return PrismAlertDialog(
         title: const Text('导入/导出所有数据'),
-        children: [
-          DialogOption(
-            child: const Text('导出到压缩包', style: style),
-            onPressed: () {
+        content: _dialogGroupRows([
+          PrismSettingRow(
+            title: const Text('导出到压缩包', style: style),
+            onTap: () {
               Get.back();
               _exportAllDataToArchive();
             },
           ),
-          DialogOption(
-            child: const Text('从压缩包导入', style: style),
-            onPressed: () {
+          PrismSettingRow(
+            title: const Text('从压缩包导入', style: style),
+            onTap: () {
               Get.back();
               _importAllDataFromArchive(pageContext);
             },
           ),
-        ],
+        ]),
       );
     },
   );
@@ -358,38 +378,36 @@ Future<void> showImportExportDialog<T>(
   context: context,
   builder: (context) {
     const style = TextStyle(fontSize: 15);
-    return SimpleDialog(
-      clipBehavior: .hardEdge,
+    // [prism] B2：原 Material SimpleDialog + DialogOption + Divider 改为
+    // PrismAlertDialog + 普通 Column 的 PrismSettingRow + prism.Divider。
+    return PrismAlertDialog(
       title: Text('导入/导出$title'),
-      children: [
-        DialogOption(
-          child: const Text('导出至剪贴板', style: style),
-          onPressed: () {
+      content: _dialogGroupRows([
+        PrismSettingRow(
+          title: const Text('导出至剪贴板', style: style),
+          onTap: () {
             Get.back();
             exportToClipBoard(onExport: onExport);
           },
         ),
-        DialogOption(
-          child: const Text('导出文件至本地', style: style),
-          onPressed: () {
+        PrismSettingRow(
+          title: const Text('导出文件至本地', style: style),
+          onTap: () {
             Get.back();
             exportToLocalFile(onExport: onExport, localFileName: localFileName);
           },
         ),
-        Divider(
-          height: 1,
-          color: ColorScheme.of(context).outline.withValues(alpha: 0.1),
-        ),
-        DialogOption(
-          child: const Text('输入', style: style),
-          onPressed: () {
+        const prism.Divider(height: 17, thickness: 1),
+        PrismSettingRow(
+          title: const Text('输入', style: style),
+          onTap: () {
             Get.back();
             importFromInput<T>(context, title: title, onImport: onImport);
           },
         ),
-        DialogOption(
-          child: const Text('从剪贴板导入', style: style),
-          onPressed: () {
+        PrismSettingRow(
+          title: const Text('从剪贴板导入', style: style),
+          onTap: () {
             Get.back();
             importFromClipBoard<T>(
               context,
@@ -399,14 +417,14 @@ Future<void> showImportExportDialog<T>(
             );
           },
         ),
-        DialogOption(
-          child: const Text('从本地文件导入', style: style),
-          onPressed: () {
+        PrismSettingRow(
+          title: const Text('从本地文件导入', style: style),
+          onTap: () {
             Get.back();
             importFromLocalFile<T>(onImport: onImport);
           },
         ),
-      ],
+      ]),
     );
   },
 );

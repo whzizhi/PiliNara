@@ -1,4 +1,3 @@
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/radio_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
@@ -9,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 typedef ReasonCheck = bool Function(int? reasonType);
 
@@ -53,7 +53,8 @@ Future<void> autoWrapReportDialog(
       mainAxisAlignment: .spaceBetween,
       children: [
         title,
-        iconButton(
+        // [prism] B2：标题栏小图标按钮改用 prism.IconButton（无 Material 涟漪）。
+        prism.IconButton(
           iconSize: 21,
           tooltip: '网页举报',
           onPressed: () =>
@@ -143,8 +144,10 @@ Future<void> autoWrapReportDialog(
         ],
       ),
       actions: [
+        // [prism] B2：actions 改 prism.TextButton（沿用 B1 select_dialog 等处的做法）；
+        // 举报理由 RadioGroup / 输入框 / CheckBoxText 暂保留 Material，由弹窗兜底。
         if (mid != null)
-          TextButton(
+          prism.TextButton(
             onPressed: () {
               Get.back();
               Pref.setBlackMid(mid());
@@ -152,14 +155,11 @@ Future<void> autoWrapReportDialog(
             },
             child: const Text('本地屏蔽'),
           ),
-        TextButton(
+        prism.TextButton(
           onPressed: Get.back,
-          child: Text(
-            '取消',
-            style: TextStyle(color: ColorScheme.of(context).outline),
-          ),
+          child: const Text('取消'),
         ),
-        TextButton(
+        prism.TextButton(
           onPressed: () async {
             if (reasonType == null ||
                 (isContentRequired && key.currentState?.validate() != true)) {

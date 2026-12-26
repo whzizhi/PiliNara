@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class HttpError extends StatelessWidget {
   const HttpError({
@@ -38,17 +39,13 @@ class HttpError extends StatelessWidget {
             style: theme.textTheme.titleSmall,
           ),
         ),
+        // [prism] B2：重试按钮改用 prism 的 TonalButton（中性底 + 胶囊形）。
+        // Material 的 FilledButton.styleFrom / tonal 语义不再使用；
+        // onReload == null 时不出按钮、文案回退与旧实现一致。
         if (onReload != null)
-          FilledButton.tonal(
+          prism.TonalButton(
+            label: btnText ?? '点击重试',
             onPressed: onReload,
-            style: FilledButton.styleFrom(
-              tapTargetSize: .padded,
-              backgroundColor: theme.colorScheme.primary.withAlpha(20),
-            ),
-            child: Text(
-              btnText ?? '点击重试',
-              style: TextStyle(color: theme.colorScheme.primary),
-            ),
           ),
         if (safeArea)
           SizedBox(height: 40 + MediaQuery.viewPaddingOf(context).bottom),

@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart'
     show CustomPopupMenuDivider, CustomPopupMenuItem;
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:get/get.dart' show Obx, ObxValue;
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 
 /// FlClash 风格的弹出菜单。
 ///
-/// 开 flclashStyle 时把调用方给的 Material `PopupMenuEntry` 列表映射成 prism 的
-/// `PopupMenu`，蹭 prism 自己的锚点弹出路由（液态玻璃 platter + 弹开动画 + 滚动）。
-/// 碰到映射不了的条目（自定义整块面板、拿不到文字的 child）就整单退回 Material
-/// `showMenu`，但把 elevation 压成 0，不走 Material 的浮层阴影。
+/// [prism] B2 起单轨：恒把调用方给的 Material `PopupMenuEntry` 列表映射成 prism 的
+/// `PopupMenu`，蹭 prism 自己的锚点弹出路由（液态玻璃 platter + 弹开动画 + 滚动）；
+/// Pref.flclashStyle 只控制玻璃质感，不再使菜单退回 Material 外观。
+/// 碰到映射不了的条目（自定义整块面板、拿不到文字的 child）仍整单退回 Material
+/// `showMenu` 兜底（功能兜底，与外观开关无关），但把 elevation 压成 0。
 Future<T?> showPrismMenu<T>({
   required BuildContext context,
   RelativeRect? position,
@@ -39,14 +39,12 @@ Future<T?> showPrismMenu<T>({
     positionBuilder: positionBuilder,
     items: items,
     initialValue: initialValue,
-    elevation: Pref.flclashStyle ? 0 : elevation,
+    elevation: 0,
     shadowColor: shadowColor,
     surfaceTintColor: surfaceTintColor,
     semanticLabel: semanticLabel,
     shape: shape,
-    menuPadding: Pref.flclashStyle && menuPadding == null
-        ? const EdgeInsets.symmetric(vertical: 6)
-        : menuPadding,
+    menuPadding: menuPadding ?? const EdgeInsets.symmetric(vertical: 6),
     color: color,
     useRootNavigator: useRootNavigator,
     constraints: constraints,
@@ -56,9 +54,6 @@ Future<T?> showPrismMenu<T>({
     requestFocus: requestFocus,
   );
 
-  if (!Pref.flclashStyle) {
-    return materialMenu();
-  }
   final anchor = position == null
       ? null
       : _anchorOf(context, position, useRootNavigator);

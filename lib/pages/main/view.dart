@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/main_layout.dart';
@@ -158,71 +157,17 @@ class _MainAppState extends PopScopeState<MainApp>
   Widget? get _bottomNav {
     Widget? bottomNav;
     if (_mainController.navigationBars.length > 1) {
-      if (Pref.flclashStyle) {
-        // [prism] FlClash 风格悬浮底栏 Dock
-        // 导航顺序 / 路由 / Tab 保活仍然由 MainController 负责
-        bottomNav = Obx(
-          () => PrismBottomDock(
-            types: _mainController.navigationBars,
-            selectedIndex: _mainController.selectedIndex.value,
-            onSelected: _mainController.setIndex,
-            dynamicsCount: _mainController.dynCount.value,
-          ),
-        );
-      } else if (_mainController.floatingNavBar) {
-        bottomNav = Obx(
-          () => FloatingNavigationBar(
-            onDestinationSelected: _mainController.setIndex,
-            selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => FloatingNavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      } else if (_mainController.enableMYBar) {
-        bottomNav = Obx(
-          () => NavigationBar(
-            maintainBottomViewPadding: true,
-            onDestinationSelected: _mainController.setIndex,
-            selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => NavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      } else {
-        bottomNav = Obx(
-          () => BottomNavigationBar(
-            currentIndex: _mainController.selectedIndex.value,
-            onTap: _mainController.setIndex,
-            iconSize: 16,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
-            type: .fixed,
-            items: _mainController.navigationBars
-                .map(
-                  (e) => BottomNavigationBarItem(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    activeIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      }
+      // [prism] B2 起单轨：恒为 FlClash 风格悬浮底栏 Dock，不再按
+      // Pref.flclashStyle 在 Material 导航形态间切换。
+      // 导航顺序 / 路由 / Tab 保活仍然由 MainController 负责。
+      bottomNav = Obx(
+        () => PrismBottomDock(
+          types: _mainController.navigationBars,
+          selectedIndex: _mainController.selectedIndex.value,
+          onSelected: _mainController.setIndex,
+          dynamicsCount: _mainController.dynCount.value,
+        ),
+      );
 
       if (_mainController.hideBottomBar) {
         if (_mainController.barOffset case final barOffset?) {

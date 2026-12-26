@@ -191,14 +191,13 @@ abstract final class ThemeUtils {
     if (isDark && Pref.isPureBlackTheme) {
       result = darkenTheme(theme);
     }
-    if (Pref.flclashStyle) {
-      // [prism] FlClash 风格外观：Material 部分也换成更大圆角 / 去阴影 / 分组描边
-      result = _flclashStyle(
-        result,
-        fontFamily: fontFamily,
-        fontWeight: fontWeight,
-      );
-    }
+    // [prism] B2 起单轨：Material 侧样式恒走 FlClash 化（更大圆角 / 去阴影 /
+    // 分组描边），不再按 Pref.flclashStyle 回退；该开关只控制玻璃质感。
+    result = _flclashStyle(
+      result,
+      fontFamily: fontFamily,
+      fontWeight: fontWeight,
+    );
     return result;
   }
 

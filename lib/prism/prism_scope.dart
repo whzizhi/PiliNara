@@ -6,9 +6,10 @@ import 'package:prism_ui/prism_ui.dart' as prism;
 
 /// 挂在 MaterialApp.builder 里的 prism 桥接层。
 ///
-/// 打开「FlClash 风格外观」时补齐 prism 组件依赖的 Scope（ViewScope / MeasureScope /
+/// [prism] B2 起单轨：始终补齐 prism 组件依赖的 Scope（ViewScope / MeasureScope /
 /// ListTextScope / LiquidGlassScope + Host），并把 Material 配色单向派生给 prism。
-/// 关掉开关时原样返回，不产生任何额外 widget 与开销。
+/// Pref.flclashStyle 只决定 LiquidGlassScope/Host 是否启用玻璃层（关=纯色圆角兜底），
+/// 不再使本组件原样返回。
 class PrismScope extends StatelessWidget {
   const PrismScope({super.key, required this.child});
 
@@ -16,9 +17,8 @@ class PrismScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 全量 prism 化后：页面组件已经是 prism，主题必须常驻，
-    // 否则关掉「FlClash 风格外观」会直接抛 prism Theme 找不到。
-    // 这个开关现在只控制玻璃质感档位（PrismGlassPolicy）。
+    // [prism] 全量 prism 化后页面组件已经是 prism，主题必须常驻；
+    // Pref.flclashStyle 现在只控制玻璃质感（由 PrismGlassPolicy 计算后传给下方 Scope/Host）。
     final materialScheme = Theme.of(context).colorScheme;
     final size = MediaQuery.sizeOf(context);
     final textScaler = MediaQuery.textScalerOf(context);

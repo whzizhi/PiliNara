@@ -4,10 +4,8 @@
 
 // ignore_for_file: prefer_initializing_formals
 
-import 'package:material_ui/material_ui.dart' hide PopupMenuItem;
-import 'package:material_ui/material_ui.dart' as material show PopupMenuItem;
+import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_menu.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 
 const _kDefaultPopupMenuPadding = EdgeInsets.all(8);
 const _kMd3eMenuContainerRadius = BorderRadius.all(Radius.circular(16));
@@ -53,67 +51,18 @@ Future<T?> showStaticPositionMenu<T>({
     ),
     Offset.zero & overlay.size,
   );
-  if (Pref.flclashStyle) {
-    return showPrismMenu<T>(
-      context: context,
-      position: position,
-      items: items,
-      initialValue: initialValue,
-      useRootNavigator: useRootNavigator,
-    );
-  }
-  return showMenu<T>(
+  // [prism] B2 起单轨：恒走 prism 锚点弹出菜单；Pref.flclashStyle 只控制玻璃，
+  // 不再作为 Material 菜单回退门控。
+  return showPrismMenu<T>(
     context: context,
     position: position,
-    items: _wrapPopupMenuItems(
-      items,
-      initialValue,
-      menuItemOuterPadding,
-      menuItemStateLayerColor,
-    ),
+    items: items,
     initialValue: initialValue,
-    elevation: elevation ?? _PopupMenuDefaultsM3(context).elevation,
-    shadowColor: shadowColor ?? _PopupMenuDefaultsM3(context).shadowColor,
-    surfaceTintColor:
-        surfaceTintColor ?? _PopupMenuDefaultsM3(context).surfaceTintColor,
-    shape: shape ?? _PopupMenuDefaultsM3(context).shape,
-    menuPadding: menuPadding ?? _PopupMenuDefaultsM3(context).menuPadding,
-    color: color ?? _PopupMenuDefaultsM3(context).color,
     useRootNavigator: useRootNavigator,
-    constraints: constraints,
-    clipBehavior: clipBehavior,
-    routeSettings: routeSettings,
-    popUpAnimationStyle: popUpAnimationStyle,
-    requestFocus: requestFocus,
   );
 }
 
-List<PopupMenuEntry<T>> _wrapPopupMenuItems<T>(
-  List<PopupMenuEntry<T>> items,
-  T? initialValue,
-  EdgeInsetsGeometry? menuItemOuterPadding,
-  Color? menuItemStateLayerColor,
-) {
-  return items.map((item) {
-    if (item is material.PopupMenuItem<T>) {
-      return CustomPopupMenuItem<T>(
-        value: item.value,
-        height: item.height,
-        selected: initialValue != null && item.represents(initialValue),
-        enabled: item.enabled,
-        padding: item.padding,
-        labelTextStyle: item.labelTextStyle,
-        textStyle: item.textStyle,
-        mouseCursor: item.mouseCursor,
-        onTap: item.onTap,
-        outerPadding: menuItemOuterPadding,
-        stateLayerColor: menuItemStateLayerColor,
-        child: item.child,
-      );
-    }
-    return item;
-  }).toList();
-}
+// [prism] B2：_wrapPopupMenuItems 只服务于已删除的 Material 回退分支，一并移除。
 
 class StaticPopupMenuButton<T> extends StatelessWidget {
   const StaticPopupMenuButton({

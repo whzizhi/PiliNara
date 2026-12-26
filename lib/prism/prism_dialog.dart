@@ -1,5 +1,4 @@
 import 'package:PiliPlus/prism/prism_glass_policy.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 
@@ -37,7 +36,10 @@ Future<bool> showPrismConfirmDialog({
             child: Text(confirmText),
           ),
         ],
-        child: content,
+        // [prism] 透明 Material 兜底：content 里的 TextField/TextFormField 等
+        // Material 控件在 prism 悬浮弹窗里需要 Material 祖先，否则会抛
+        // "No Material widget found"。与 PrismAlertDialog 的做法保持一致。
+        child: content == null ? null : _MaterialBox(child: content),
       ),
     );
     return result ?? false;
@@ -140,8 +142,8 @@ class PrismAlertDialog extends StatelessWidget {
   }
 }
 
-/// [prism] Material `showDialog` 的 FlClash 版：开着 FlClash 风格时走
-/// prism 的悬浮弹窗路由（玻璃 + 自然动画），否则原样回退 Material。
+/// [prism] Material `showDialog` 的 FlClash 版：恒走 prism 的悬浮弹窗路由
+/// （玻璃 + 自然动画）。B2 起单轨，不再按 Pref.flclashStyle 回退 Material。
 Future<T?> prismShowDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -155,21 +157,9 @@ Future<T?> prismShowDialog<T>({
   TraversalEdgeBehavior? traversalEdgeBehavior,
   bool? requestFocus,
 }) {
-  if (!Pref.flclashStyle) {
-    return showDialog<T>(
-      context: context,
-      builder: builder,
-      barrierDismissible: barrierDismissible,
-      barrierColor: barrierColor,
-      barrierLabel: barrierLabel,
-      useSafeArea: useSafeArea,
-      useRootNavigator: useRootNavigator,
-      routeSettings: routeSettings,
-      anchorPoint: anchorPoint,
-      traversalEdgeBehavior: traversalEdgeBehavior,
-      requestFocus: requestFocus,
-    );
-  }
+  // [prism] B2 起单轨：外观恒走 prism 悬浮路由。Pref.flclashStyle 只控制玻璃
+  // 质感（PrismGlassPolicy），不再作为 Material 回退门控。保留原参数以兼容
+  // 调用方签名；barrierDismissible 等由 prism 路由能力承载。
   final lease = PrismGlassPolicy.instance.leaseTransient();
   return prism
       .showFloatingDialog<T>(

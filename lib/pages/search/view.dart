@@ -18,7 +18,6 @@ import 'package:PiliPlus/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -117,28 +116,15 @@ class _SearchPageState extends State<SearchPage> {
       ),
       const SizedBox(width: 10),
     ],
-    title: Pref.flclashStyle
-        ? PrismSearchField(
-            autofocus: true,
-            focusNode: _searchController.searchFocusNode,
-            controller: _searchController.controller,
-            hintText: _searchController.hintText ?? '搜索',
-            onChanged: _searchController.onChange,
-            onSubmitted: () => _searchController.submit(),
-          )
-        : TextField(
-            autofocus: true,
-            focusNode: _searchController.searchFocusNode,
-            controller: _searchController.controller,
-            textInputAction: TextInputAction.search,
-            onChanged: _searchController.onChange,
-            decoration: InputDecoration(
-              visualDensity: .standard,
-              hintText: _searchController.hintText ?? '搜索',
-              border: InputBorder.none,
-            ),
-            onSubmitted: (value) => _searchController.submit(),
-          ),
+    // [prism] B2 起单轨：标题恒用 prism 搜索胶囊输入框，不再按 flclashStyle 回退 TextField。
+    title: PrismSearchField(
+      autofocus: true,
+      focusNode: _searchController.searchFocusNode,
+      controller: _searchController.controller,
+      hintText: _searchController.hintText ?? '搜索',
+      onChanged: _searchController.onChange,
+      onSubmitted: () => _searchController.submit(),
+    ),
   );
 
   Widget _buildSearchSuggest() {

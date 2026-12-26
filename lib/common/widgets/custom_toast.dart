@@ -1,5 +1,6 @@
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class CustomToast extends StatelessWidget {
   const CustomToast(this.msg, {super.key});
@@ -51,10 +52,12 @@ class LoadingWidget extends StatelessWidget {
         spacing: 20,
         mainAxisSize: .min,
         children: [
-          //loading animation
-          CircularProgressIndicator(
-            strokeWidth: 3,
-            valueColor: AlwaysStoppedAnimation(onSurfaceVariant),
+          // [prism] B2：旧 CircularProgressIndicator(strokeWidth: 3) 改为
+          // prism ActivityIndicator；保留原 dialog 底色与文字色。
+          prism.ActivityIndicator(
+            size: 40,
+            color: onSurfaceVariant,
+            semanticLabel: '加载中',
           ),
           //msg
           Text(msg, style: TextStyle(color: onSurfaceVariant)),
