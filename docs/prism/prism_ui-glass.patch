@@ -1,0 +1,264 @@
+--- a/plugins/prism_ui/lib/card.dart
++++ b/plugins/prism_ui/lib/card.dart
+@@ -5,6 +5,7 @@
+ import 'package:prism_ui/context.dart';
+ import 'package:prism_ui/icons/icons.dart';
+ import 'package:prism_ui/list_leading_space.dart';
++import 'package:prism_ui/liquid_glass.dart';
+ import 'package:prism_ui/metrics.dart';
+ import 'package:prism_ui/models.dart';
+ import 'package:prism_ui/shape.dart';
+@@ -116,6 +117,7 @@
+     this.inert = false,
+     this.fillsSelection = false,
+     this.fill,
++    this.glass,
+     required this.child,
+   }) : isSelected = isSelected ?? false;
+ 
+@@ -131,6 +133,10 @@
+   /// The resting fill in place of the card's level; transparent where what
+   /// the card sits on already has that color.
+   final Color? fill;
++
++  /// [prism] 卡面是否走液态玻璃。null 时跟随 [LiquidGlassScope]；
++  /// 列表行、芯片这种小而密或外面已经有玻璃的卡会显式传 false。
++  final bool? glass;
+   final bool isError;
+   final void Function()? onPressed;
+   final Widget child;
+@@ -176,12 +182,19 @@
+     final colorScheme = theme.colorScheme;
+     final level = context.raisedSurfaceLevel;
+     final content = _contentColorsOf(colorScheme);
++    final restingFill = switch ((isError, _filled)) {
++      (true, _) => colorScheme.errorContainer,
++      (_, true) => colorScheme.primary,
++      _ => fill ?? level.colorOf(colorScheme),
++    };
++    // [prism] FlClash 液态玻璃卡面：LiquidGlassScope 打开时把卡面交给 prism 的
++    // LiquidGlass（折射 + 色散 + 高光）；关掉、选中实心、错误态，或调用方自己
++    // 给了透明底（外面已经有一层玻璃）时，退回原来的不透明卡面。
++    final wantGlass = glass ?? LiquidGlassScope.of(context);
++    final useGlass =
++        wantGlass && !_filled && !isError && restingFill.a > 0.001;
+     final card = PressSurface(
+-      fill: switch ((isError, _filled)) {
+-        (true, _) => colorScheme.errorContainer,
+-        (_, true) => colorScheme.primary,
+-        _ => fill ?? level.colorOf(colorScheme),
+-      },
++      fill: useGlass ? const Color(0x00000000) : restingFill,
+       shape: shape ?? AppShape.all(radius ?? AppCorner.md),
+       inkColor: _filled ? content.text : null,
+       ringColor: isError ? colorScheme.error : null,
+@@ -208,7 +221,39 @@
+         ),
+       ),
+     );
+-    return enterAnimated ? FadeScaleEnterBox(child: card) : card;
++    if (!useGlass) {
++      return enterAnimated ? FadeScaleEnterBox(child: card) : card;
++    }
++    final glassCard = LiquidGlass(
++      style: LiquidGlassStyle(
++        tint: restingFill.withValues(alpha: 0.62),
++        blur: 12,
++        saturation: 2,
++        refraction: 24,
++        bevel: 12,
++        rim: 0.28,
++        rimWidth: 1.2,
++        rimTail: 0.17,
++        rimFocus: 1,
++        rimAdded: 0.38,
++        hairline: 0.25,
++        hairlineSide: 0.75,
++      ),
++      borderRadius: _glassRadiusOf(context),
++      child: card,
++    );
++    return enterAnimated ? FadeScaleEnterBox(child: glassCard) : glassCard;
++  }
++
++  BorderRadius _glassRadiusOf(BuildContext context) {
++    final geometry = switch (shape) {
++      RoundedSuperellipseBorder(:final borderRadius) => borderRadius,
++      RoundedRectangleBorder(:final borderRadius) => borderRadius,
++      CircleBorder() => const BorderRadius.all(Radius.circular(1000)),
++      _ => null,
++    };
++    return (geometry ?? BorderRadius.circular(radius ?? AppCorner.md))
++        .resolve(Directionality.of(context));
+   }
+ 
+   static KeyEventResult _enterActionOnRight(FocusNode _, KeyEvent event) {
+--- a/plugins/prism_ui/lib/list.dart
++++ b/plugins/prism_ui/lib/list.dart
+@@ -17,10 +17,12 @@
+ import 'package:prism_ui/list_text.dart';
+ import 'package:prism_ui/loading.dart';
+ import 'package:prism_ui/measure.dart';
++import 'package:prism_ui/liquid_glass.dart';
+ import 'package:prism_ui/metrics.dart';
+ import 'package:prism_ui/models.dart';
+ import 'package:prism_ui/popup.dart';
+ import 'package:prism_ui/shape.dart';
++import 'package:prism_ui/surface.dart';
+ import 'package:prism_ui/theme_data.dart';
+ 
+ import 'card.dart';
+@@ -351,18 +353,61 @@
+   }
+ }
+ 
++/// [prism] 列表组玻璃：`generateGroup` 把整组行包进一层 LiquidGlass，
++/// 组内行的 Card 只留按压高亮、不再自己铺色。
++class _ListGroupGlass extends InheritedWidget {
++  const _ListGroupGlass({required super.child});
++
++  static bool of(BuildContext context) =>
++      context.dependOnInheritedWidgetOfExactType<_ListGroupGlass>() != null;
++
++  @override
++  bool updateShouldNotify(_ListGroupGlass oldWidget) => false;
++}
++
+ /// A section's rows alone, for a group under a header its caller lays out.
+ Widget generateGroup(Iterable<Widget> items) {
+-  return Column(
+-    crossAxisAlignment: CrossAxisAlignment.stretch,
+-    children: [
+-      ...items.mapIndexed<Widget>(
+-        (index, item) => ItemPositionProvider(
+-          position: ItemPosition.get(index, items.length),
+-          child: item,
++  final rows = items.toList();
++  return Builder(
++    builder: (context) {
++      final column = Column(
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: [
++          ...rows.mapIndexed<Widget>(
++            (index, item) => ItemPositionProvider(
++              position: ItemPosition.get(index, rows.length),
++              child: item,
++            ),
++          ),
++        ],
++      );
++      if (rows.isEmpty || !LiquidGlassScope.of(context)) {
++        return column;
++      }
++      final colorScheme = context.colorScheme;
++      return _ListGroupGlass(
++        child: LiquidGlass(
++          style: LiquidGlassStyle(
++            tint: SurfaceLevel.card
++                .colorOf(colorScheme)
++                .withValues(alpha: 0.62),
++            blur: 12,
++            saturation: 2,
++            refraction: 24,
++            bevel: 12,
++            rim: 0.28,
++            rimWidth: 1.2,
++            rimTail: 0.17,
++            rimFocus: 1,
++            rimAdded: 0.38,
++            hairline: 0.25,
++            hairlineSide: 0.75,
++          ),
++          borderRadius: BorderRadius.circular(AppCorner.listGroup),
++          child: column,
+         ),
+-      ),
+-    ],
++      );
++    },
+   );
+ }
+ 
+--- a/plugins/prism_ui/lib/list_selected.dart
++++ b/plugins/prism_ui/lib/list_selected.dart
+@@ -91,6 +91,8 @@
+       states: _states,
+       endIndent: insets.leading,
+       child: Card(
++        glass: false,
++        fill: _ListGroupGlass.of(context) ? const Color(0x00000000) : null,
+         shape: AppShape.of(listItemRadiusOf(position)),
+         isError: widget.invalid,
+         isSelected: widget.isSelected,
+--- a/plugins/prism_ui/lib/chip.dart
++++ b/plugins/prism_ui/lib/chip.dart
+@@ -59,6 +59,7 @@
+     return SizedBox(
+       height: TonalButtonSize.section.button,
+       child: Card(
++        glass: false,
+         shape: AppShape.full,
+         isSelected: filled,
+         fillsSelection: true,
+--- a/plugins/prism_ui/lib/dialog.dart
++++ b/plugins/prism_ui/lib/dialog.dart
+@@ -382,6 +382,10 @@
+ 
+ class AlertDialog extends StatelessWidget {
+   final String title;
++
++  /// [prism] 标题直接给 Widget（如 Row / Text.rich）时用这个；
++  /// 传了就当标题用，忽略 [title]。
++  final Widget? titleWidget;
+   final Widget? trailing;
+   final Widget? child;
+ 
+@@ -400,6 +404,7 @@
+   const AlertDialog({
+     super.key,
+     required this.title,
++    this.titleWidget,
+     this.trailing,
+     this.actions,
+     this.child,
+@@ -524,17 +529,21 @@
+ 
+   Widget _buildTitle() {
+     final trailing = this.trailing;
++    final titleWidget = this.titleWidget ?? Text(title);
+     if (!hasFields) {
+       return trailing == null
+-          ? Text(title)
++          ? titleWidget
+           : Row(
+               children: [
+-                Expanded(child: Text(title)),
++                Expanded(child: titleWidget),
+                 trailing,
+               ],
+             );
+     }
+-    final text = Text(title, textAlign: TextAlign.center);
++    final text = SizedBox(
++      width: double.infinity,
++      child: titleWidget,
++    );
+     if (trailing == null) {
+       return SizedBox(width: double.infinity, child: text);
+     }
+--- a/plugins/prism_ui/lib/popup.dart
++++ b/plugins/prism_ui/lib/popup.dart
+@@ -366,9 +366,12 @@
+                 colorScheme,
+               ).colorOf(colorScheme),
+               shadows: menuShadows(colorScheme),
++              // Open on the menu's own glass: `regular` carries a bright rim
++              // that lerps out as the platter lands, which reads as the edge
++              // flashing bright and then dimming.
+               glass: glass
+                   ? (
+-                      from: LiquidGlassStyle.regular(colorScheme),
++                      from: LiquidGlassStyle.menu(colorScheme),
+                       to: LiquidGlassStyle.menu(colorScheme),
+                       rim: LiquidGlassRim.menu(colorScheme),
+                       coarse:

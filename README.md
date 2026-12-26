@@ -33,6 +33,25 @@
 
 在此致敬原作者和上游作者的无私奉献。如有侵权请联系删除。
 
+## FlClash / prism_ui 风格改版（`prism-test` 分支）
+
+> 本分支在 PiliNara `2.2.2` 基础上引入 FlClash 同款 UI 组件库 [`prism_ui`](https://github.com/chen08209/prism_ui)（源码 vendored 在 `plugins/prism_ui`，锁定 commit `c661c80`，GPL-3.0，与项目许可兼容），走「外层导航 / 弹窗 / Sheet / 菜单用 prism，内容页保留 Material 组件套新主题」的混合路线，并针对手机做了功耗分级。
+
+- **开关位置**：设置 → 外观设置 →「FlClash 风格外观」（默认开，重启生效）；「玻璃质感」三档可选。
+- **功耗策略**：`完整` 仅在前台且非系统省电模式时启用 LiquidGlass（ultra，每秒限帧）；`均衡`（默认）常驻界面不开玻璃，弹窗 / Sheet 打开期间临时启用一层 standard 玻璃；`省电` 永不开玻璃、不轮询电池。
+- **已覆盖范围**：底部悬浮胶囊 Dock、确认弹窗 / 弹出菜单 / Sheet 玻璃化、首页分类胶囊与搜索栏、首页大标题、AI 设置页与视频助手面板圆角化、全局 Material 主题皮肤（卡片 16 / 弹窗 28 / 菜单 20 / 去阴影）、中文本地化；液态玻璃 shader 走 Impeller。
+- **已修问题**：设置二级菜单边缘亮闪（v7）、首页分类栏未选中项白底（v9）等。
+- **完整改造记录**：[`docs/prism/PRISM_UI_MIGRATION.md`](docs/prism/PRISM_UI_MIGRATION.md)
+- **补丁交付物**（可套到上游 `2.2.2` / `661ebe4`）：
+  - [`docs/prism/flclash-style.patch`](docs/prism/flclash-style.patch) — 应用层改动（167 文件）
+  - [`docs/prism/prism_ui-glass.patch`](docs/prism/prism_ui-glass.patch) — vendored prism_ui 的玻璃增强（6 文件）
+  - [`docs/prism/prism_ui-c661c80.tar.gz`](docs/prism/prism_ui-c661c80.tar.gz) — vendored `plugins/prism_ui` 完整源码
+
+### 下载与构建
+
+- Android（arm64-v8a）与 Windows x64 构建产物见 [Releases](https://github.com/whzizhi/PiliNara/releases)。
+- 也可在 Actions 里手动运行 `Build` workflow，勾选 `build_android` / `build_win_x64` 即可云端出包。
+
 ## Fork 特有功能
 
 > 以下仅汇总 PiliNara 相对上游 PiliPlus 的主要差异化功能与重要修改（截至 `2.2.1`），已被上游原生吸收的特性与常规问题修复不再列出；完整版本记录请查阅 [CHANGELOG.md](CHANGELOG.md)。
