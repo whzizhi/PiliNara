@@ -104,38 +104,37 @@ class _DockBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = showCount ? 16.0 : 10.0;
-    return DecoratedBox(
+    // [prism-fix] 用 Container(alignment) 让数字在胶囊内水平垂直都居中，
+    // 之前 DecoratedBox 默认顶对齐导致数字偏上（红点和数字没对齐）。
+    return Container(
+      alignment: Alignment.center,
+      constraints: BoxConstraints(minWidth: side, minHeight: side),
       decoration: BoxDecoration(
         color: scheme.error,
         borderRadius: BorderRadius.circular(9),
         border: Border.all(color: scheme.surface, width: 1.5),
       ),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minWidth: side, minHeight: side),
-        child: showCount
-            ? Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Text(
-                  count > 99 ? '99+' : '$count',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 10,
-                    height: 1.2,
-                    fontWeight: FontWeight.w600,
-                    color: scheme.onError,
-                  ),
-                ),
-              )
-            : const SizedBox.shrink(),
-      ),
+      padding: showCount ? const EdgeInsets.symmetric(horizontal: 4) : null,
+      child: showCount
+          ? Text(
+              count > 99 ? '99+' : '$count',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10,
+                height: 1.2,
+                fontWeight: FontWeight.w600,
+                color: scheme.onError,
+              ),
+            )
+          : null,
     );
   }
 }
 
-/// 复刻 prism_ui NavigationDock（提交 c661c80）的内部布局常量，用来定位角标。
-///
-/// 只覆盖 3 个以内的等分布局（PiliNara 底栏最多就 3 个入口）；超过 3 个时位置会偏，
-/// 但不会影响点击与功能。写坏最多少画一个红点，不会崩。
+/// 复刻 prism_ui NavigationDock（提交 c661c80）的布局算法，用来定位角标。
+/// 与真源码逐常量核对（_dockLayout：count<=3 走 even，lens=(span+2*4*(n-1))/n，
+/// overlap=(lens*n-span)/(n-1)，inset=overlap/2，icon 居中于 cell）。
+/// prism_ui 布局升级后这里需要同步（源文件 navigation_dock.dart）。
 class _PrismDockMetrics {
   const _PrismDockMetrics({required this.iconCenterX, required this.iconTop});
 
@@ -150,7 +149,6 @@ class _PrismDockMetrics {
   static const double labelGap = 1;
   static const double labelSize = 10;
   static const double contentLift = 1;
-  static const double evenOverlap = 8;
 
   final double iconCenterX;
   final double iconTop;
@@ -171,9 +169,14 @@ class _PrismDockMetrics {
     final contentHeight = iconSize + labelGap + textScale;
     final iconTop = shadowRoom + (height - contentLift - contentHeight) / 2;
     final span = barWidth - barPadding * 2;
-    final cell = (span - evenOverlap) / safeCount;
-    final iconCenterX =
-        barLeft + barPadding + evenOverlap / 2 + cell / 2 + cell * index;
+    // [prism-fix] 3 项及以下：lens 均分覆盖整个 span（允许重叠），cell = lens - overlap，
+    // icon 居中于 cell；与 navigation_dock.dart 的 _DockLayout.even 一致。
+    final n = safeCount;
+    final lens = (span + barPadding * 2 * (n - 1)) / math.max(n, 1);
+    final overlap = n > 1 ? (lens * n - span) / (n - 1) : 0.0;
+    final inset = overlap / 2;
+    final cell = math.max(lens - overlap, 0);
+    final iconCenterX = barLeft + inset + cell / 2 + cell * index;
     return _PrismDockMetrics(iconCenterX: iconCenterX, iconTop: iconTop);
   }
 }
