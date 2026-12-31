@@ -23,12 +23,11 @@ import 'package:PiliPlus/models/common/nav_bar_config.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/models/common/theme/theme_type.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/prism/prism_glass_level.dart';
-import 'package:PiliPlus/prism/prism_glass_policy.dart';
 import 'package:PiliPlus/pages/mine/controller.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/slide_color_picker.dart';
 import 'package:PiliPlus/pages/setting/widgets/dual_slider_dialog.dart';
+import 'package:PiliPlus/pages/setting/widgets/glass_level_item.dart';
 import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/ordered_multi_select_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
@@ -163,26 +162,12 @@ List<SettingsModel> get styleSettings => [
   ),
   // [prism] B2：原「悬浮底栏」(floatingNavBar) 同样只驱动已删除的 Material 底栏分支，
   // 一并移除这个失效开关；存储键/读取器保留以兼容旧配置。
-  // [prism] B2 起单轨：prism 外观常驻，此开关降级为纯玻璃开关。
-  const SwitchModel(
-    title: 'FlClash 玻璃质感',
-    subtitle: 'prism 外观常驻；开启时悬浮层叠加液态玻璃（档位见「玻璃质感」），关闭则不叠玻璃层',
-    leading: Icon(Icons.auto_awesome_outlined),
-    setKey: SettingBoxKey.flclashStyle,
-    defaultVal: true,
-    needReboot: true,
-  ),
-  PopupModel(
-    title: '玻璃质感',
-    leading: const Icon(Icons.blur_on_outlined),
-    value: () => Pref.prismGlassLevel,
-    items: PrismGlassLevel.values,
-    onSelected: (value, setState) {
-      GStorage.setting
-          .put(SettingBoxKey.prismGlassLevel, value.index)
-          .whenComplete(setState);
-      PrismGlassPolicy.instance.refresh();
-    },
+  // [prism] B3.8：删掉「FlClash 玻璃质感」开关（之前既要重启又会被前后台
+  // 生命周期静默刷新，跟档位两套口径打架），玻璃只留一档三按钮选择。
+  const WidgetModel(
+    child: GlassLevelItem(),
+    searchTitle: '玻璃质感',
+    searchSubtitle: '完整（液态玻璃）/ 标准（磨砂）/ 省电（关闭）',
   ),
   SwitchModel(
     title: '显示粉丝勋章',

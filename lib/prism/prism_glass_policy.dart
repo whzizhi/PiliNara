@@ -67,15 +67,8 @@ class PrismGlassPolicy with WidgetsBindingObserver {
   }
 
   void _update() {
-    // [prism] B2 起单轨：PrismScope 常驻，Pref.flclashStyle 只控制是否叠玻璃层；
-    // 关掉它时让 LiquidGlassScope/Host 停用（纯色圆角兜底），不影响 prism 外观。
-    if (!Pref.flclashStyle) {
-      const off = PrismGlassState(enabled: false, ultra: false);
-      if (state.value != off) {
-        state.value = off;
-      }
-      return;
-    }
+    // [prism] B3.8：删掉了「FlClash 玻璃质感」开关，玻璃只由档位（完整/标准/省电）
+    // 决定；旧存储键 flclashStyle 已不再参与判断。
     final level = Pref.prismGlassLevel;
     final next = switch (level) {
       PrismGlassLevel.full => PrismGlassState(
