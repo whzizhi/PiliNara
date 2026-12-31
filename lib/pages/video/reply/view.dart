@@ -14,6 +14,7 @@ import 'package:PiliPlus/pages/common/reply/vote/reply_vote_item.dart';
 import 'package:PiliPlus/pages/video/reply/controller.dart';
 import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,6 +70,11 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    // [prism] B3：评论页走 Material 3 Expressive（按钮变体 + M3E 形状）。
+    return M3eTheme(child: _buildPanel(context));
+  }
+
+  Widget _buildPanel(BuildContext context) {
     return fabAnimWrapper(
       child: refreshIndicator(
         onRefresh: controller.onRefresh,
@@ -125,6 +131,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
               ),
               child: FloatingActionButton(
                 heroTag: null,
+                shape: M3eStyle.groupShape,
                 onPressed: () {
                   feedBack();
                   controller.onReply(

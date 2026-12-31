@@ -63,6 +63,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:protobuf/protobuf.dart';
 import 'package:PiliPlus/prism/prism_sheet.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 
 part 'package:PiliPlus/common/widgets/context_menu/reply_menu_helper.dart';
 
@@ -70,6 +71,9 @@ const _replyTextButtonStyle = ButtonStyle(
   visualDensity: VisualDensity.compact,
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   padding: WidgetStatePropertyAll(EdgeInsets.zero),
+  // [prism] B3：操作按钮改 M3E 胶囊形态，状态层用效果时长。
+  shape: WidgetStatePropertyAll(M3eStyle.stadium),
+  animationDuration: M3eStyle.effectsDuration,
 );
 
 final _colorsLight = [
@@ -344,8 +348,8 @@ Widget _replySubReplyListLayout({
     padding: const EdgeInsets.only(left: 42, right: 4),
     child: Material(
       animationDuration: Duration.zero,
-      color: colorScheme.onInverseSurface,
-      borderRadius: const BorderRadius.all(Radius.circular(6)),
+      color: colorScheme.surfaceContainerHighest,
+      borderRadius: M3eStyle.field,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: items,
@@ -355,14 +359,15 @@ Widget _replySubReplyListLayout({
 }
 
 (EdgeInsets, BorderRadius?) _subReplyDecoration(int index, int length) {
+  const radius = Radius.circular(M3eStyle.fieldRadius);
   if (length == 1) {
-    return const (.fromLTRB(8, 5, 8, 5), .all(.circular(6)));
+    return const (.fromLTRB(10, 6, 10, 6), .all(radius));
   }
   if (index == 0) {
-    return const (.fromLTRB(8, 8, 8, 4), .vertical(top: .circular(6)));
+    return const (.fromLTRB(10, 8, 10, 4), .vertical(top: radius));
   }
   if (index == length - 1) {
-    return const (.fromLTRB(8, 4, 8, 8), .vertical(bottom: .circular(6)));
+    return const (.fromLTRB(10, 4, 10, 8), .vertical(bottom: radius));
   }
   return const (.fromLTRB(8, 4, 8, 4), null);
 }
@@ -387,10 +392,10 @@ Widget _morePanelLayout({
             child: Center(
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: colorScheme.outline,
-                  borderRadius: const .all(.circular(3)),
+                  color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+                  borderRadius: const .all(.circular(2)),
                 ),
-                child: const SizedBox(width: 32, height: 3),
+                child: const SizedBox(width: 32, height: 4),
               ),
             ),
           ),
@@ -1288,6 +1293,8 @@ class ReplyItemGrpc extends StatelessWidget {
       items: [
         if (kDebugMode && GStorage.reply != null) ...[
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               GStorage.reply!.put(
@@ -1305,6 +1312,8 @@ class ReplyItemGrpc extends StatelessWidget {
             ),
           ),
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               onDelete?.call();
@@ -1316,6 +1325,8 @@ class ReplyItemGrpc extends StatelessWidget {
             ),
           ),
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               final oid = item.oid.toInt();
@@ -1337,6 +1348,8 @@ class ReplyItemGrpc extends StatelessWidget {
         ],
         if (ownerMid == upMid || ownerMid == item.member.mid)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () async {
               Get.back();
               bool? isDelete = await prismShowDialog<bool>(
@@ -1399,6 +1412,8 @@ class ReplyItemGrpc extends StatelessWidget {
           ),
         if (ownerMid.isZero)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               Pref.setBlackMid(item.mid.toInt());
@@ -1415,6 +1430,8 @@ class ReplyItemGrpc extends StatelessWidget {
           )
         else
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
 
@@ -1451,6 +1468,8 @@ class ReplyItemGrpc extends StatelessWidget {
           ),
         if (item.member.mid != Int64.ZERO)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               final mid = item.member.mid.toInt();
               final rawName = item.member.name.trim();
@@ -1468,6 +1487,8 @@ class ReplyItemGrpc extends StatelessWidget {
           ),
         if (replyLevel == 1 && !isSubReply && ownerMid == upMid)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               onToggleTop?.call(item);
@@ -1480,6 +1501,8 @@ class ReplyItemGrpc extends StatelessWidget {
             ),
           ),
         ListTile(
+          shape: M3eStyle.rowShape,
+          contentPadding: M3eStyle.rowPadding,
           onTap: () {
             Get.back();
             Utils.copyText(message);
@@ -1489,6 +1512,8 @@ class ReplyItemGrpc extends StatelessWidget {
           title: Text('复制全部', style: style),
         ),
         ListTile(
+          shape: M3eStyle.rowShape,
+          contentPadding: M3eStyle.rowPadding,
           onTap: () {
             Get.back();
             showReplyCopyDialog(context, message, item.content.emotes);
@@ -1498,6 +1523,8 @@ class ReplyItemGrpc extends StatelessWidget {
           title: Text('自由复制', style: style),
         ),
         ListTile(
+          shape: M3eStyle.rowShape,
+          contentPadding: M3eStyle.rowPadding,
           onTap: () {
             Get.back();
             SavePanel.toSavePanel(upMid: upMid, item: item);
@@ -1508,6 +1535,8 @@ class ReplyItemGrpc extends StatelessWidget {
         ),
         if (getReplyChain != null && item.id != item.root)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               SavePanel.toSavePanel(upMid: upMid, item: getReplyChain!());
@@ -1518,6 +1547,8 @@ class ReplyItemGrpc extends StatelessWidget {
           ),
         if (kDebugMode || item.mid == ownerMid)
           ListTile(
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
             onTap: () {
               Get.back();
               onCheckReply?.call(item);

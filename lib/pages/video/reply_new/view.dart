@@ -25,6 +25,7 @@ import 'package:PiliPlus/pages/video/reply_search_item/view.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/grid.dart';
 import 'package:PiliPlus/utils/latex_to_unicode.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
@@ -93,8 +94,8 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
         child: Container(
           constraints: const BoxConstraints(maxWidth: 640),
           decoration: BoxDecoration(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            color: theme.colorScheme.surface,
+            borderRadius: M3eStyle.sheetTop,
+            color: M3eStyle.panelColor(theme.colorScheme),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,7 +109,8 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
         ),
       ),
     );
-    return darkVideoPage ? Theme(data: theme, child: child) : child;
+    // [prism] B3：发布页（评论输入）走 Material 3 Expressive。
+    return M3eTheme(base: darkVideoPage ? theme : null, child: child);
   }
 
   @override
@@ -139,26 +141,38 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
     return [
       Padding(
         padding: const .only(top: 12, right: 15, left: 15, bottom: 10),
-        child: RichTextField(
-          key: key,
-          controller: editController,
-          minLines: 4,
-          maxLines: 8,
-          autofocus: false,
-          onChanged: onChanged,
-          onSubmitted: onSubmitted,
-          focusNode: focusNode,
-          decoration: InputDecoration(
-            hintText: widget.hint ?? "输入回复内容",
-            border: InputBorder.none,
-            hintStyle: const TextStyle(fontSize: 14),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerHighest.withValues(
+              alpha: 0.45,
+            ),
+            borderRadius: M3eStyle.field,
           ),
-          style: theme.textTheme.bodyLarge,
+          child: Padding(
+            padding: const .symmetric(horizontal: 14, vertical: 10),
+            child: RichTextField(
+              key: key,
+              controller: editController,
+              minLines: 4,
+              maxLines: 8,
+              autofocus: false,
+              onChanged: onChanged,
+              onSubmitted: onSubmitted,
+              focusNode: focusNode,
+              decoration: InputDecoration(
+                hintText: widget.hint ?? "输入回复内容",
+                border: InputBorder.none,
+                hintStyle: const TextStyle(fontSize: 14),
+              ),
+              style: theme.textTheme.bodyLarge,
+            ),
+          ),
         ),
       ),
       Divider(
         height: 1,
-        color: theme.dividerColor.withValues(alpha: 0.1),
+        thickness: 0.5,
+        color: theme.dividerColor.withValues(alpha: 0.06),
       ),
       Container(
         height: 52,
@@ -242,8 +256,8 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
               aspectRatio: 1,
               child: Container(
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onInverseSurface,
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  color: theme.colorScheme.surfaceContainerHighest,
+                  borderRadius: M3eStyle.field,
                 ),
                 alignment: Alignment.center,
                 child: icon,
@@ -265,9 +279,9 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
     final isRoot = widget.root == 0;
     final color = theme.colorScheme.onSurfaceVariant;
     late final gridDelegate = SliverGridDelegateWithExtentAndRatio(
-      maxCrossAxisExtent: 65,
-      mainAxisSpacing: 12,
-      crossAxisSpacing: 12,
+      maxCrossAxisExtent: 68,
+      mainAxisSpacing: 14,
+      crossAxisSpacing: 14,
       mainAxisExtent: 25,
     );
 
