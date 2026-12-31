@@ -1,9 +1,12 @@
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 import 'package:PiliPlus/prism/prism.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
 import 'package:material_ui/material_ui.dart' as material show PopupMenuItem;
+// [prism] B3：M3E 面板里的行用 Material ListTile，不走 prism 行。
+import 'package:material_ui/material_ui.dart' as mui show ListTile;
 
 typedef PopupMenuItemSelected<T> = void Function(
   T value,
@@ -22,6 +25,7 @@ class PopupListTile<T> extends StatefulWidget {
   const PopupListTile({
     super.key,
     this.dense,
+    this.expressive = false,
     this.safeArea = true,
     this.enabled = true,
     this.leading,
@@ -35,6 +39,9 @@ class PopupListTile<T> extends StatefulWidget {
   });
 
   final bool? dense;
+
+  /// [prism] B3：M3E 面板（播放器设置面板）里的行渲染成 Material ListTile。
+  final bool expressive;
   final bool safeArea;
   final bool enabled;
   final Widget? leading;
@@ -173,6 +180,25 @@ class _PopupListTileState<T> extends State<PopupListTile<T>> {
             );
           case DescPosType.trailing:
             trailing = desc;
+        }
+        if (widget.expressive) {
+          return mui.ListTile(
+            dense: true,
+            shape: M3eStyle.rowShape,
+            contentPadding: M3eStyle.rowPadding,
+            enabled: widget.enabled,
+            leading: widget.leading,
+            title: title,
+            subtitle: subtitle,
+            trailing:
+                trailing ??
+                Icon(
+                  Icons.chevron_right,
+                  size: 18,
+                  color: ColorScheme.of(rowContext).onSurfaceVariant,
+                ),
+            onTap: () => _showPrismButtonMenu(rowContext, value),
+          );
         }
         return PrismSettingRow(
           title: title,

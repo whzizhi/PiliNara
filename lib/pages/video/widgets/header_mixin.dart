@@ -5,6 +5,7 @@ import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/danmaku_options.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,12 +31,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
       context,
       maxWidth: 512,
       padding: padding,
-      child: theme != null
-          ? Theme(
-              data: theme,
-              child: StatefulBuilder(builder: builder),
-            )
-          : StatefulBuilder(builder: builder),
+      // [prism] B3：播放器弹出的面板（设置 / 画质 / 音质 / 弹幕 …）统一走
+      // Material 3 Expressive 主题（按钮变体 + 形状 token），不套 prism 玻璃。
+      child: M3eTheme(
+        base: theme,
+        child: StatefulBuilder(builder: builder),
+      ),
     );
   }
 

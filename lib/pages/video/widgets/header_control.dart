@@ -46,6 +46,7 @@ import 'package:PiliPlus/utils/connectivity_utils.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/ios/pip_helper.dart';
+import 'package:PiliPlus/utils/m3e_style.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
@@ -562,18 +563,21 @@ class HeaderControlState extends State<HeaderControl>
       (context, setState) {
         final theme = Theme.of(context);
 
+        // [prism] B3：设置面板改走 Material 3 Expressive（大圆角 + 把手 + 容器色）。
         return Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
           child: Material(
             clipBehavior: Clip.antiAlias,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(16)),
+            color: M3eStyle.panelColor(theme.colorScheme),
+            borderRadius: M3eStyle.panel,
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 10),
               children: [
+                const M3eSheetHandle(),
                 if (widget.canAdjustPageRatio?.call() ?? false)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     leading: const Icon(Icons.vertical_split_outlined, size: 20),
                     title: const Text('页面比例', style: titleStyle),
                     onTap: () {
@@ -584,6 +588,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (plPlayerController.usesFullscreenLayout)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     leading: const Icon(Icons.dashboard_customize_outlined, size: 20),
                     title: const Text('编辑播放器布局', style: titleStyle),
                     onTap: () {
@@ -593,6 +598,7 @@ class HeaderControlState extends State<HeaderControl>
                   ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     Get.back();
                     introController.viewLater();
@@ -603,6 +609,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (videoDetailCtr.epId == null)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       videoDetailCtr.showNoteList(context);
@@ -613,6 +620,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (!isFileSource)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       videoDetailCtr.onDownload(this.context);
@@ -626,6 +634,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (widget.videoDetailCtr.cover.value.isNotEmpty)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       ImageUtils.downloadImg([
@@ -637,6 +646,7 @@ class HeaderControlState extends State<HeaderControl>
                   ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     Get.back();
                     shutdownTimerService.showScheduleExitDialog(
@@ -667,6 +677,7 @@ class HeaderControlState extends State<HeaderControl>
                         videoDetailCtr.canPopPage(isPortrait: isPortrait)))
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       videoDetailCtr.onRequestInAppPip?.call();
@@ -680,6 +691,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (!isFileSource) ...[
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       videoDetailCtr.editPlayUrl();
@@ -692,6 +704,7 @@ class HeaderControlState extends State<HeaderControl>
                   ),
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       videoDetailCtr.queryVideoUrl(fromReset: true);
@@ -728,6 +741,7 @@ class HeaderControlState extends State<HeaderControl>
                     Builder(
                       builder: (context) => ListTile(
                         dense: true,
+                        shape: M3eStyle.rowShape,
                         leading: const Icon(Icons.volume_up, size: 20),
                         title: const Text('播放器音量'),
                         subtitle: Text(
@@ -749,6 +763,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (!isFileSource)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     title: const Text('CDN 设置', style: titleStyle),
                     leading: const Icon(MdiIcons.cloudPlusOutline, size: 20),
                     subtitle: Text(
@@ -859,6 +874,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (!isFileSource) ...[
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       showSetVideoQa();
@@ -873,6 +889,7 @@ class HeaderControlState extends State<HeaderControl>
                   if (videoDetailCtr.currentAudioQa != null)
                     ListTile(
                       dense: true,
+                      shape: M3eStyle.rowShape,
                       onTap: () {
                         Get.back();
                         showSetAudioQa();
@@ -886,6 +903,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       showSetDecodeFormats();
@@ -900,6 +918,7 @@ class HeaderControlState extends State<HeaderControl>
                 ],
                 PopupListTile(
                   dense: true,
+                  expressive: true,
                   leading: const Icon(Icons.repeat, size: 20),
                   title: const Text('播放顺序', style: titleStyle),
                   titleStyle: theme.textTheme.bodyLarge,
@@ -917,6 +936,7 @@ class HeaderControlState extends State<HeaderControl>
                 ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     Get.back();
                     showDanmakuPool();
@@ -926,6 +946,7 @@ class HeaderControlState extends State<HeaderControl>
                 ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     Get.back();
                     showSetDanmaku(
@@ -939,6 +960,7 @@ class HeaderControlState extends State<HeaderControl>
                 ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     Get.back();
                     showSetSubtitle();
@@ -948,6 +970,7 @@ class HeaderControlState extends State<HeaderControl>
                 ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () async {
                     Get.back();
                     try {
@@ -984,6 +1007,7 @@ class HeaderControlState extends State<HeaderControl>
                 if (videoDetailCtr.subtitles.isNotEmpty)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     onTap: () {
                       Get.back();
                       onExportSubtitle();
@@ -995,6 +1019,7 @@ class HeaderControlState extends State<HeaderControl>
                     !plPlayerController.onlyPlayAudio.value)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     title: const Text('视频参数', style: titleStyle),
                     leading: const Icon(Icons.tune, size: 20),
                     onTap: () {
@@ -1005,12 +1030,14 @@ class HeaderControlState extends State<HeaderControl>
                 if (plPlayerController.videoPlayerController case final player?)
                   ListTile(
                     dense: true,
+                    shape: M3eStyle.rowShape,
                     title: const Text('播放信息', style: titleStyle),
                     leading: const Icon(Icons.info_outline, size: 20),
                     onTap: () => showPlayerInfo(context, player: player),
                   ),
                 ListTile(
                   dense: true,
+                  shape: M3eStyle.rowShape,
                   onTap: () {
                     if (!Accounts.main.isLogin) {
                       SmartDialog.showToast('账号未登录');
@@ -1156,9 +1183,9 @@ class HeaderControlState extends State<HeaderControl>
         return Padding(
           padding: const EdgeInsets.all(12),
           child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            color: M3eStyle.panelColor(theme.colorScheme),
+            borderRadius: M3eStyle.panel,
             child: CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(
@@ -1243,9 +1270,9 @@ class HeaderControlState extends State<HeaderControl>
         return Padding(
           padding: const EdgeInsets.all(12),
           child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            color: M3eStyle.panelColor(theme.colorScheme),
+            borderRadius: M3eStyle.panel,
             child: CustomScrollView(
               slivers: [
                 const SliverToBoxAdapter(
@@ -1334,9 +1361,9 @@ class HeaderControlState extends State<HeaderControl>
         return Padding(
           padding: const EdgeInsets.all(12),
           child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            color: M3eStyle.panelColor(colorScheme),
+            borderRadius: M3eStyle.panel,
             child: Column(
               children: [
                 const SizedBox(
@@ -1651,9 +1678,9 @@ class HeaderControlState extends State<HeaderControl>
         return Padding(
           padding: const EdgeInsets.all(12),
           child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            color: M3eStyle.panelColor(theme.colorScheme),
+            borderRadius: M3eStyle.panel,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: ListView(
@@ -1801,8 +1828,8 @@ class HeaderControlState extends State<HeaderControl>
       return Container(
         margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          color: M3eStyle.panelColor(theme.colorScheme),
+          borderRadius: M3eStyle.panel,
         ),
         child: Column(
           children: [
@@ -1832,7 +1859,7 @@ class HeaderControlState extends State<HeaderControl>
                 type: .transparency,
                 clipBehavior: .hardEdge,
                 borderRadius: const BorderRadius.vertical(
-                  bottom: Radius.circular(12),
+                  bottom: Radius.circular(M3eStyle.panelRadius),
                 ),
                 child: CustomScrollView(
                   slivers: [
