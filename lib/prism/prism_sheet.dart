@@ -90,7 +90,10 @@ class _PrismModalSheetBody extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (showHandle) const prism.SheetDragHandle(),
+          // [prism] B3.4：外层 Column 是 stretch，直接放手柄会把 28dp 的
+          // 小药丸拉成整条白边（分享页/听视频的「大白边」就是这么来的）；
+          // 包一层 Align 让它保持自身宽度。
+          if (showHandle) const Align(child: prism.SheetDragHandle()),
           Flexible(
             child: SafeArea(
               top: false,
@@ -120,7 +123,7 @@ class PrismSheetFrame extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const prism.SheetDragHandle(),
+          const Align(child: prism.SheetDragHandle()),
           if (titleText != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),

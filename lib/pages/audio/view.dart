@@ -251,6 +251,8 @@ class _AudioPageState extends State<AudioPage> {
       prismModalSheet(
         context: context,
         useSafeArea: true,
+        // [prism] B3.4：面板自带 35dp 拖拽条，不让外壳再画一条（否则两条手柄叠一起）。
+        showDragHandle: false,
         isScrollControlled: true,
         constraints: BoxConstraints(
           maxWidth: min(640, MediaQuery.shortestSideOf(context)),
@@ -500,6 +502,8 @@ class _AudioPageState extends State<AudioPage> {
     prismModalSheet(
       context: context,
       useSafeArea: true,
+      // [prism] B3.4：面板自带 35dp 拖拽条，不让外壳再画一条（否则两条手柄叠一起）。
+      showDragHandle: false,
       isScrollControlled: true,
       constraints: BoxConstraints(
         maxWidth: min(640, MediaQuery.shortestSideOf(context)),
@@ -632,6 +636,8 @@ class _AudioPageState extends State<AudioPage> {
     prismModalSheet(
       context: context,
       useSafeArea: true,
+      // [prism] B3.4：面板自带 35dp 拖拽条，不让外壳再画一条（否则两条手柄叠一起）。
+      showDragHandle: false,
       isScrollControlled: true,
       constraints: BoxConstraints(
         maxWidth: min(640, MediaQuery.shortestSideOf(context)),
