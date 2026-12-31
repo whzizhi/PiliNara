@@ -1,4 +1,5 @@
 import 'package:PiliPlus/models_new/download/bili_download_entry_info.dart';
+import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models_new/download/download_folder.dart';
 import 'package:PiliPlus/pages/download/utils/cache_delete_confirm.dart';
 import 'package:PiliPlus/pages/download/widgets/folder_card.dart';
@@ -67,7 +68,7 @@ class _DownloadFolderManagePageState extends State<DownloadFolderManagePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return SimpleScaffold(
       appBar: AppBar(
         title: const Text('排序文件夹'),
         actions: [

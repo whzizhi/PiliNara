@@ -93,3 +93,34 @@ class PrismFrosted extends StatelessWidget {
     );
   }
 }
+
+/// [prism] B3.2：二级页面内容区的磨砂玻璃壳。
+///
+/// 把走 `SimpleScaffold` 的整页 body 收进一张 prism 列表组同款的磨砂面板
+/// （blur + tint + rim），让「空降助手 / 历史 / 收藏 …」这些还在用 Material 列表的
+/// 二级界面也有和首页 / 设置页一致的玻璃质感。玻璃总开关关掉时 [PrismFrosted]
+/// 自动退化回素色圆角，不参与捕获。
+class PrismGlassBody extends StatelessWidget {
+  const PrismGlassBody({
+    super.key,
+    required this.child,
+    this.margin = const EdgeInsets.fromLTRB(10, 0, 10, 10),
+    this.radius = 28,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry margin;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: margin,
+      child: PrismFrosted(
+        radius: radius,
+        // 透明 Material：页内 ListTile / InkWell 的水波纹照常画在玻璃之上。
+        child: Material(type: MaterialType.transparency, child: child),
+      ),
+    );
+  }
+}

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
+import 'package:PiliPlus/prism/prism_frosted.dart';
 import 'package:PiliPlus/prism/prism_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,12 +13,17 @@ class SimpleScaffold extends StatelessWidget {
     this.fab,
     this.appBar,
     required this.body,
+    this.glass = true,
   });
 
   final Color? backgroundColor;
   final Widget? fab;
   final Widget? appBar;
   final Widget body;
+
+  /// [prism] B3.2：二级页内容区是否套磨砂玻璃壳（[PrismGlassBody]）。
+  /// 默认开；整页本身就是媒体/视频那种不想要大玻璃板的页可传 false。
+  final bool glass;
 
   /// 能直接映射到 prism 页面壳的 Material AppBar。
   ///
@@ -41,13 +47,14 @@ class SimpleScaffold extends StatelessWidget {
     // 复杂头部（fab / bottom / flexibleSpace / shape / helper 返回）仍用 ScaffoldLayout，
     // 属页面级改造，留待 B3+ 页面批次。
     final bar = _prismBar();
+    final content = glass ? PrismGlassBody(child: body) : body;
     if (bar != null) {
       return PrismPage(
         title: bar.title,
         leading: bar.leading,
         actions: bar.actions ?? const <Widget>[],
         backgroundColor: backgroundColor,
-        body: body,
+        body: content,
       );
     }
     return Material(
@@ -55,7 +62,7 @@ class SimpleScaffold extends StatelessWidget {
       child: ScaffoldLayout(
         fab: fab,
         appBar: appBar,
-        body: body,
+        body: content,
       ),
     );
   }
@@ -70,11 +77,16 @@ class ScaffoldLayout
     this.fab,
     this.appBar,
     required this.body,
+    this.glass = true,
   });
 
   final Widget? fab;
   final Widget? appBar;
   final Widget body;
+
+  /// [prism] B3.2：二级页内容区是否套磨砂玻璃壳（[PrismGlassBody]）。
+  /// 默认开；整页本身就是媒体/视频那种不想要大玻璃板的页可传 false。
+  final bool glass;
 
   @override
   Iterable<ScaffoldType> get slots => ScaffoldType.values;

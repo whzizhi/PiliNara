@@ -1,4 +1,5 @@
 import 'package:PiliPlus/models_new/download/download_folder.dart';
+import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/pages/download/widgets/folder_card.dart';
 import 'package:PiliPlus/services/download/download_folder_service.dart';
 import 'package:collection/collection.dart';
@@ -21,8 +22,7 @@ class DownloadFolderSortPage extends StatefulWidget {
   final String title;
 
   @override
-  State<DownloadFolderSortPage> createState() =>
-      _DownloadFolderSortPageState();
+  State<DownloadFolderSortPage> createState() => _DownloadFolderSortPageState();
 }
 
 class _DownloadFolderSortPageState extends State<DownloadFolderSortPage> {
@@ -46,15 +46,16 @@ class _DownloadFolderSortPageState extends State<DownloadFolderSortPage> {
       resolved.season?.seasonInfo?.title ??
       '';
 
-  String _subtitleOf(ResolvedFolderItem resolved) => switch (resolved.item.kind) {
-    DownloadFolderItemKind.season => '合集',
-    DownloadFolderItemKind.page => '视频页',
-    DownloadFolderItemKind.entry => '单个视频',
-  };
+  String _subtitleOf(ResolvedFolderItem resolved) =>
+      switch (resolved.item.kind) {
+        DownloadFolderItemKind.season => '合集',
+        DownloadFolderItemKind.page => '视频页',
+        DownloadFolderItemKind.entry => '单个视频',
+      };
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return SimpleScaffold(
       appBar: AppBar(
         title: Text(widget.title),
         actions: [
