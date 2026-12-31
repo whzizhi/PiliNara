@@ -84,10 +84,15 @@ class PrismFrosted extends StatelessWidget {
                 hairline: hairline,
                 hairlineSide: 0.75,
               );
+        // [prism] B3.5：LiquidGlass 只画玻璃底，不剪子级；页面滚动时内容
+        // 会从圆角/边缘溢出去（评论区滚一下就“出边”），这里按同半径剪掉。
         return prism.LiquidGlass(
           style: style,
           borderRadius: BorderRadius.circular(radius),
-          child: content,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: content,
+          ),
         );
       },
     );
