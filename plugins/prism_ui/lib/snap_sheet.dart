@@ -467,7 +467,11 @@ class _SheetModel extends ChangeNotifier {
   List<double> get _stops => _stopsFor(_fitHeight);
 
   List<double> _stopsFor(double fit) {
-    final shortest = detents.first * _available;
+    // [prism] PiliNara B3.3：内容比最短停靠点还短时，让停靠点跟着内容高度走，
+    // 不再把 Sheet 撑到最短 detent 留下一大片空白（分享面板等短弹层）。
+    final shortest = fitsContent && fit < detents.first * _available
+        ? fit
+        : detents.first * _available;
     final top = _top;
     return [
       for (final fraction in detents)
@@ -530,8 +534,16 @@ class _SheetModel extends ChangeNotifier {
     return clampDouble((height - shortest) / (tallest - shortest), 0, 1);
   }
 
-  double get float =>
-      (1 - reach) * (1 - clampDouble(_liveKeyboard / _keyboardUnfloat, 0, 1));
+  double get float {
+    // [prism] PiliNara B3.3：贴合内容的短 Sheet 直接贴底停靠，不再悬浮缩放
+    // （否则底部 8dp 会裁掉内容最后一点）。
+    if (fitsContent &&
+        _fitHeight < detents.first * _available - precisionErrorTolerance) {
+      return 0;
+    }
+    return (1 - reach) *
+        (1 - clampDouble(_liveKeyboard / _keyboardUnfloat, 0, 1));
+  }
 
   double scaleAt(double float) =>
       _width > 0 ? 1 - 2 * sheetFloatInset * float / _width : 1;

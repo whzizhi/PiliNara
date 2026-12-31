@@ -1325,6 +1325,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       () {
         final isFullScreen = this.isFullScreen;
         return SimpleScaffold(
+          // [prism] B3.3：播放页本身就是媒体视图，不套整页磨砂玻璃。
+          glass: false,
           appBar: removeAppBar(isFullScreen)
               ? null
               : Obx(
@@ -1616,6 +1618,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     () {
       final isFullScreen = this.isFullScreen;
       return SimpleScaffold(
+        // [prism] B3.3：播放页本身就是媒体视图，不套整页磨砂玻璃。
+        glass: false,
         appBar: removeAppBar(isFullScreen)
             ? null
             : SimpleAppBar(
@@ -1903,6 +1907,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
+      // [prism] B3.3：播放页本身就是媒体视图，不套整页磨砂玻璃。
+      glass: false,
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(

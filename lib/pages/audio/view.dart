@@ -143,6 +143,8 @@ class _AudioPageState extends State<AudioPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
+      // [prism] B3.3：播放页本身就是媒体视图，不套整页磨砂玻璃。
+      glass: false,
       appBar: AppBar(
         actions: [
           if (_controller.isUgc && _controller.enableSponsorBlock)

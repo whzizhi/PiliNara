@@ -58,11 +58,17 @@ Future<T?> prismModalSheet<T>({
   final detents = isScrollControlled
       ? const <double>[0.55, 0.92]
       : prism.snapSheetDetents;
+  // [prism] PiliNara B3.3：老 Material 弹层默认不带拖拽手柄；
+  // 只有调用方明确要（或允许拖拽）时才画，避免分享面板顶上多一条空白。
+  final showHandle = showDragHandle ?? enableDrag;
   return prism
       .showSheet<T>(
         context: context,
         props: prism.SheetProps(detents: detents),
-        builder: (sheetContext) => _PrismModalSheetBody(builder: builder),
+        builder: (sheetContext) => _PrismModalSheetBody(
+          builder: builder,
+          showHandle: showHandle,
+        ),
       )
       .whenComplete(() => lease?.release());
 }
@@ -71,9 +77,10 @@ Future<T?> prismModalSheet<T>({
 /// 补上拖拽手柄、Material 透明层（让老内容里的 ListTile / InkWell 照常工作）、
 /// 底部安全区。
 class _PrismModalSheetBody extends StatelessWidget {
-  const _PrismModalSheetBody({required this.builder});
+  const _PrismModalSheetBody({required this.builder, this.showHandle = true});
 
   final WidgetBuilder builder;
+  final bool showHandle;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +90,7 @@ class _PrismModalSheetBody extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const prism.SheetDragHandle(),
+          if (showHandle) const prism.SheetDragHandle(),
           Flexible(
             child: SafeArea(
               top: false,
