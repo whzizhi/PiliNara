@@ -459,6 +459,7 @@ class ReplyItemGrpc extends StatelessWidget {
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
+    showDragHandle: false,
     constraints: BoxConstraints(
       maxWidth: min(640, MediaQuery.shortestSideOf(context)),
     ),
@@ -894,6 +895,7 @@ class ReplyItemGrpc extends StatelessWidget {
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
+      showDragHandle: false,
       constraints: BoxConstraints(
         maxWidth: min(640, MediaQuery.shortestSideOf(context)),
       ),

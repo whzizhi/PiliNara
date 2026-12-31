@@ -195,6 +195,7 @@ class _MemberPageState extends State<MemberPage> {
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
+      showDragHandle: false,
       constraints: BoxConstraints(
         maxWidth: math.min(640, MediaQuery.shortestSideOf(context)),
       ),

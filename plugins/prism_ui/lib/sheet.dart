@@ -145,6 +145,7 @@ Future<T?> _showBottomSheet<T>(
       builder: (_, _) => Builder(builder: builder),
       detents: props.detents,
       fitsContent: true,
+      backgroundColor: props.backgroundColor,
       sheetBarrierColor: context.colorScheme.modalScrim,
       barrierLabel: UiLocalizations.of(context).close,
     ),

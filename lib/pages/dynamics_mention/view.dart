@@ -40,6 +40,7 @@ class DynMentionPanel extends StatefulWidget {
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
+      showDragHandle: false,
       constraints: BoxConstraints(
         maxWidth: min(600, MediaQuery.shortestSideOf(context)),
       ),

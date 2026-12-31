@@ -1,3 +1,4 @@
+import 'package:PiliPlus/prism/prism_frosted.dart';
 import 'package:PiliPlus/prism/prism_glass_policy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
@@ -16,10 +17,17 @@ Future<T?> showPrismSheet<T>({
   return prism
       .showSheet<T>(
         context: context,
-        props: prism.SheetProps(detents: detents),
-        builder: (sheetContext) => PrismSheetFrame(
-          title: title,
-          child: Builder(builder: builder),
+        // [prism] B3.6：面板底由下面的 _PrismSheetGlass 铺磨砂，SnapSheet 自身
+        // 的纯色 Surface 改成透明。
+        props: prism.SheetProps(
+          detents: detents,
+          backgroundColor: Colors.transparent,
+        ),
+        builder: (sheetContext) => _PrismSheetGlass(
+          child: PrismSheetFrame(
+            title: title,
+            child: Builder(builder: builder),
+          ),
         ),
       )
       .whenComplete(() => lease?.release());
@@ -64,13 +72,48 @@ Future<T?> prismModalSheet<T>({
   return prism
       .showSheet<T>(
         context: context,
-        props: prism.SheetProps(detents: detents),
-        builder: (sheetContext) => _PrismModalSheetBody(
-          builder: builder,
-          showHandle: showHandle,
+        // [prism] B3.6：同上，面板底交给 _PrismSheetGlass 的磨砂玻璃。
+        props: prism.SheetProps(
+          detents: detents,
+          backgroundColor: Colors.transparent,
+        ),
+        builder: (sheetContext) => _PrismSheetGlass(
+          child: _PrismModalSheetBody(
+            builder: builder,
+            showHandle: showHandle,
+          ),
         ),
       )
       .whenComplete(() => lease?.release());
+}
+
+/// [prism] B3.6：给 SnapSheet 面板铺一层磨砂玻璃底。
+///
+/// SnapSheet 原本是 `SurfaceLevel.page` 的纯色不透明底，看起来就是一块实心
+/// 白板（用户报的“没有磨砂”）。这里把面板底换成 [PrismFrosted]：
+/// 玻璃开启时 blur + tint 透出背后页面（无描边、无亮边 rim，避免首帧闪），
+/// 关掉玻璃时退回不透明素色。圆角交给 SnapSheet 外层超级椭圆裁切，这里
+/// 不再自己裁。
+class _PrismSheetGlass extends StatelessWidget {
+  const _PrismSheetGlass({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = prism.Theme.of(context).colorScheme;
+    return PrismFrosted(
+      radius: 0,
+      borderRadius: BorderRadius.zero,
+      border: false,
+      rim: 0,
+      hairline: 0,
+      blur: 16,
+      tintAlpha: 0.72,
+      fill: prism.SurfaceLevel.page.colorOf(cs),
+      child: child,
+    );
+  }
 }
 
 /// 把老的 Material 弹层内容塞进 prism 的 SnapSheet：

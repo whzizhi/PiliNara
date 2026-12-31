@@ -21,10 +21,19 @@ class PrismFrosted extends StatelessWidget {
     this.refraction = 24,
     this.bevel = 12,
     this.tintAlpha = 0.62,
+    this.borderRadius,
+    this.border = true,
   });
 
   final Widget child;
   final double radius;
+
+  /// [prism] B3.6：圆角覆盖（默认按 [radius] 四角同圆）。
+  /// 底部 Sheet 面板由外层超级椭圆裁角，自己不再重复裁切。
+  final BorderRadius? borderRadius;
+
+  /// [prism] B3.6：玻璃关闭时要不要画描边；Sheet 面板不需要额外描边。
+  final bool border;
   final EdgeInsetsGeometry? padding;
   final Color? fill;
 
@@ -45,6 +54,7 @@ class PrismFrosted extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = prism.Theme.of(context).colorScheme;
+    final shape = borderRadius ?? BorderRadius.circular(radius);
     return ValueListenableBuilder<PrismGlassState>(
       valueListenable: PrismGlassPolicy.instance.state,
       builder: (context, glass, _) {
@@ -53,14 +63,16 @@ class PrismFrosted extends StatelessWidget {
             : Padding(padding: padding!, child: child);
         if (!glass.enabled) {
           return ClipRRect(
-            borderRadius: BorderRadius.circular(radius),
+            borderRadius: shape,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: fill ?? cs.surfaceContainerHigh.withValues(alpha: 0.94),
-                borderRadius: BorderRadius.circular(radius),
-                border: Border.all(
-                  color: cs.outlineVariant.withValues(alpha: 0.5),
-                ),
+                borderRadius: shape,
+                border: border
+                    ? Border.all(
+                        color: cs.outlineVariant.withValues(alpha: 0.5),
+                      )
+                    : null,
               ),
               child: content,
             ),
@@ -88,11 +100,8 @@ class PrismFrosted extends StatelessWidget {
         // 会从圆角/边缘溢出去（评论区滚一下就“出边”），这里按同半径剪掉。
         return prism.LiquidGlass(
           style: style,
-          borderRadius: BorderRadius.circular(radius),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(radius),
-            child: content,
-          ),
+          borderRadius: shape,
+          child: ClipRRect(borderRadius: shape, child: content),
         );
       },
     );

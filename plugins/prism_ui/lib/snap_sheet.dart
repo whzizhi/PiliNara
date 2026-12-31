@@ -64,11 +64,16 @@ class SnapSheetRoute<T> extends PopupRoute<T>
     required this.barrierLabel,
     this.detents = snapSheetDetents,
     this.fitsContent = false,
+    this.backgroundColor,
   });
 
   final SnapSheetBuilder builder;
   final Color sheetBarrierColor;
   final List<double> detents;
+
+  /// [prism] PiliNara B3.6：面板底色覆盖；null 时沿用 SurfaceLevel.page 纯色。
+  /// 传透明色时由调用方自己在面板上铺液态玻璃（磨砂）。
+  final Color? backgroundColor;
 
   final bool fitsContent;
 
@@ -1140,6 +1145,8 @@ class _SnapSheetState extends State<_SnapSheet>
   Widget build(BuildContext context) {
     final route = widget.route;
     final sheetColor = SurfaceLevel.page.colorOf(context.colorScheme);
+    // [prism] PiliNara B3.6：允许调用方把面板底改成透明（自行铺磨砂玻璃）。
+    final surfaceColor = route.backgroundColor ?? sheetColor;
     final theme = Theme.of(context);
     Widget content = KeyboardDepartureScope(
       departure: _departure,
@@ -1165,7 +1172,7 @@ class _SnapSheetState extends State<_SnapSheet>
         child: Theme(
           data: theme.copyWith(scaffoldBackgroundColor: sheetColor),
           child: Surface(
-            color: sheetColor,
+            color: surfaceColor,
             child: _SheetContent(
               model: _model,
               child: _WithoutKeyboard(
