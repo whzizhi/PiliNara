@@ -16,6 +16,11 @@ class PrismFrosted extends StatelessWidget {
     this.fill,
     this.pill = false,
     this.blur = 12,
+    this.rim = 0.28,
+    this.hairline = 0.25,
+    this.refraction = 24,
+    this.bevel = 12,
+    this.tintAlpha = 0.62,
   });
 
   final Widget child;
@@ -28,6 +33,14 @@ class PrismFrosted extends StatelessWidget {
 
   /// 霜化强度（dp）。
   final double blur;
+
+  /// [prism] B3.1：以下四项可调，供「浮层面板」用无亮边档（rim / hairline 置 0）。
+  /// 磨砂只靠 blur + tint，边缘不画高光，避免弹出首帧边缘亮一下。
+  final double rim;
+  final double hairline;
+  final double refraction;
+  final double bevel;
+  final double tintAlpha;
 
   @override
   Widget build(BuildContext context) {
@@ -56,17 +69,19 @@ class PrismFrosted extends StatelessWidget {
         final style = pill
             ? prism.LiquidGlassStyle.pill(cs)
             : prism.LiquidGlassStyle(
-                tint: (fill ?? cs.surfaceContainerHigh).withValues(alpha: 0.62),
+                tint: (fill ?? cs.surfaceContainerHigh).withValues(
+                  alpha: tintAlpha,
+                ),
                 blur: blur,
                 saturation: 2.0,
-                refraction: 24,
-                bevel: 12,
-                rim: 0.28,
+                refraction: refraction,
+                bevel: bevel,
+                rim: rim,
                 rimWidth: 1.2,
                 rimTail: 0.17,
                 rimFocus: 1,
                 rimAdded: 0.38,
-                hairline: 0.25,
+                hairline: hairline,
                 hairlineSide: 0.75,
               );
         return prism.LiquidGlass(

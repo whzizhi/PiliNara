@@ -6,6 +6,7 @@ import 'package:PiliPlus/plugin/pl_player/utils/danmaku_options.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/m3e_style.dart';
+import 'package:PiliPlus/prism/prism_frosted.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,7 +53,10 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// 弹幕功能
-  void showSetDanmaku({bool isLive = false, DanmakuMaskController? maskController}) {
+  void showSetDanmaku({
+    bool isLive = false,
+    DanmakuMaskController? maskController,
+  }) {
     // 屏蔽类型
     const blockTypesList = [
       (value: 2, label: '滚动'),
@@ -164,293 +168,305 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
 
         return Padding(
           padding: const EdgeInsets.all(12),
-          child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: SliderTheme(
-                data: sliderTheme,
-                child: ListView(
-                  padding: EdgeInsets.zero,
-                  children: [
-                    const SizedBox(
-                      height: 45,
-                      child: Center(
-                        child: Text('弹幕设置', style: TextStyle(fontSize: 14)),
+          child: PrismFrosted(
+            radius: M3eStyle.panelRadius,
+            rim: 0,
+            hairline: 0,
+            child: Material(
+              clipBehavior: Clip.antiAlias,
+              color: Colors.transparent,
+              borderRadius: M3eStyle.panel,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: SliderTheme(
+                  data: sliderTheme,
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      const SizedBox(
+                        height: 45,
+                        child: Center(
+                          child: Text('弹幕设置', style: TextStyle(fontSize: 14)),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    if (!isLive) ...[
-                      Text('智能云屏蔽 ${DanmakuOptions.danmakuWeight} 级'),
+                      const SizedBox(height: 10),
+                      if (!isLive) ...[
+                        Text('智能云屏蔽 ${DanmakuOptions.danmakuWeight} 级'),
+                        Padding(
+                          padding: sliderPadding,
+                          child: Slider(
+                            min: 0,
+                            max: 11,
+                            value: DanmakuOptions.danmakuWeight.toDouble(),
+                            divisions: 11,
+                            label: DanmakuOptions.danmakuWeight.toString(),
+                            onChanged: updateDanmakuWeight,
+                          ),
+                        ),
+                        _buildDanmakuRuleSetting(
+                          theme,
+                          (value) => setState(() {
+                            DanmakuOptions.danmakuFilterEnabled = value;
+                          }),
+                        ),
+                      ],
+                      const Text('按类型屏蔽'),
+                      SingleChildScrollView(
+                        scrollDirection: .horizontal,
+                        padding: const .symmetric(vertical: 10),
+                        child: Row(
+                          spacing: 10,
+                          children: blockTypesList.map(
+                            (e) {
+                              final blocked = DanmakuOptions.blockTypes
+                                  .contains(
+                                    e.value,
+                                  );
+                              return ActionRowLineItem(
+                                onTap: () =>
+                                    onUpdateBlockType(e.value, blocked),
+                                text: e.label,
+                                selectStatus: blocked,
+                              );
+                            },
+                          ).toList(),
+                        ),
+                      ),
+                      const Text('其他'),
+                      SingleChildScrollView(
+                        scrollDirection: .horizontal,
+                        padding: const .symmetric(vertical: 10),
+                        child: Row(
+                          spacing: 10,
+                          children: [
+                            if (maskController != null &&
+                                maskController.available)
+                              ActionRowLineItem(
+                                selectStatus: maskController.enabled,
+                                onTap: () {
+                                  maskController.setEnabled(
+                                    !maskController.enabled,
+                                    plPlayerController.positionInMilliseconds,
+                                  );
+                                  setState(() {});
+                                },
+                                text: '智能防挡',
+                              ),
+                            ActionRowLineItem(
+                              selectStatus: DanmakuOptions.danmakuMassiveMode,
+                              onTap: () {
+                                DanmakuOptions.danmakuMassiveMode =
+                                    !DanmakuOptions.danmakuMassiveMode;
+                                setState(() {});
+                                setOptions();
+                              },
+                              text: '海量弹幕',
+                            ),
+                            ActionRowLineItem(
+                              selectStatus: DanmakuOptions.danmakuStatic2Scroll,
+                              onTap: () {
+                                DanmakuOptions.danmakuStatic2Scroll =
+                                    !DanmakuOptions.danmakuStatic2Scroll;
+                                setState(() {});
+                                setOptions();
+                              },
+                              text: '固定转滚动',
+                            ),
+                            ActionRowLineItem(
+                              selectStatus: DanmakuOptions.danmakuFixedV,
+                              onTap: () {
+                                DanmakuOptions.danmakuFixedV =
+                                    !DanmakuOptions.danmakuFixedV;
+                                setState(() {});
+                                setOptions();
+                              },
+                              text: '滚动弹幕固定速度',
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '显示区域 ${(DanmakuOptions.danmakuShowArea * 100).toStringAsFixed(1)}%',
+                          ),
+                          resetBtn(theme, '50.0%', () => updateShowArea(0.5)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 0.1,
+                          max: 1,
+                          value: DanmakuOptions.danmakuShowArea,
+                          divisions: 9,
+                          label: '${DanmakuOptions.danmakuShowArea * 100}%',
+                          onChanged: updateShowArea,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '不透明度 ${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                          ),
+                          resetBtn(theme, '100.0%', () => updateOpacity(1.0)),
+                        ],
+                      ),
                       Padding(
                         padding: sliderPadding,
                         child: Slider(
                           min: 0,
-                          max: 11,
-                          value: DanmakuOptions.danmakuWeight.toDouble(),
-                          divisions: 11,
-                          label: DanmakuOptions.danmakuWeight.toString(),
-                          onChanged: updateDanmakuWeight,
+                          max: 1,
+                          value: plPlayerController.danmakuOpacity.value,
+                          divisions: 100,
+                          label:
+                              '${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                          onChanged: updateOpacity,
                         ),
                       ),
-                      _buildDanmakuRuleSetting(
-                        theme,
-                        (value) => setState(() {
-                          DanmakuOptions.danmakuFilterEnabled = value;
-                        }),
-                      ),
-                    ],
-                    const Text('按类型屏蔽'),
-                    SingleChildScrollView(
-                      scrollDirection: .horizontal,
-                      padding: const .symmetric(vertical: 10),
-                      child: Row(
-                        spacing: 10,
-                        children: blockTypesList.map(
-                          (e) {
-                            final blocked = DanmakuOptions.blockTypes.contains(
-                              e.value,
-                            );
-                            return ActionRowLineItem(
-                              onTap: () => onUpdateBlockType(e.value, blocked),
-                              text: e.label,
-                              selectStatus: blocked,
-                            );
-                          },
-                        ).toList(),
-                      ),
-                    ),
-                    const Text('其他'),
-                    SingleChildScrollView(
-                      scrollDirection: .horizontal,
-                      padding: const .symmetric(vertical: 10),
-                      child: Row(
-                        spacing: 10,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          if (maskController != null &&
-                              maskController.available)
-                            ActionRowLineItem(
-                              selectStatus: maskController.enabled,
-                              onTap: () {
-                                maskController.setEnabled(
-                                  !maskController.enabled,
-                                  plPlayerController.positionInMilliseconds,
-                                );
-                                setState(() {});
-                              },
-                              text: '智能防挡',
-                            ),
-                          ActionRowLineItem(
-                            selectStatus: DanmakuOptions.danmakuMassiveMode,
-                            onTap: () {
-                              DanmakuOptions.danmakuMassiveMode =
-                                  !DanmakuOptions.danmakuMassiveMode;
-                              setState(() {});
-                              setOptions();
-                            },
-                            text: '海量弹幕',
+                          Text(
+                            '字体粗细 ${DanmakuOptions.danmakuFontWeight + 1}（可能无法精确调节）',
                           ),
-                          ActionRowLineItem(
-                            selectStatus: DanmakuOptions.danmakuStatic2Scroll,
-                            onTap: () {
-                              DanmakuOptions.danmakuStatic2Scroll =
-                                  !DanmakuOptions.danmakuStatic2Scroll;
-                              setState(() {});
-                              setOptions();
-                            },
-                            text: '固定转滚动',
+                          resetBtn(theme, 6, () => updateFontWeight(5)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 0,
+                          max: 8,
+                          value: DanmakuOptions.danmakuFontWeight.toDouble(),
+                          divisions: 8,
+                          label: '${DanmakuOptions.danmakuFontWeight + 1}',
+                          onChanged: updateFontWeight,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('描边粗细 ${DanmakuOptions.danmakuStrokeWidth}'),
+                          resetBtn(theme, 1.5, () => updateStrokeWidth(1.5)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 0,
+                          max: 5,
+                          value: DanmakuOptions.danmakuStrokeWidth,
+                          divisions: 10,
+                          label: DanmakuOptions.danmakuStrokeWidth.toString(),
+                          onChanged: updateStrokeWidth,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '字体大小 ${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
                           ),
-                          ActionRowLineItem(
-                            selectStatus: DanmakuOptions.danmakuFixedV,
-                            onTap: () {
-                              DanmakuOptions.danmakuFixedV =
-                                  !DanmakuOptions.danmakuFixedV;
-                              setState(() {});
-                              setOptions();
-                            },
-                            text: '滚动弹幕固定速度',
+                          resetBtn(theme, '100.0%', () => updateFontSize(1.0)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 0.5,
+                          max: 2.5,
+                          value: DanmakuOptions.danmakuFontScale,
+                          divisions: 200,
+                          label:
+                              '${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
+                          onChanged: updateFontSize,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '全屏字体大小 ${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
+                          ),
+                          resetBtn(
+                            theme,
+                            '120.0%',
+                            () => updateFontSizeFS(1.2),
                           ),
                         ],
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '显示区域 ${(DanmakuOptions.danmakuShowArea * 100).toStringAsFixed(1)}%',
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 0.5,
+                          max: 2.5,
+                          value: DanmakuOptions.danmakuFontScaleFS,
+                          divisions: 200,
+                          label:
+                              '${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
+                          onChanged: updateFontSizeFS,
                         ),
-                        resetBtn(theme, '50.0%', () => updateShowArea(0.5)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0.1,
-                        max: 1,
-                        value: DanmakuOptions.danmakuShowArea,
-                        divisions: 9,
-                        label: '${DanmakuOptions.danmakuShowArea * 100}%',
-                        onChanged: updateShowArea,
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '不透明度 ${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('滚动弹幕时长 ${DanmakuOptions.danmakuDuration} 秒'),
+                          resetBtn(theme, 7.0, () => updateDuration(7.0)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 1,
+                          max: 50,
+                          value: DanmakuOptions.danmakuDuration,
+                          divisions: 49,
+                          label: DanmakuOptions.danmakuDuration.toString(),
+                          onChanged: updateDuration,
                         ),
-                        resetBtn(theme, '100.0%', () => updateOpacity(1.0)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0,
-                        max: 1,
-                        value: plPlayerController.danmakuOpacity.value,
-                        divisions: 100,
-                        label:
-                            '${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
-                        onChanged: updateOpacity,
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '字体粗细 ${DanmakuOptions.danmakuFontWeight + 1}（可能无法精确调节）',
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '静态弹幕时长 ${DanmakuOptions.danmakuStaticDuration} 秒',
+                          ),
+                          resetBtn(theme, 4.0, () => updateStaticDuration(4.0)),
+                        ],
+                      ),
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 1,
+                          max: 50,
+                          value: DanmakuOptions.danmakuStaticDuration,
+                          divisions: 49,
+                          label: DanmakuOptions.danmakuStaticDuration
+                              .toString(),
+                          onChanged: updateStaticDuration,
                         ),
-                        resetBtn(theme, 6, () => updateFontWeight(5)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0,
-                        max: 8,
-                        value: DanmakuOptions.danmakuFontWeight.toDouble(),
-                        divisions: 8,
-                        label: '${DanmakuOptions.danmakuFontWeight + 1}',
-                        onChanged: updateFontWeight,
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('描边粗细 ${DanmakuOptions.danmakuStrokeWidth}'),
-                        resetBtn(theme, 1.5, () => updateStrokeWidth(1.5)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0,
-                        max: 5,
-                        value: DanmakuOptions.danmakuStrokeWidth,
-                        divisions: 10,
-                        label: DanmakuOptions.danmakuStrokeWidth.toString(),
-                        onChanged: updateStrokeWidth,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('弹幕行高 ${DanmakuOptions.danmakuLineHeight}'),
+                          resetBtn(theme, 1.6, () => updateLineHeight(1.6)),
+                        ],
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '字体大小 ${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
+                      Padding(
+                        padding: sliderPadding,
+                        child: Slider(
+                          min: 1.0,
+                          max: 3.0,
+                          value: DanmakuOptions.danmakuLineHeight,
+                          onChanged: updateLineHeight,
                         ),
-                        resetBtn(theme, '100.0%', () => updateFontSize(1.0)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0.5,
-                        max: 2.5,
-                        value: DanmakuOptions.danmakuFontScale,
-                        divisions: 200,
-                        label:
-                            '${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
-                        onChanged: updateFontSize,
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '全屏字体大小 ${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
-                        ),
-                        resetBtn(theme, '120.0%', () => updateFontSizeFS(1.2)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 0.5,
-                        max: 2.5,
-                        value: DanmakuOptions.danmakuFontScaleFS,
-                        divisions: 200,
-                        label:
-                            '${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
-                        onChanged: updateFontSizeFS,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('滚动弹幕时长 ${DanmakuOptions.danmakuDuration} 秒'),
-                        resetBtn(theme, 7.0, () => updateDuration(7.0)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 1,
-                        max: 50,
-                        value: DanmakuOptions.danmakuDuration,
-                        divisions: 49,
-                        label: DanmakuOptions.danmakuDuration.toString(),
-                        onChanged: updateDuration,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          '静态弹幕时长 ${DanmakuOptions.danmakuStaticDuration} 秒',
-                        ),
-                        resetBtn(theme, 4.0, () => updateStaticDuration(4.0)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 1,
-                        max: 50,
-                        value: DanmakuOptions.danmakuStaticDuration,
-                        divisions: 49,
-                        label: DanmakuOptions.danmakuStaticDuration.toString(),
-                        onChanged: updateStaticDuration,
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('弹幕行高 ${DanmakuOptions.danmakuLineHeight}'),
-                        resetBtn(theme, 1.6, () => updateLineHeight(1.6)),
-                      ],
-                    ),
-                    Padding(
-                      padding: sliderPadding,
-                      child: Slider(
-                        min: 1.0,
-                        max: 3.0,
-                        value: DanmakuOptions.danmakuLineHeight,
-                        onChanged: updateLineHeight,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -462,7 +478,10 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
-  Widget _buildDanmakuRuleSetting(ThemeData theme, ValueChanged<bool> onChanged) {
+  Widget _buildDanmakuRuleSetting(
+    ThemeData theme,
+    ValueChanged<bool> onChanged,
+  ) {
     final enabled = DanmakuOptions.danmakuFilterEnabled;
     final count = plPlayerController.filters.count;
     final subtitle = count == 0
@@ -624,8 +643,8 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                   max: PlPlayerController.audioDelayMax.toDouble(),
                   divisions:
                       (PlPlayerController.audioDelayMax -
-                              PlPlayerController.audioDelayMin) ~/
-                          PlPlayerController.audioDelayStep,
+                          PlPlayerController.audioDelayMin) ~/
+                      PlPlayerController.audioDelayStep,
                   value: value.toDouble(),
                   label: value > 0 ? '+$value ms' : '$value ms',
                   onChanged: (value) {
@@ -651,70 +670,75 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
 
         return Padding(
           padding: const EdgeInsets.all(12),
-          child: Material(
-            clipBehavior: Clip.hardEdge,
-            color: theme.colorScheme.surface,
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: SliderTheme(
-                data: sliderTheme,
-                child: ListView(
-                  padding: EdgeInsets.zero,
-                  children: [
-                    SizedBox(
-                      height: 45,
-                      child: Row(
-                        children: [
-                          const Expanded(
-                            child: Center(
-                              child: Text(
-                                '视频参数',
-                                style: TextStyle(fontSize: 14),
+          child: PrismFrosted(
+            radius: M3eStyle.panelRadius,
+            rim: 0,
+            hairline: 0,
+            child: Material(
+              clipBehavior: Clip.antiAlias,
+              color: Colors.transparent,
+              borderRadius: M3eStyle.panel,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: SliderTheme(
+                  data: sliderTheme,
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      SizedBox(
+                        height: 45,
+                        child: Row(
+                          children: [
+                            const Expanded(
+                              child: Center(
+                                child: Text(
+                                  '视频参数',
+                                  style: TextStyle(fontSize: 14),
+                                ),
                               ),
                             ),
-                          ),
-                          iconButton(
-                            tooltip: '全部重置',
-                            icon: const Icon(Icons.refresh),
-                            onPressed: allDefault
-                                ? null
-                                : () {
-                                    plPlayerController
-                                        .resetAllVideoPictureParameters();
-                                    setState(() {});
-                                  },
-                            iconColor: theme.colorScheme.outline,
-                            size: 24,
-                            iconSize: 24,
-                          ),
-                        ],
+                            iconButton(
+                              tooltip: '全部重置',
+                              icon: const Icon(Icons.refresh),
+                              onPressed: allDefault
+                                  ? null
+                                  : () {
+                                      plPlayerController
+                                          .resetAllVideoPictureParameters();
+                                      setState(() {});
+                                    },
+                              iconColor: theme.colorScheme.outline,
+                              size: 24,
+                              iconSize: 24,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    ...parameters.map(
-                      (parameter) => buildParameter(
-                        property: parameter.property,
-                        label: parameter.label,
-                        value: values[parameter.property]!,
+                      const SizedBox(height: 12),
+                      ...parameters.map(
+                        (parameter) => buildParameter(
+                          property: parameter.property,
+                          label: parameter.label,
+                          value: values[parameter.property]!,
+                        ),
                       ),
-                    ),
-                    buildAudioDelay(plPlayerController.audioDelayMs.value),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 4),
-                      child: Text(
-                        '音频延迟：正值延后音频（画面相对提前），负值延后画面（音频相对提前）',
-                        style: TextStyle(fontSize: 12),
+                      buildAudioDelay(plPlayerController.audioDelayMs.value),
+                      const Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text(
+                          '音频延迟：正值延后音频（画面相对提前），负值延后画面（音频相对提前）',
+                          style: TextStyle(fontSize: 12),
+                        ),
                       ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.only(top: 4, bottom: 14),
-                      child: Text(
-                        '部分设备或视频输出驱动可能不支持画面调节',
-                        style: TextStyle(fontSize: 12),
+                      const Padding(
+                        padding: EdgeInsets.only(top: 4, bottom: 14),
+                        child: Text(
+                          '部分设备或视频输出驱动可能不支持画面调节',
+                          style: TextStyle(fontSize: 12),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
