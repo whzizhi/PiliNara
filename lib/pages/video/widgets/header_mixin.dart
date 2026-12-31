@@ -87,6 +87,9 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
           trackHeight: 10,
           padding: const .symmetric(horizontal: 6),
           trackShape: const MSliderTrackShape(),
+          // [prism] B3.2：divisions 刻度点（直径 4）比 3dp 轨道还粗，开头/结尾像珠子一样戳出来；
+          // 轨道太细不适合画刻度点，直接关掉刻度（divisions 仍负责吸附分段）。
+          tickMarkShape: SliderTickMarkShape.noTickMark,
           thumbColor: theme.colorScheme.primary,
           activeTrackColor: theme.colorScheme.primary,
           inactiveTrackColor: theme.colorScheme.onInverseSurface,
@@ -286,10 +289,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '显示区域 ${(DanmakuOptions.danmakuShowArea * 100).toStringAsFixed(1)}%',
+                          Expanded(
+                            child: Text(
+                              '显示区域 ${(DanmakuOptions.danmakuShowArea * 100).toStringAsFixed(1)}%',
+                            ),
                           ),
                           resetBtn(theme, '50.0%', () => updateShowArea(0.5)),
                         ],
@@ -306,10 +311,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '不透明度 ${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                          Expanded(
+                            child: Text(
+                              '不透明度 ${(plPlayerController.danmakuOpacity * 100).toStringAsFixed(1)}%',
+                            ),
                           ),
                           resetBtn(theme, '100.0%', () => updateOpacity(1.0)),
                         ],
@@ -327,10 +334,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '字体粗细 ${DanmakuOptions.danmakuFontWeight + 1}（可能无法精确调节）',
+                          Expanded(
+                            child: Text(
+                              '字体粗细 ${DanmakuOptions.danmakuFontWeight + 1}（可能无法精确调节）',
+                            ),
                           ),
                           resetBtn(theme, 6, () => updateFontWeight(5)),
                         ],
@@ -347,9 +356,13 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text('描边粗细 ${DanmakuOptions.danmakuStrokeWidth}'),
+                          Expanded(
+                            child: Text(
+                              '描边粗细 ${DanmakuOptions.danmakuStrokeWidth}',
+                            ),
+                          ),
                           resetBtn(theme, 1.5, () => updateStrokeWidth(1.5)),
                         ],
                       ),
@@ -365,10 +378,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '字体大小 ${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
+                          Expanded(
+                            child: Text(
+                              '字体大小 ${(DanmakuOptions.danmakuFontScale * 100).toStringAsFixed(1)}%',
+                            ),
                           ),
                           resetBtn(theme, '100.0%', () => updateFontSize(1.0)),
                         ],
@@ -386,10 +401,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '全屏字体大小 ${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
+                          Expanded(
+                            child: Text(
+                              '全屏字体大小 ${(DanmakuOptions.danmakuFontScaleFS * 100).toStringAsFixed(1)}%',
+                            ),
                           ),
                           resetBtn(
                             theme,
@@ -411,9 +428,13 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text('滚动弹幕时长 ${DanmakuOptions.danmakuDuration} 秒'),
+                          Expanded(
+                            child: Text(
+                              '滚动弹幕时长 ${DanmakuOptions.danmakuDuration} 秒',
+                            ),
+                          ),
                           resetBtn(theme, 7.0, () => updateDuration(7.0)),
                         ],
                       ),
@@ -429,10 +450,12 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text(
-                            '静态弹幕时长 ${DanmakuOptions.danmakuStaticDuration} 秒',
+                          Expanded(
+                            child: Text(
+                              '静态弹幕时长 ${DanmakuOptions.danmakuStaticDuration} 秒',
+                            ),
                           ),
                           resetBtn(theme, 4.0, () => updateStaticDuration(4.0)),
                         ],
@@ -450,9 +473,13 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         ),
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
-                          Text('弹幕行高 ${DanmakuOptions.danmakuLineHeight}'),
+                          Expanded(
+                            child: Text(
+                              '弹幕行高 ${DanmakuOptions.danmakuLineHeight}',
+                            ),
+                          ),
                           resetBtn(theme, 1.6, () => updateLineHeight(1.6)),
                         ],
                       ),
@@ -571,11 +598,13 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
           trackHeight: 10,
           padding: const .symmetric(horizontal: 6),
           trackShape: const MSliderTrackShape(),
+          // [prism] B3.2：divisions 刻度点（直径 4）比 3dp 轨道还粗，开头/结尾像珠子一样戳出来；
+          // 轨道太细不适合画刻度点，直接关掉刻度（divisions 仍负责吸附分段）。
+          tickMarkShape: SliderTickMarkShape.noTickMark,
           thumbColor: theme.colorScheme.primary,
           activeTrackColor: theme.colorScheme.primary,
           inactiveTrackColor: theme.colorScheme.onInverseSurface,
           thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6.0),
-          tickMarkShape: SliderTickMarkShape.noTickMark,
         );
 
         void update(String property, double value) {
@@ -591,9 +620,11 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
           return Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: 8,
                 children: [
-                  Text('$label ${value > 0 ? '+' : ''}$value'),
+                  Expanded(
+                    child: Text('$label ${value > 0 ? '+' : ''}$value'),
+                  ),
                   resetBtn(
                     theme,
                     0,
@@ -623,9 +654,11 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
           return Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: 8,
                 children: [
-                  Text('音频延迟 ${value > 0 ? '+' : ''}$value ms'),
+                  Expanded(
+                    child: Text('音频延迟 ${value > 0 ? '+' : ''}$value ms'),
+                  ),
                   resetBtn(
                     theme,
                     0,

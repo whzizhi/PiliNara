@@ -73,6 +73,11 @@ abstract final class M3eStyle {
   static ThemeData themeOf(BuildContext context, [ThemeData? base]) {
     final t = base ?? Theme.of(context);
     return t.copyWith(
+      // [prism] B3.2：M3E 面板里的滑块不再画刻度点（divisions 仍负责吸附分段）；
+      // 默认刻度点直径 4 比细轨道还粗，会在轨道两端鼓出珠子。
+      sliderTheme: t.sliderTheme.copyWith(
+        tickMarkShape: SliderTickMarkShape.noTickMark,
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: t.filledButtonTheme.style,
         variant: StyleVariant.material3Expressive,

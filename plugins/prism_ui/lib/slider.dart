@@ -335,7 +335,9 @@ class _GappedSliderShape extends SliderShape {
   double get height => _thumbHeight;
 
   @override
-  double get thumbInset => _restWidth / 2;
+  // [prism] B3.2：原来 inset 只有 2（=滑块半宽），刻度点圆心正好落在轨道圆头边缘、
+  // 滑块也頂到圆头外，看起来像“点点从两头戳出来”；改成半个轨道高，刻度和滑块都收进圆头里。
+  double get thumbInset => _trackHeight / 2;
 
   void _paintTrack(
     Canvas canvas,

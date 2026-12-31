@@ -1615,6 +1615,9 @@ class HeaderControlState extends State<HeaderControl>
           trackHeight: 10,
           padding: const .symmetric(horizontal: 6),
           trackShape: const MSliderTrackShape(),
+          // [prism] B3.2：divisions 刻度点（直径 4）比 3dp 轨道还粗，开头/结尾像珠子一样戳出来；
+          // 轨道太细不适合画刻度点，直接关掉刻度（divisions 仍负责吸附分段）。
+          tickMarkShape: SliderTickMarkShape.noTickMark,
           thumbColor: theme.colorScheme.primary,
           activeTrackColor: theme.colorScheme.primary,
           inactiveTrackColor: theme.colorScheme.onInverseSurface,
@@ -1710,9 +1713,11 @@ class HeaderControlState extends State<HeaderControl>
           required ValueChanged<double> onChanged,
         }) => [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 8,
             children: [
-              Text(title),
+              Expanded(
+                child: Text(title),
+              ),
               reset,
             ],
           ),
