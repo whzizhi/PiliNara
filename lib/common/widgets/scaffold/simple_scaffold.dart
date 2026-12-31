@@ -14,6 +14,7 @@ class SimpleScaffold extends StatelessWidget {
     this.appBar,
     required this.body,
     this.glass = true,
+    this.glassMargin,
   });
 
   final Color? backgroundColor;
@@ -24,6 +25,11 @@ class SimpleScaffold extends StatelessWidget {
   /// [prism] B3.2：二级页内容区是否套磨砂玻璃壳（[PrismGlassBody]）。
   /// 默认开；整页本身就是媒体/视频那种不想要大玻璃板的页可传 false。
   final bool glass;
+
+  /// [prism] B3.7：整页玻璃板的外边距覆盖（不传沿用 PrismGlassBody 默认的
+  /// `(10, 0, 10, 10)`）。顶部默认为 0 时玻璃顶边会顶到悬浮栏的 overhang
+  /// 渐变里，需要让内容让开栏的页面（如空降助手）在这里加 16dp 顶部留白。
+  final EdgeInsetsGeometry? glassMargin;
 
   /// 能直接映射到 prism 页面壳的 Material AppBar。
   ///
@@ -47,7 +53,12 @@ class SimpleScaffold extends StatelessWidget {
     // 复杂头部（fab / bottom / flexibleSpace / shape / helper 返回）仍用 ScaffoldLayout，
     // 属页面级改造，留待 B3+ 页面批次。
     final bar = _prismBar();
-    final content = glass ? PrismGlassBody(child: body) : body;
+    final content = glass
+        ? PrismGlassBody(
+            margin: glassMargin ?? const EdgeInsets.fromLTRB(10, 0, 10, 10),
+            child: body,
+          )
+        : body;
     if (bar != null) {
       return PrismPage(
         title: bar.title,

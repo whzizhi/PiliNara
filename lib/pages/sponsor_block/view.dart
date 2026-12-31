@@ -512,6 +512,9 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
 
     return SimpleScaffold(
       appBar: AppBar(title: const Text('空降助手')),
+      // [prism] B3.7：面板顶边原来贴着悬浮栏底边，栏还往下压了 16dp 的
+      // scrim overhang，返回按钮和标题正骑在玻璃顶边上；往下让 16dp。
+      glassMargin: const EdgeInsets.fromLTRB(10, 16, 10, 10),
       body: CustomScrollView(
         slivers: [
           dividerL,
