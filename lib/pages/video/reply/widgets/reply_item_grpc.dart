@@ -973,9 +973,11 @@ class ReplyItemGrpc extends StatelessWidget {
     final isSingle = length == 1;
     return InkWell(
       onTap: () => replyReply?.call(replyItem, null),
+      // [prism] B3.10：卡片圆角已改成 M3eStyle.field（16），波纹裁剪框要跟卡片
+      // 一致，不然按下时那块“MD3 方角”会跟圆角卡片对不上。
       borderRadius: isSingle
-          ? const .all(.circular(6))
-          : const .vertical(bottom: .circular(6)),
+          ? const .all(.circular(M3eStyle.fieldRadius))
+          : const .vertical(bottom: .circular(M3eStyle.fieldRadius)),
       child: Padding(
         padding: isSingle
             ? const .fromLTRB(8, 6, 8, 6)
