@@ -1,5 +1,5 @@
 import 'package:flutter/rendering.dart'
-    show Offset, RenderBox, BoxParentData, BoxHitTestResult;
+    show Offset, RenderBox, BoxParentData, BoxHitTestResult, Matrix4;
 import 'package:material_ui/material_ui.dart'
     show SlottedContainerRenderObjectMixin;
 
@@ -32,5 +32,15 @@ mixin SlottedLayoutMixin<SlotType>
       }
     }
     return false;
+  }
+
+  // [fix] paint/hitTest 都是按 [getOffset] 平移的，坐标变换（globalToLocal /
+  // localToGlobal）也必须带上同样的平移。否则子节点里的 InkWell 水波纹、
+  // Tooltip / 长按菜单锚点等会整体偏移（评论页「共N条回复」波纹下移一整个
+  // AppBar 高度就是这么来的）。
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    final offset = getOffset(child);
+    transform.translateByDouble(offset.dx, offset.dy, 0, 1);
   }
 }

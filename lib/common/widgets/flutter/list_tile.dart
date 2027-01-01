@@ -1867,6 +1867,17 @@ class _RenderListTile extends RenderBox
     }
     return false;
   }
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    final BoxParentData parentData = child.parentData! as BoxParentData;
+    transform.translateByDouble(
+      parentData.offset.dx,
+      parentData.offset.dy,
+      0,
+      1,
+    );
+  }
 }
 
 class _LisTileDefaultsM2 extends ListTileThemeData {

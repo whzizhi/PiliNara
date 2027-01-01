@@ -1,7 +1,8 @@
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show displacement, kIndicatorSize;
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
-import 'package:flutter/rendering.dart' show BoxHitTestResult, ClipRectLayer;
+import 'package:flutter/rendering.dart'
+    show BoxHitTestResult, ClipRectLayer, Matrix4;
 import 'package:material_ui/material_ui.dart' hide RefreshIndicatorStatus;
 
 enum RefreshType { indicator, body }
@@ -159,5 +160,11 @@ class RenderRefreshLayout extends RenderBox
         return body.hitTest(result, position: transformed);
       },
     );
+  }
+
+  @override
+  void applyPaintTransform(RenderBox child, Matrix4 transform) {
+    final Offset offset = getOffset(child);
+    transform.translateByDouble(offset.dx, offset.dy, 0, 1);
   }
 }
