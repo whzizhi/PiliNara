@@ -365,6 +365,19 @@ class _ListGroupGlass extends InheritedWidget {
   bool updateShouldNotify(_ListGroupGlass oldWidget) => false;
 }
 
+/// [prism] B3.12：让组内的 `DecorationListItem` 不自铺底色（透明），落在父级
+/// 已铺好的那一整块底色上。弹窗用的是这个：弹窗面板本身就是一块纯色，行再
+/// 铺一层自己的底色就会变成「外框套方框」、按钮色和边缘色对不上。
+class ListGroupFlat extends InheritedWidget {
+  const ListGroupFlat({super.key, required super.child});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ListGroupFlat>() != null;
+
+  @override
+  bool updateShouldNotify(ListGroupFlat oldWidget) => false;
+}
+
 /// A section's rows alone, for a group under a header its caller lays out.
 Widget generateGroup(Iterable<Widget> items) {
   final rows = items.toList();

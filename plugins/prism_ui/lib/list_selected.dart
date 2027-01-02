@@ -92,7 +92,11 @@ class _DecorationListItemState extends State<DecorationListItem> {
       endIndent: insets.leading,
       child: Card(
         glass: false,
-        fill: _ListGroupGlass.of(context) ? const Color(0x00000000) : null,
+        // [prism] B3.12：弹窗里（ListGroupFlat）同样不铺自己的底色，
+        // 让整块弹窗面板的颜色是同一个。
+        fill: (_ListGroupGlass.of(context) || ListGroupFlat.of(context))
+            ? const Color(0x00000000)
+            : null,
         shape: AppShape.of(listItemRadiusOf(position)),
         isError: widget.invalid,
         isSelected: widget.isSelected,

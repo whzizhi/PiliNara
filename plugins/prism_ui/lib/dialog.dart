@@ -10,6 +10,7 @@ import 'package:prism_ui/common_button.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/input.dart';
 import 'package:prism_ui/liquid_glass.dart';
+import 'package:prism_ui/list.dart';
 import 'package:prism_ui/motion.dart';
 import 'package:prism_ui/navigation_dock.dart';
 import 'package:prism_ui/shape.dart';
@@ -346,9 +347,14 @@ class _RenderAlertGlass extends RenderProxyBox {
 
 /// Keeps an alert clear of the keyboard and the window's edge, centered.
 class _AlertFrame extends StatelessWidget {
-  const _AlertFrame({required this.color, required this.child});
+  const _AlertFrame({
+    required this.color,
+    required this.child,
+    this.elevation = 0,
+  });
 
   final Color color;
+  final double elevation;
   final Widget child;
 
   static const _inset = EdgeInsets.symmetric(horizontal: 40, vertical: 24);
@@ -370,6 +376,7 @@ class _AlertFrame extends StatelessWidget {
             constraints: const BoxConstraints(minWidth: _minWidth),
             child: Surface(
               color: color,
+              elevation: elevation,
               shape: AppShape.all(AppCorner.alert),
               child: child,
             ),
@@ -401,6 +408,9 @@ class AlertDialog extends StatelessWidget {
   /// The last action destroys data: red on the plain fill, as in UIKit.
   final bool destructive;
 
+  /// [prism] B3.12：弹窗默认不再走液态玻璃/磨砂（纯色圆角面板）。
+  final bool glass;
+
   const AlertDialog({
     super.key,
     required this.title,
@@ -411,13 +421,17 @@ class AlertDialog extends StatelessWidget {
     this.padding,
     this.hasFields = false,
     this.destructive = false,
+    this.glass = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final actions = this.actions ?? const <Widget>[];
     final contentInset = hasFields ? _actionInset : _textInset;
-    final glass = LiquidGlassScope.of(context);
+    // [prism] B3.12：弹窗不给磨砂，也不画玻璃高光边；整块面板就是一层纯色，
+    // 里面的行（ListGroupFlat）不铺自己的底色，避免「外框套方框」和按钮、
+    // 边缘颜色对不上。
+    final glass = this.glass && LiquidGlassScope.of(context);
     final colorScheme = context.colorScheme;
     final fill = glass ? glassFillOf(colorScheme) : null;
     // [prism] B3.11：没有标题（`title` 为空且没给 `titleWidget`）时不再硬留一块
@@ -427,6 +441,7 @@ class AlertDialog extends StatelessWidget {
       color: glass
           ? Colors.transparent
           : SurfaceLevel.floatingOf(colorScheme).colorOf(colorScheme),
+      elevation: glass ? 0 : 16,
       child: IntrinsicWidth(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -520,19 +535,26 @@ class AlertDialog extends StatelessWidget {
         ),
       ),
     );
-    return ElasticPress(
-      pullPastEdges: true,
-      maxGrowth: _pressGrowth,
-      maxPull: _pressPull,
-      panelOf: _surfaceRectIn,
-      child: glass
-          ? _AlertGlass(
-              style: LiquidGlassStyle.alert(colorScheme),
-              rim: LiquidGlassRim.alert(colorScheme),
-              shadows: menuShadows(colorScheme),
-              child: dialog,
-            )
-          : dialog,
+    // [prism] B3.12：弹窗里的内容一律纯色同底：关掉内容自身的液态玻璃，并让
+    // 其中的列表行透明（ListGroupFlat），整块弹窗只看到一个底色。
+    return LiquidGlassScope(
+      enabled: false,
+      child: ListGroupFlat(
+        child: ElasticPress(
+          pullPastEdges: true,
+          maxGrowth: _pressGrowth,
+          maxPull: _pressPull,
+          panelOf: _surfaceRectIn,
+          child: glass
+              ? _AlertGlass(
+                  style: LiquidGlassStyle.alert(colorScheme),
+                  rim: LiquidGlassRim.alert(colorScheme),
+                  shadows: menuShadows(colorScheme),
+                  child: dialog,
+                )
+              : dialog,
+        ),
+      ),
     );
   }
 
