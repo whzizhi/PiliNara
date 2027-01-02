@@ -97,7 +97,7 @@ class _MemberOpusState extends State<MemberOpus>
                 child: FloatingActionButton.extended(
                   onPressed: () => prismShowDialog(
                     context: context,
-                    builder: (context) => SimpleDialog(
+                    builder: (context) => PrismOptionDialog(
                       clipBehavior: Clip.hardEdge,
                       contentPadding: const EdgeInsets.symmetric(
                         vertical: 12,

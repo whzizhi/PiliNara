@@ -65,7 +65,7 @@ class PageInfoItem<T extends MultiSelectData> extends StatelessWidget {
       final menuContext = context;
       prismShowDialog(
         context: context,
-        builder: (context) => SimpleDialog(
+        builder: (context) => PrismOptionDialog(
           clipBehavior: Clip.hardEdge,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           children: [

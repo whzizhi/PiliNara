@@ -192,7 +192,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
     const style = TextStyle(fontSize: 14);
     prismShowDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 12),
         children: [
@@ -232,7 +232,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
     const style = TextStyle(fontSize: 14);
     prismShowDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 12),
         children: [

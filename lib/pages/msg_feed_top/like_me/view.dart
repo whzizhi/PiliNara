@@ -204,7 +204,7 @@ class _LikeMePageState extends State<LikeMePage> {
       context: context,
       builder: (context) {
         final isNotice = item.noticeState == 0;
-        return SimpleDialog(
+        return PrismOptionDialog(
           clipBehavior: Clip.hardEdge,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           children: [

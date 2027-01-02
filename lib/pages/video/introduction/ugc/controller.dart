@@ -349,7 +349,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
         '${HttpString.baseUrl}/video/$bvid/${addIndex ? '?p=${partIndex + 1}' : ''}';
     prismShowDialog(
       context: context,
-      builder: (_) => SimpleDialog(
+      builder: (_) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -656,11 +656,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
     if (isPart) return videoDetail.listOrder.isShuffle;
     if (videoDetailCtr.isPlayAll) return videoDetailCtr.listOrder.isShuffle;
     if (videoDetail.ugcSeason != null) {
-      return videoDetail
-          .ugcSeason!
-          .sections![sectionIndex]
-          .listOrder
-          .isShuffle;
+      return videoDetail.ugcSeason!.sections![sectionIndex].listOrder.isShuffle;
     }
     return false;
   }
@@ -875,5 +871,4 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
       videoDetail.value.owner?.mid,
     );
   }
-
 }

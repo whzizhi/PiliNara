@@ -71,7 +71,7 @@ class DetailItem extends StatelessWidget {
 
   void showSegmentsDetail(BuildContext context) => prismShowDialog(
     context: context,
-    builder: (context) => SimpleDialog(
+    builder: (context) => PrismOptionDialog(
       clipBehavior: .hardEdge,
       contentPadding: const .symmetric(vertical: 10),
       children: entry.segments!
@@ -637,7 +637,10 @@ class DetailItem extends StatelessWidget {
                   ],
                   CustomPopupMenuItem<void>(
                     height: 38,
-                    child: const Text('更新字幕、分段信息', style: TextStyle(fontSize: 13)),
+                    child: const Text(
+                      '更新字幕、分段信息',
+                      style: TextStyle(fontSize: 13),
+                    ),
                     onTap: () async {
                       final res = await downloadService.updatePlayInfo(entry);
                       SmartDialog.showToast(res ? '更新成功' : '更新失败');

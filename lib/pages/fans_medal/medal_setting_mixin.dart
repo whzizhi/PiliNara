@@ -25,7 +25,7 @@ mixin MedalSettingMixin<T extends StatefulWidget> on State<T> {
               }
             });
 
-        final child = SimpleDialog(
+        final child = PrismOptionDialog(
           clipBehavior: .hardEdge,
           title: const Text('展示设置'),
           children: [

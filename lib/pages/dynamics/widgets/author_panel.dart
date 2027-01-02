@@ -517,7 +517,7 @@ class AuthorPanel extends StatelessWidget {
                               final reply = response.upReply;
                               final enableReply = reply.status == 1;
 
-                              return SimpleDialog(
+                              return PrismOptionDialog(
                                 clipBehavior: .hardEdge,
                                 contentPadding: const .symmetric(vertical: 12),
                                 children: [
@@ -586,7 +586,7 @@ class AuthorPanel extends StatelessWidget {
 
                       prismShowDialog(
                         context: context,
-                        builder: (context) => SimpleDialog(
+                        builder: (context) => PrismOptionDialog(
                           clipBehavior: Clip.hardEdge,
                           contentPadding: const .symmetric(vertical: 12),
                           children: [

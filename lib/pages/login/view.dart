@@ -335,7 +335,7 @@ class _LoginPageState extends State<LoginPage> {
                 //https://passport.bilibili.com/passport/findPassword
                 prismShowDialog(
                   context: context,
-                  builder: (context) => SimpleDialog(
+                  builder: (context) => PrismOptionDialog(
                     clipBehavior: Clip.hardEdge,
                     title: const Text('忘记密码？'),
                     contentPadding: const .only(top: 2, bottom: 16),

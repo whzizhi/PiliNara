@@ -22,6 +22,7 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class _VideoCustomAction {
   final String title;
@@ -277,15 +278,13 @@ class VideoPopupMenu extends StatelessWidget {
               if (res != null && context.mounted) {
                 prismShowDialog(
                   context: context,
-                  builder: (context) => Dialog(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      child: AiConclusionPanel.buildContent(
-                        context,
-                        Theme.of(context),
-                        res,
-                        tap: false,
-                      ),
+                  // [prism] B3.11：AI 总结弹窗外框换成 prism 玻璃弹窗（原来套了一层 MD3 Dialog）。
+                  builder: (context) => PrismAlertDialog(
+                    content: AiConclusionPanel.buildContent(
+                      context,
+                      Theme.of(context),
+                      res,
+                      tap: false,
                     ),
                   ),
                 );
@@ -396,7 +395,7 @@ class VideoPopupMenu extends StatelessWidget {
             } else {
               prismShowDialog(
                 context: context,
-                builder: (context) => SimpleDialog(
+                builder: (context) => PrismOptionDialog(
                   contentPadding: const EdgeInsets.all(24),
                   children: [
                     const Center(child: Text("web端暂不支持精细选择")),
@@ -406,7 +405,7 @@ class VideoPopupMenu extends StatelessWidget {
                       runSpacing: 2.0,
                       alignment: WrapAlignment.center,
                       children: [
-                        FilledButton.tonal(
+                        prism.TextButton(
                           onPressed: () async {
                             Get.back();
                             SmartDialog.showLoading(msg: '正在提交');
@@ -422,12 +421,9 @@ class VideoPopupMenu extends StatelessWidget {
                               res.toast();
                             }
                           },
-                          style: FilledButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                          ),
                           child: const Text("点踩"),
                         ),
-                        FilledButton.tonal(
+                        prism.TextButton(
                           onPressed: () async {
                             Get.back();
                             SmartDialog.showLoading(msg: '正在提交');
@@ -440,9 +436,6 @@ class VideoPopupMenu extends StatelessWidget {
                               res.isSuccess ? '取消踩' : res.toString(),
                             );
                           },
-                          style: FilledButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                          ),
                           child: const Text("撤销"),
                         ),
                       ],

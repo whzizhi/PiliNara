@@ -18,6 +18,8 @@ import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:PiliPlus/prism/prism_settings.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class PopularSeriesPage extends StatefulWidget {
   const PopularSeriesPage({super.key});
@@ -130,38 +132,41 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
         );
         prismShowDialog(
           context: context,
-          builder: (context) => Dialog(
-            clipBehavior: Clip.hardEdge,
-            child: SizedBox(
+          // [prism] B3.11：集数弹窗外框换成 prism 玻璃弹窗、行换成 prism 行
+          // （原来 Dialog + Material ListTile，MD3 实底方卡片套在 prism 悬浮路由里）。
+          builder: (context) => PrismAlertDialog(
+            content: SizedBox(
               width: width,
               height: width,
               child: ListView.builder(
                 controller: controller,
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 itemCount: seriesList.length,
-                itemExtent: 44,
                 itemBuilder: (context, index) {
                   final item = seriesList[index];
                   final isCurr = index == currIndex;
-                  return ListTile(
-                    dense: true,
-                    minTileHeight: 44,
-                    enabled: !isCurr,
-                    onTap: () {
-                      Get.back();
-                      if (!isCurr) {
-                        _controller
-                          ..number = item.number!
-                          ..onReload();
-                      }
-                    },
-                    title: Text(
-                      item.name!,
-                      style: const TextStyle(fontSize: 14),
+                  return prism.ItemPositionProvider(
+                    position: prism.ItemPosition.get(
+                      index,
+                      seriesList.length,
                     ),
-                    trailing: isCurr ? const Icon(Icons.check, size: 20) : null,
-                    contentPadding: const EdgeInsetsGeometry.symmetric(
-                      horizontal: 16,
+                    child: PrismSettingRow(
+                      title: Text(
+                        item.name!,
+                        style: const TextStyle(fontSize: 14),
+                      ),
+                      trailing: isCurr
+                          ? const Icon(Icons.check, size: 20)
+                          : null,
+                      enabled: !isCurr,
+                      onTap: () {
+                        Get.back();
+                        if (!isCurr) {
+                          _controller
+                            ..number = item.number!
+                            ..onReload();
+                        }
+                      },
                     ),
                   );
                 },

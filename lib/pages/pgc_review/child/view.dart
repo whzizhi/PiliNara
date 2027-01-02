@@ -132,7 +132,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
     final author = item.author!;
     void showMore() => prismShowDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [

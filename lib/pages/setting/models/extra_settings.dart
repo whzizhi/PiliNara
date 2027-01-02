@@ -310,7 +310,7 @@ List<SettingsModel> get extraSettings => [
 void _showDownPathDialog(BuildContext context, VoidCallback setState) {
   prismShowDialog(
     context: context,
-    builder: (context) => SimpleDialog(
+    builder: (context) => PrismOptionDialog(
       clipBehavior: Clip.hardEdge,
       contentPadding: const EdgeInsets.symmetric(vertical: 12),
       children: [

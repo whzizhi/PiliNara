@@ -420,6 +420,9 @@ class AlertDialog extends StatelessWidget {
     final glass = LiquidGlassScope.of(context);
     final colorScheme = context.colorScheme;
     final fill = glass ? glassFillOf(colorScheme) : null;
+    // [prism] B3.11：没有标题（`title` 为空且没给 `titleWidget`）时不再硬留一块
+    // 21px 顶 + 空标题行；无标题的纯内容/选项弹窗直接从内容内边距开始。
+    final hasTitle = titleWidget != null || title.isNotEmpty;
     final dialog = _AlertFrame(
       color: glass
           ? Colors.transparent
@@ -429,22 +432,28 @@ class AlertDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(_textInset, 21, _textInset, 0),
-              child: DefaultTextStyle(
-                style: hasFields
-                    ? AppTextStyle.body.of(context)
-                    : AppTextStyle.headline.of(context),
-                child: Semantics(container: true, child: _buildTitle()),
+            if (hasTitle)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  _textInset,
+                  21,
+                  _textInset,
+                  0,
+                ),
+                child: DefaultTextStyle(
+                  style: hasFields
+                      ? AppTextStyle.body.of(context)
+                      : AppTextStyle.headline.of(context),
+                  child: Semantics(container: true, child: _buildTitle()),
+                ),
               ),
-            ),
             Flexible(
               child: Padding(
                 padding:
                     padding ??
                     EdgeInsets.fromLTRB(
                       contentInset,
-                      hasFields ? 16 : 6,
+                      hasFields ? 16 : (hasTitle ? 6 : 18),
                       contentInset,
                       20,
                     ),
@@ -540,10 +549,7 @@ class AlertDialog extends StatelessWidget {
               ],
             );
     }
-    final text = SizedBox(
-      width: double.infinity,
-      child: titleWidget,
-    );
+    final text = SizedBox(width: double.infinity, child: titleWidget);
     if (trailing == null) {
       return SizedBox(width: double.infinity, child: text);
     }

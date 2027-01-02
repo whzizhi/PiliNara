@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:PiliPlus/prism/prism_card.dart';
 import 'package:PiliPlus/prism/prism_dialog.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 // 视频卡片 - 垂直布局
 class LiveCardVApp extends StatelessWidget {
@@ -102,7 +103,7 @@ class LiveCardVApp extends StatelessWidget {
                 prismShowDialog(
                   context: context,
                   builder: (context) {
-                    return SimpleDialog(
+                    return PrismOptionDialog(
                       contentPadding: const .fromLTRB(24, 16, 24, 19),
                       children: [
                         for (var i in feedback) ...[
@@ -132,11 +133,8 @@ class LiveCardVApp extends StatelessWidget {
                         ],
                         const Divider(),
                         Center(
-                          child: FilledButton.tonal(
+                          child: prism.TextButton(
                             onPressed: Get.back,
-                            style: FilledButton.styleFrom(
-                              visualDensity: VisualDensity.compact,
-                            ),
                             child: const Text('取消'),
                           ),
                         ),

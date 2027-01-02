@@ -547,7 +547,7 @@ class _GalleryViewerState extends State<GalleryViewer>
     HapticFeedback.mediumImpact();
     prismShowDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [

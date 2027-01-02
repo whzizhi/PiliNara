@@ -95,7 +95,8 @@ mixin BlockMixin on GetxController {
     cancelBlockListener();
     // buffer 是无重放广播流，离线或已缓冲的视频可能不再发出 buffer 事件。
     _blockListener = currentPlayer.stream.position.listen((position) {
-      if (!isClosed && identical(player, currentPlayer) &&
+      if (!isClosed &&
+          identical(player, currentPlayer) &&
           currentPlayer.state.duration > Duration.zero) {
         _onPosChanged(position);
       }
@@ -130,8 +131,9 @@ mixin BlockMixin on GetxController {
       final start = item.segment.$1;
       final rawEnd = item.segment.$2;
       if (start == rawEnd) continue;
-      final effectiveEnd =
-          durationMs > 0 ? math.min(rawEnd, durationMs) : rawEnd;
+      final effectiveEnd = durationMs > 0
+          ? math.min(rawEnd, durationMs)
+          : rawEnd;
       if (start >= effectiveEnd) continue;
 
       final isInside = msPos >= start && msPos < effectiveEnd;
@@ -293,14 +295,13 @@ mixin BlockMixin on GetxController {
 
         if (videoLabel case final videoLabel?) {
           // 非组内整片标签优先于组内标签（如 AIGC）展示，与插件展示优先级一致
-          final fullSegments = _segmentList
-              .where((e) => e.segment == const (0, 0))
-              .toList()
-            ..sort(
-              (a, b) => (a.segmentType.isGroup ? 1 : 0).compareTo(
-                b.segmentType.isGroup ? 1 : 0,
-              ),
-            );
+          final fullSegments =
+              _segmentList.where((e) => e.segment == const (0, 0)).toList()
+                ..sort(
+                  (a, b) => (a.segmentType.isGroup ? 1 : 0).compareTo(
+                    b.segmentType.isGroup ? 1 : 0,
+                  ),
+                );
           final labels = <String>{
             for (final seg in fullSegments) seg.displayTitle,
           };
@@ -432,7 +433,7 @@ mixin BlockMixin on GetxController {
   void _showVoteDialog(SegmentModel segment) {
     prismShowDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 10),
         children: [
@@ -477,7 +478,7 @@ mixin BlockMixin on GetxController {
     ];
     prismShowDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 10),
         children: choices
@@ -527,7 +528,7 @@ mixin BlockMixin on GetxController {
   void showSBDetail() {
     prismShowDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 10),
         children: _segmentList

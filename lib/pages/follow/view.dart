@@ -228,7 +228,7 @@ class _FollowPageState extends State<FollowPage>
   void _onHandleTag(int index, MemberTagItemModel item) {
     prismShowDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [

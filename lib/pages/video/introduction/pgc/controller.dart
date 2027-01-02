@@ -93,7 +93,8 @@ class PgcIntroController extends CommonIntroController {
 
     super.onInit();
 
-    seasonIndex = pgcItem.seasons?.indexWhere((e) => e.seasonId == seasonId) ?? 0;
+    seasonIndex =
+        pgcItem.seasons?.indexWhere((e) => e.seasonId == seasonId) ?? 0;
     _updateEpisodeIndex(cid.value);
 
     _onGetPgcInfo();
@@ -174,7 +175,7 @@ class PgcIntroController extends CommonIntroController {
         '${HttpString.baseUrl}/bangumi/play/ep$epId${videoDetailCtr.playedTimePos(false)}';
     prismShowDialog(
       context: context,
-      builder: (_) => SimpleDialog(
+      builder: (_) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -582,5 +583,4 @@ class PgcIntroController extends CommonIntroController {
     }
     return false;
   }
-
 }

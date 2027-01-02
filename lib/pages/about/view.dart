@@ -274,7 +274,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
             onTap: () => prismShowDialog(
               context: context,
               builder: (context) {
-                return SimpleDialog(
+                return PrismOptionDialog(
                   clipBehavior: Clip.hardEdge,
                   title: const Text('是否重置所有设置？'),
                   children: [

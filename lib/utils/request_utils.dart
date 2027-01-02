@@ -170,7 +170,7 @@ abstract final class RequestUtils {
         String text = isSpecialFollowed ? '移除特别关注' : '加入特别关注';
         prismShowDialog(
           context: context,
-          builder: (context) => SimpleDialog(
+          builder: (context) => PrismOptionDialog(
             clipBehavior: Clip.hardEdge,
             contentPadding: const EdgeInsets.symmetric(vertical: 12),
             children: [

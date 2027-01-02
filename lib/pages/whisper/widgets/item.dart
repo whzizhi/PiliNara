@@ -86,7 +86,7 @@ class WhisperSessionItem extends StatelessWidget {
           : null,
       onLongPress: () => prismShowDialog(
         context: context,
-        builder: (_) => SimpleDialog(
+        builder: (_) => PrismOptionDialog(
           clipBehavior: .hardEdge,
           contentPadding: const .symmetric(vertical: 12),
           children: [

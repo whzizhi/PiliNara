@@ -162,7 +162,7 @@ class _VotePanelState extends State<VotePanel> {
                     context: context,
                     builder: (context) {
                       final colorScheme = ColorScheme.of(context);
-                      return SimpleDialog(
+                      return PrismOptionDialog(
                         clipBehavior: .hardEdge,
                         title: const Text('关注的人的投票'),
                         contentPadding: const .only(bottom: 12),
@@ -541,18 +541,15 @@ Future<void> showVoteDialog(
     if (voteInfo case Success(:final response)) {
       prismShowDialog(
         context: context,
-        builder: (context) => Dialog(
-          constraints: const BoxConstraints(minWidth: 280, maxWidth: 625),
-          child: Padding(
-            padding: const .all(24),
-            child: VotePanel(
-              voteInfo: response,
-              onVote: (votes, anonymous) => DynamicsHttp.doVote(
-                voteId: voteId,
-                votes: votes.toList(),
-                anonymous: anonymous,
-                dynamicId: dynamicId,
-              ),
+        // [prism] B3.11：投票弹窗外框换成 prism 玻璃弹窗（原来套了一层 MD3 Dialog）。
+        builder: (context) => PrismAlertDialog(
+          content: VotePanel(
+            voteInfo: response,
+            onVote: (votes, anonymous) => DynamicsHttp.doVote(
+              voteId: voteId,
+              votes: votes.toList(),
+              anonymous: anonymous,
+              dynamicId: dynamicId,
             ),
           ),
         ),

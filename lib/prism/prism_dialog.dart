@@ -1,4 +1,7 @@
 import 'package:PiliPlus/prism/prism_glass_policy.dart';
+import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart'
+    show DialogOption;
+import 'package:PiliPlus/prism/prism_settings.dart' show PrismSettingRow;
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
 
@@ -170,7 +173,6 @@ Future<T?> prismShowDialog<T>({
       .whenComplete(() => lease?.release());
 }
 
-
 /// 给 Material 部件（TextField / TextButton / ListTile 等）垫一层透明 Material，
 /// 不然它们放在 prism 弹窗里会抱「No Material widget found」。
 class _MaterialBox extends StatelessWidget {
@@ -182,4 +184,105 @@ class _MaterialBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(type: MaterialType.transparency, child: child);
   }
+}
+
+/// [prism] B3.11：Material `SimpleDialog` 的 prism 版（玻璃弹窗 + prism 行）。
+///
+/// 一堆老调用点还在 `prismShowDialog(builder: => SimpleDialog(children: [DialogOption/ListTile…]))`，
+/// SimpleDialog 自己会画一张 MD3 实底方卡片，叠在 prism 悬浮路由里就是「外框套 MD3 方框」。
+/// 换成这个之后，外层是 prism 玻璃弹窗，里面的 `DialogOption` / `ListTile` / `SwitchListTile`
+/// 自动落到 prism 的行上（`ListTile` 会被改成 `PrismSettingRow`，`Divider` 改成 prism 分割线，
+/// 其余自定义 child 原样放进内容区）。
+///
+/// `contentPadding` / `titlePadding` / `clipBehavior` 只为兼容旧 `SimpleDialog` 调用点保留，
+/// 实际内边距与裁剪由 prism 弹窗接管。
+class PrismOptionDialog extends StatelessWidget {
+  const PrismOptionDialog({
+    super.key,
+    this.title,
+    this.children,
+    this.contentPadding,
+    this.titlePadding,
+    this.clipBehavior,
+  });
+
+  final Widget? title;
+  final List<Widget>? children;
+  final EdgeInsetsGeometry? contentPadding;
+  final EdgeInsetsGeometry? titlePadding;
+  final Clip? clipBehavior;
+
+  @override
+  Widget build(BuildContext context) {
+    return PrismAlertDialog(
+      title: title,
+      content: prismDialogRows(children ?? const <Widget>[]),
+    );
+  }
+}
+
+/// 把弹窗里的选项行整理成 prism 的分组列表：
+/// - `DialogOption` / `PrismSettingRow` / `DecorationListItem`：按连续段套 `ItemPositionProvider`
+///   拿到首/中/尾圆角；
+/// - 普通 `ListTile` / `SwitchListTile`：改写成 `PrismSettingRow`（带 prism 开关）；
+/// - `Divider`：改成 prism 分割线并打断分组；
+/// - 其它 child 原样插入。
+Widget prismDialogRows(List<Widget> children) {
+  final out = <Widget>[];
+  final run = <Widget>[];
+
+  void flushRun() {
+    for (var i = 0; i < run.length; i++) {
+      out.add(
+        prism.ItemPositionProvider(
+          position: prism.ItemPosition.get(i, run.length),
+          child: run[i],
+        ),
+      );
+    }
+    run.clear();
+  }
+
+  for (final raw in children) {
+    var child = raw;
+    if (child is ListTile) {
+      child = PrismSettingRow(
+        leading: child.leading,
+        title: child.title ?? const SizedBox.shrink(),
+        subtitle: child.subtitle,
+        trailing: child.trailing,
+        enabled: child.enabled,
+        isSelected: child.selected || child.tileColor != null,
+        onTap: child.onTap,
+      );
+    } else if (child is SwitchListTile) {
+      final onChanged = child.onChanged;
+      final value = child.value;
+      child = PrismSettingRow(
+        title: child.title ?? const SizedBox.shrink(),
+        subtitle: child.subtitle,
+        enabled: onChanged != null,
+        trailing: prism.Switch(value: value, onChanged: onChanged),
+        onTap: onChanged == null ? null : () => onChanged(!value),
+      );
+    } else if (child is Divider) {
+      flushRun();
+      out.add(const prism.Divider(height: 17, thickness: 1));
+      continue;
+    }
+    if (child is PrismSettingRow ||
+        child is DialogOption ||
+        child is prism.DecorationListItem) {
+      run.add(child);
+    } else {
+      flushRun();
+      out.add(child);
+    }
+  }
+  flushRun();
+  return Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: out,
+  );
 }

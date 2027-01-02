@@ -1500,7 +1500,7 @@ class HeaderControlState extends State<HeaderControl>
         SubtitleFormat format = .vtt;
         final subtitles = videoDetailCtr.subtitles;
         final secondary = ColorScheme.of(context).secondary;
-        return SimpleDialog(
+        return PrismOptionDialog(
           clipBehavior: .hardEdge,
           contentPadding: const .only(bottom: 12),
           titlePadding: const .fromLTRB(20, 20, 20, 12),

@@ -94,7 +94,7 @@ class _BubblePageState extends State<BubblePage>
                   tooltip: '排序',
                   onPressed: () => prismShowDialog(
                     context: context,
-                    builder: (context) => SimpleDialog(
+                    builder: (context) => PrismOptionDialog(
                       clipBehavior: .hardEdge,
                       contentPadding: const .symmetric(vertical: 12),
                       children: sortInfo.sortItems!.map(

@@ -155,7 +155,10 @@ class AudioController extends GetxController
     final videoController = PlPlayerController.instance;
     if (videoController != null) {
       videoController.volume.value = volume;
-      videoController.setVolumeCapped(videoController.videoPlayerController, volume);
+      videoController.setVolumeCapped(
+        videoController.videoPlayerController,
+        volume,
+      );
     }
     GStorage.setting.put(SettingBoxKey.desktopVolume, volume.toPrecision(3));
   }
@@ -658,7 +661,7 @@ class AudioController extends GetxController
         : '${HttpString.baseUrl}/audio/au$oid';
     prismShowDialog(
       context: context,
-      builder: (_) => SimpleDialog(
+      builder: (_) => PrismOptionDialog(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [

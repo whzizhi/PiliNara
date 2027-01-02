@@ -93,37 +93,35 @@ void _showEmoteDialog(ModuleDynamicModel? moduleDynamic) {
   if (emotes == null || emotes.isEmpty) return;
   prismShowDialog(
     context: Get.context!,
-    builder: (context) => Dialog(
-      child: Padding(
-        padding: const .symmetric(horizontal: 20, vertical: 16),
-        child: SelectionArea(
-          contextMenuBuilder: openUrlMenuBuilder,
-          child: SingleChildScrollView(
-            child: Text.rich(
-              TextSpan(
-                children: emotes!.entries.mapIndexed(
-                  (i, e) {
-                    final emoji = e.value;
-                    final size = emoji.size * 25.0;
-                    return TextSpan(
-                      children: [
-                        if (i != 0) const TextSpan(text: '\n\n'),
-                        WidgetSpan(
-                          child: NetworkImgLayer(
-                            src: emoji.url,
-                            type: .emote,
-                            width: size,
-                            height: size,
-                          ),
+    // [prism] B3.11：外框从 Material Dialog（MD3 实底方卡片）换成 prism 玻璃弹窗。
+    builder: (context) => PrismAlertDialog(
+      content: SelectionArea(
+        contextMenuBuilder: openUrlMenuBuilder,
+        child: SingleChildScrollView(
+          child: Text.rich(
+            TextSpan(
+              children: emotes!.entries.mapIndexed(
+                (i, e) {
+                  final emoji = e.value;
+                  final size = emoji.size * 25.0;
+                  return TextSpan(
+                    children: [
+                      if (i != 0) const TextSpan(text: '\n\n'),
+                      WidgetSpan(
+                        child: NetworkImgLayer(
+                          src: emoji.url,
+                          type: .emote,
+                          width: size,
+                          height: size,
                         ),
-                        TextSpan(text: '\n${e.key}\n${emoji.url}'),
-                      ],
-                    );
-                  },
-                ).toList(),
-              ),
-              style: const TextStyle(fontSize: 15, height: 1.7),
+                      ),
+                      TextSpan(text: '\n${e.key}\n${emoji.url}'),
+                    ],
+                  );
+                },
+              ).toList(),
             ),
+            style: const TextStyle(fontSize: 15, height: 1.7),
           ),
         ),
       ),
@@ -134,24 +132,21 @@ void _showEmoteDialog(ModuleDynamicModel? moduleDynamic) {
 void _showTextDialog(String text) {
   prismShowDialog(
     context: Get.context!,
-    builder: (context) => Dialog(
-      child: Padding(
-        padding: const .symmetric(horizontal: 20, vertical: 16),
-        child: SelectionArea(
-          contextMenuBuilder: (_, state) {
-            final buttonItems = state.contextMenuButtonItems;
-            state.addLaunchMenuIfNeeded(buttonItems, index: 3);
-            _addDynFilterItem(buttonItems, state);
-            return AdaptiveTextSelectionToolbar.buttonItems(
-              buttonItems: buttonItems,
-              anchors: state.contextMenuAnchors,
-            );
-          },
-          child: SingleChildScrollView(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 15, height: 1.7),
-            ),
+    builder: (context) => PrismAlertDialog(
+      content: SelectionArea(
+        contextMenuBuilder: (_, state) {
+          final buttonItems = state.contextMenuButtonItems;
+          state.addLaunchMenuIfNeeded(buttonItems, index: 3);
+          _addDynFilterItem(buttonItems, state);
+          return AdaptiveTextSelectionToolbar.buttonItems(
+            buttonItems: buttonItems,
+            anchors: state.contextMenuAnchors,
+          );
+        },
+        child: SingleChildScrollView(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 15, height: 1.7),
           ),
         ),
       ),

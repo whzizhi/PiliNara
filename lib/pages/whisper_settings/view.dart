@@ -84,7 +84,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
       String? selected;
       prismShowDialog(
         context: context,
-        builder: (context) => SimpleDialog(
+        builder: (context) => PrismOptionDialog(
           clipBehavior: Clip.hardEdge,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           children: item.redirect.windowSelect.item.map(

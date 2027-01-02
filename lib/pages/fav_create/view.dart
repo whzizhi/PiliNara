@@ -190,7 +190,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
     if (_cover?.isNotEmpty == true) {
       prismShowDialog(
         context: context,
-        builder: (_) => SimpleDialog(
+        builder: (_) => PrismOptionDialog(
           clipBehavior: Clip.hardEdge,
           contentPadding: const .symmetric(vertical: 12),
           children: [
